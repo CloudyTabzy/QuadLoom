@@ -280,7 +280,7 @@ pub fn feature_density(area: f64, feature_length: f64, nominal: f64) -> f64 {
 /// fit (see [`Ball::curvature`]); h is clamped to `[min_mult, max_mult] ×
 /// target`. Feature and corner vertices sit on creases, which are features
 /// rather than curvature, so they take the mean of their free neighbours. The
-/// field is then smoothed twice (decision 0004).
+/// field is then smoothed twice.
 ///
 /// A second rule shortens edges on thin parts, under `min_mult` if need be:
 /// [`EDGES_PER_TURN`] round a full turn ([`turn_length`]). It goes by the
@@ -288,7 +288,7 @@ pub fn feature_density(area: f64, feature_length: f64, nominal: f64) -> f64 {
 /// where the surface goes on turning the same way (a tail, a finger, a
 /// wire) and not where a tight turn stops or turns back (a plate's rounded
 /// rim, a fold, ripples). The quad stage has the same rule for quads
-/// (`quad::turn`). Decision 0026.
+/// (`quad::turn`).
 pub fn vertex_sizes(mesh: &EditMesh, target: f64, tolerance: f64, params: &RemeshParams) -> Vec<f64> {
     let slots = mesh.vertex_slots();
     if !params.adaptive {

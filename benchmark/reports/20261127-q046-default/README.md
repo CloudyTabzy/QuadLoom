@@ -33,8 +33,8 @@ It is a dozen heavy models that pay for it, not every model: CommercialRefrigera
 
 ## Against 0.4.5, model by model
 
-One run each, so read it with the paired runs of decision 0028 (which say the same: within chance). Mean scaled Jacobian better on 35 models and worse on 24 (by more than 0.004: 9 and 5), its 5th percentile 34 and 24 (by more than 0.02: 8 and 7), Hausdorff 21 and 26 (by more than 0.03 points: 8 and 7). Medians over the 70: mean scaled Jacobian 0.957 to 0.959, 5th percentile 0.800 to 0.813, Hausdorff 0.299% to 0.293%. Eleven results are 0.4.5's to the last quad.
+One run each, so read it with the paired command-line runs (which say the same: within chance). Mean scaled Jacobian better on 35 models and worse on 24 (by more than 0.004: 9 and 5), its 5th percentile 34 and 24 (by more than 0.02: 8 and 7), Hausdorff 21 and 26 (by more than 0.03 points: 8 and 7). Medians over the 70: mean scaled Jacobian 0.957 to 0.959, 5th percentile 0.800 to 0.813, Hausdorff 0.299% to 0.293%. Eleven results are 0.4.5's to the last quad.
 
 ## What it does not show
 
-Symmetry is off in this run, as it is by default. Decision 0028 has the 34 symmetric models with Auto Detect on against off.
+Symmetry is off in this run, as it is by default.

@@ -8,7 +8,7 @@ python benchmark/report.py 20261128-q050-default --tool quadloom
 python benchmark/compare_quads.py 20261128-q050-default 20261021-oracle-baseline
 ```
 
-What changed for this run since 0.4.9 is the relaxer's repair (0.4.10, decision 0031). The result in the scene (0.4.11) and coarse Target Quads (0.5.0) do not change Density-mode quads.
+What changed for this run since 0.4.9 is the relaxer's repair (0.4.10). The result in the scene (0.4.11) and coarse Target Quads (0.5.0) do not change Density-mode quads.
 
 ## Result
 
@@ -30,6 +30,6 @@ What changed for this run since 0.4.9 is the relaxer's repair (0.4.10, decision 
 
 One run each, over the 69 models both finished (0.4.9 lost ABeautifulGame to the add-on's memory check).
 
-- **Reflex quads** (worst corner under −0.02): 1,129 to 535; results with one 26 to 25. **All quads at 0 or under**: 3,120 to 2,600: the straight-cornered ones (−0.02 to 0, about 2,000 in both runs) sit at the edge of the count and come and go with the run, so the paired command-line runs of decision 0031 are the measure (2,220 and 2,423 to 1,026 and 1,138).
+- **Reflex quads** (worst corner under −0.02): 1,129 to 535; results with one 26 to 25. **All quads at 0 or under**: 3,120 to 2,600: the straight-cornered ones (−0.02 to 0, about 2,000 in both runs) sit at the edge of the count and come and go with the run, so 0.4.10's paired command-line runs are the measure (2,220 and 2,423 to 1,026 and 1,138).
 - **Mean scaled Jacobian** better on 32 and worse on 19, its 5th percentile 26 and 17; mean distance 27 and 23; Hausdorff better on 5, worse on 15 and the same on 49 (median 0.297% to 0.299%). The paired runs had the largest distance within chance (3 better, 1 worse).
 - 554 s to 433 s for the 69 (the machine was less busy than during 0.4.9's run); 0.2% fewer quads.

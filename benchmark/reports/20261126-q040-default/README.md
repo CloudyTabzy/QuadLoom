@@ -55,7 +55,7 @@ Each class below was seen in a render, not only in a number.
 1. **Sheared patch interiors.** On `thingi10k/49382` (a dome, 12 patches in both
    tools) the oracle's quads are a near-orthogonal grid, mean scaled Jacobian
    0.992; QuadLoom's are parallelograms twisted across each patch, 0.868. The
-   layouts are comparable (decision 0006 measured that), so the loss is after
+   layouts are comparable (measured against the oracle's), so the loss is after
    the layout: how a pattern is placed in its patch and relaxed.
 2. **Thin parts flattened.** `common3d/cheburashka`'s ears come out as faceted
    slabs: Hausdorff 5.8% against the oracle's 0.7%. The layout mesh of the same
@@ -89,7 +89,7 @@ Each class below was seen in a render, not only in a number.
 
 The first pass lost 11 of 70 runs to one fault: the add-on's worker refused with
 `Permission denied ... progress.json`. Run again one at a time, 2 of those 11
-failed the same way. The cause and the fix are in decision 0021's addendum. The
+failed the same way. The cause was a race on that file, fixed in 0.4.1. The
 table above uses the 68 results from the released zip plus the last 2 from a
 build with only that fix (the backend is the same), so its "70 of 70" is the
 engine's reliability, not the released add-on's: 0.4.0 as shipped fails roughly
@@ -105,7 +105,7 @@ No run crashed Blender.
   compared at equal counts. QuadLoom uses more quads, which favours it on
   curved surfaces. A matched-count run (Target Quads set to the oracle's count)
   has not been done.
-- The oracle treats UV-seam splits as holes (decision 0003) and reads sharp
+- The oracle treats UV-seam splits as holes and reads sharp
   edges differently, so the Khronos rows compare the tools as a user meets
   them, not the same feature lines.
 - Benchmark meshes keep their own licenses and are not part of this report.

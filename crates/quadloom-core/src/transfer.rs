@@ -1,5 +1,4 @@
-//! Mapping a result back onto its source surface, for attribute transfer
-//! (decision 0019).
+//! Mapping a result back onto its source surface, for attribute transfer.
 //!
 //! The mapping knows nothing about attributes. Each result vertex, corner
 //! and face gets a [`Sample`]: a source triangle and barycentric weights. The

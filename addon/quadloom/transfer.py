@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Attribute transfer (decision 0019): UV maps, colours and other attributes,
+"""Attribute transfer: UV maps, colours and other attributes,
 materials, vertex groups and the rig, from the source onto the result.
 
 `collect` copies what's wanted out of the source at snapshot time (main

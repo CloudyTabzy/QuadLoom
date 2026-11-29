@@ -1,4 +1,4 @@
-//! Stage 3b: rectangular frames (decision 0007, after Corman & Crane's
+//! Stage 3b: rectangular frames (after Corman & Crane's
 //! *Rectangular Surface Parameterization*, 2025).
 //!
 //! The cross field becomes an exactly integrable rectangular frame: a rotation
@@ -10,7 +10,7 @@
 //! Cones (field singularities and odd vertices) are exempt: no edge touching
 //! a cone carries a constraint, and every face with a cone corner is held at
 //! θ = 0. The frame is singular there anyway, and the discrete equations in
-//! a clustered cone's one-ring are ill-posed (decision 0007).
+//! a clustered cone's one-ring are ill-posed.
 //!
 //! Each connected part is solved on its own (in parallel). A part that is too
 //! large, has nothing to solve, or does not converge keeps the plain field, and
@@ -31,7 +31,7 @@ use crate::control::{Control, Stage};
 use crate::error::{Error, ErrorKind};
 use crate::field::FieldOutput;
 
-/// Frame settings. Defaults are the opt-in defaults of decision 0007.
+/// Frame settings.
 #[derive(Clone, Debug, PartialEq)]
 pub struct FrameParams {
     /// Off by default: the stage is not entered.

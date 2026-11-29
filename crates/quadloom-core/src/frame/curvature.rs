@@ -1,4 +1,4 @@
-//! Curvature aspect targets for the rectangular frame (decision 0007, point 6).
+//! Curvature aspect targets for the rectangular frame.
 //!
 //! A smoothed per-face curvature tensor (normal cycle: dihedral angle × edge
 //! length × ê êᵀ, averaged at the vertices and smoothed) gives the normal

@@ -4,8 +4,8 @@
 //! What those edges are differs by model: the edges of a machined part, the
 //! creases a sculpted figure's limbs meet at, or scraps of fold in fur, pores
 //! and scan noise. The first two should steer the quads; the third bends the
-//! flow of a smooth surface to no purpose. No one setting suits all three
-//! (decision 0024), but the lines themselves say which a model has: their
+//! flow of a smooth surface to no purpose. No one setting suits all three,
+//! but the lines themselves say which a model has: their
 //! lengths and how sharply they fold ([`crate::features::CreaseLine`]).
 
 use crate::control::{Control, Stage};

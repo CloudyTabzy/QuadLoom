@@ -27,6 +27,6 @@ python benchmark/compare_quads.py 20261127-q041-default 20261021-oracle-baseline
 
 ## Where the oracle is still ahead
 
-Mechanical parts and game assets where features are denser than the quads (`thingi10k/271869` 0.876 against 0.920, `thingi10k/94990` 0.897 against 0.951, WaterBottle 0.930 against 0.959), and thin steps at the default size (`thingi10k/75117`: 0.99% from the input against 0.14%). Decision 0023 lists what is left.
+Mechanical parts and game assets where features are denser than the quads (`thingi10k/271869` 0.876 against 0.920, `thingi10k/94990` 0.897 against 0.951, WaterBottle 0.930 against 0.959), and thin steps at the default size (`thingi10k/75117`: 0.99% from the input against 0.14%).
 
 Files: [`quads_vs_oracle.md`](quads_vs_oracle.md) (every model), [`report.md`](report.md), `results.json`.

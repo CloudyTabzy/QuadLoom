@@ -110,8 +110,7 @@ QuadLoom uses about 1.3 times QRemeshify's quad count at the default Density.
 
 Coarse counts cost quad shape (patches too small for a regular pattern get a fan),
 and a model whose layout has more patches than the target allows quads stays over:
-the armadillo asked for 500 gets about 1,400. Decision
-[0034](docs/decisions/0034-coarse-target-counts.md) has the details; the
+the armadillo asked for 500 gets about 1,400. The
 [0.4.0 target-count report](benchmark/reports/2026-10-24-target-count.md) has the
 earlier sweep. The [benchmark README](benchmark/README.md) explains the inventory
 and how to fetch the meshes.
@@ -179,7 +178,6 @@ cargo run -p quadloom-cli -- run mesh.obj remeshed.obj
 
 ## Documentation
 
-- [`docs/decisions/`](docs/decisions/) — architecture and algorithm decision records.
 - [`docs/releases/`](docs/releases/) — release notes and measured results.
 - [`benchmark/reports/`](benchmark/reports/) — full benchmark reports.
 

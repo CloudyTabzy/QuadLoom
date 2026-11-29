@@ -27,7 +27,7 @@ python benchmark/compare_quads.py 20261127-q045-default 20261021-oracle-baseline
 
 ## Against 0.4.4, model by model
 
-One run each, so read it with the paired runs of decision 0027 (which say the same): mean scaled Jacobian better on 51 models and worse on 3, its 5th percentile 43 and 8, Hausdorff 31 and 12. Medians over the 70: mean scaled Jacobian 0.953 to 0.957, 5th percentile 0.768 to 0.800, Hausdorff 0.328% to 0.299%.
+One run each, so read it with the paired command-line runs (which say the same): mean scaled Jacobian better on 51 models and worse on 3, its 5th percentile 43 and 8, Hausdorff 31 and 12. Medians over the 70: mean scaled Jacobian 0.953 to 0.957, 5th percentile 0.768 to 0.800, Hausdorff 0.328% to 0.299%.
 
 | Model | 5th-percentile scaled Jacobian | Hausdorff | Irregular vertices |
 |---|---|---|---|
@@ -64,6 +64,6 @@ Eight models one at a time, through the add-on, both versions:
 
 The first pass of this benchmark was taken with every attempt at the full solver effort and came to 1,338 s, more than twice 0.4.4's time, where ten models from the command line had said half as long again. The same eight models one at a time took 382 s (+87%), the bunny 11.1 s where the command line had 4.2 s. The cause was not the add-on: the add-on's input is another draw (32-bit positions), and on that draw one of the bunny's later layouts met a count solve that ran to its node limit, 7 s where the first layout took 1.2 s. A run waits for its slowest attempt, and the ten-model timing had happened to hold few slow ones.
 
-Hence the cutoff in decision 0027 (the later attempts get a quarter of the solver effort), measured before this run: the same quality, 964 s in place of 1,338 s here, and +46% in place of +87% on the eight models.
+Hence the cutoff (the later attempts get a quarter of the solver effort), measured before this run: the same quality, 964 s in place of 1,338 s here, and +46% in place of +87% on the eight models.
 
 Files: [`quads_vs_oracle.md`](quads_vs_oracle.md) (every model), [`report.md`](report.md), `results.json`.

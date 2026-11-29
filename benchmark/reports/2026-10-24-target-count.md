@@ -35,4 +35,4 @@ Comparisons at the selected edge length are in the JSON. Most representable scal
 
 Timings are single-pass measurements under concurrent release validation. Difficult adaptive organic targets can be slow (up to 131 s here); they are not evidence that speed is unchanged. The usual cache avoids repeating upstream stages; solver/pattern search still adds work. No controlled worker-overhead or cross-version speed claim is made.
 
-Primary-source research and the design rationale are linked in [decision 0022](../../docs/decisions/0022-target-quad-count.md). Machine-readable measurements: [JSON](2026-10-24-target-count.json).
+Machine-readable measurements: [JSON](2026-10-24-target-count.json).

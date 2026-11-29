@@ -1,4 +1,4 @@
-//! The integrability residual F and its exact derivatives (decision 0007).
+//! The integrability residual F and its exact derivatives.
 //!
 //! For a free interior edge e = (a, b), with f holding a→b and g holding b→a:
 //!

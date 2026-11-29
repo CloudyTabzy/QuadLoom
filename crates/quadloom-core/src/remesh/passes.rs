@@ -30,7 +30,7 @@ const SMOOTH_STEP: f64 = 0.5;
 /// it by at most this fraction of the deviation bound. Vertices on folds of a
 /// faceted input then stay on them, so faces keep following its facets: on
 /// the benchmark this took the median Hausdorff distance from 1.7× to 0.75×
-/// the oracle's (the full bound allowed too much sliding; decision 0004).
+/// the oracle's (the full bound allowed too much sliding).
 const SMOOTH_DEVIATION: f64 = 0.25;
 /// Quality guard: an operation may not leave a face with a radius ratio below
 /// `min(QUALITY_FLOOR, worst ratio among the faces it replaces)`. So it can

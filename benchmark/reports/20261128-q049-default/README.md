@@ -21,7 +21,7 @@ python benchmark/compare_quads.py 20261128-q049-default 20261021-oracle-baseline
 | Hausdorff, % of the diagonal | 0.302 | 0.491 | 47 of 60 | 46 |
 | Tool time, s | 2.9 | 13.0 | 59 of 60 | 60 |
 
-- Further than 1% from the input: 1 result, `common3d/suzanne` at 1.43% (a stray triangle of the input lying in the mirror plane, decision 0030), as in 0.4.8.
+- Further than 1% from the input: 1 result, `common3d/suzanne` at 1.43% (a stray triangle of the input lying in the mirror plane), as in 0.4.8.
 - With an inverted or degenerate quad: 36 (0.4.8: 37; the oracle: 52).
 
 ## Against 0.4.8, model by model

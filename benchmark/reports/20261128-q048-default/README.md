@@ -8,7 +8,7 @@ python benchmark/report.py 20261128-q048-default --tool quadloom
 python benchmark/compare_quads.py 20261128-q048-default 20261021-oracle-baseline
 ```
 
-Two things changed at once here, the count solver and the Symmetry default. The count solver alone is scored as pairs through the command line, Symmetry off, in decision 0029. This run shows what an add-on user gets.
+Two things changed at once here, the count solver and the Symmetry default. The count solver alone is scored as pairs through the command line, Symmetry off. This run shows what an add-on user gets.
 
 ## Result
 
@@ -33,12 +33,12 @@ Two things changed at once here, the count solver and the Symmetry default. The 
 **561 s for the 70 models, against 683 s in 0.4.6** (the add-on's own time, summed): 18% less. The median model takes 0.75 times what it did.
 
 - **Mirrored models take half the time:** 200 s to 96 s over the 34 (the oloid 14 s to 3 s, SheenChair 19 s to 7 s, `thingi10k/756803` 44 s to 18 s).
-- **The others:** 483 s to 466 s. ChronographWatch 80 s to 40 s and `thingi10k/271869` 29 s to 15 s, from the new solver; DragonAttenuation 15 s to 41 s, its count stage (decision 0029), and ABeautifulGame 38 s to 47 s.
+- **The others:** 483 s to 466 s. ChronographWatch 80 s to 40 s and `thingi10k/271869` 29 s to 15 s, from the new solver; DragonAttenuation 15 s to 41 s, its count stage, and ABeautifulGame 38 s to 47 s.
 - With two Blender processes at once a small model's time moves by a second or two with what runs beside it.
 
 ## Against 0.4.6, model by model
 
-One run each. Auto Detect mirrored 34 models, the same 34 decision 0028 found symmetric (one plane on 25, two on 9, read from the results: a mirrored result matches its mirror image to a millionth of the diagonal).
+One run each. Auto Detect mirrored 34 models, the same 34 found symmetric with 0.4.6 (one plane on 25, two on 9, read from the results: a mirrored result matches its mirror image to a millionth of the diagonal).
 
 | | Mirrored (34) | Whole (36) |
 |---|---|---|
@@ -51,9 +51,9 @@ One run each. Auto Detect mirrored 34 models, the same 34 decision 0028 found sy
 | Quads | +1.9% | +1.5% |
 | Time | 200 s to 96 s | 483 s to 466 s |
 
-- **Mirrored:** better quads and half the time, for a little more distance from the input. The largest moves in Hausdorff: the ogre 0.29% to 0.75%, the teapot 0.25% to 0.49%, `thingi10k/1706457` 0.26% to 0.45%, the beetle 0.32% to 0.55%. As decision 0028 found: a face lying in the mirror plane is left out, and a fault on the side remeshed appears on both.
+- **Mirrored:** better quads and half the time, for a little more distance from the input. The largest moves in Hausdorff: the ogre 0.29% to 0.75%, the teapot 0.25% to 0.49%, `thingi10k/1706457` 0.26% to 0.45%, the beetle 0.32% to 0.55%. As with 0.4.6's Symmetry: a face lying in the mirror plane is left out, and a fault on the side remeshed appears on both.
 - **Whole:** within what one run's chance gives, mean distance a little better.
 
 ## What it does not show
 
-A run's chance swing: these are single runs. Decision 0029's paired runs are the solver's measurement.
+A run's chance swing: these are single runs. The paired command-line runs are the solver's measurement.

@@ -1,4 +1,4 @@
-//! Objective and Newton–KKT solve of the rectangular frame (decision 0007).
+//! Objective and Newton–KKT solve of the rectangular frame.
 //!
 //! Minimizes the quadratic Φ(x) = ½·xᵀHx + g0ᵀx over the unknowns, subject to
 //! F(x) = 0 on the free edges. Each Newton step solves the KKT system

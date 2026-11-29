@@ -108,7 +108,7 @@ def test_low_impossible_target_is_bounded_and_warned():
     result = native.run(*cube(), native.Control(), params={"quad": {"target_quads": 1}})
     count = check_topology(result)
     assert count >= 6
-    # Eight sizes at the usual balance, four at each of the two lighter ones (decision 0034).
+    # Eight sizes at the usual balance, four at each of the two lighter ones.
     assert result["quads"]["report"]["target_attempts"] <= 8 + 4 + 4
     assert any("target" in w["message"].lower() for w in result["warnings"])
 

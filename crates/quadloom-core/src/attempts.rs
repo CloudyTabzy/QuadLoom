@@ -3,8 +3,8 @@
 //! The layout is built greedily and what it comes to is chaotic: a change
 //! that means nothing (the prep remesh's tolerance a twentieth of a percent
 //! larger) gives nineteen models in twenty another result, and three in ten
-//! one whose worst quads differ by more than 0.05 in scaled Jacobian
-//! (decisions 0026 and 0027). So one layout is one draw. This module draws
+//! one whose worst quads differ by more than 0.05 in scaled Jacobian.
+//! So one layout is one draw. This module draws
 //! again: each part is laid out with other seeds
 //! ([`trace::compute_parts`]), every layout gets its quads, the quads of
 //! each part are scored against the surface they stand for ([`Score`]), and
@@ -24,7 +24,6 @@
 //! depends on early choices (Gomes, Selman & Kautz 1998); a multi-start
 //! greedy with a local search after each start is GRASP (Feo & Resende
 //! 1995), which is this pipeline's shape: a greedy layout, then a relaxer.
-//! Decision 0027 has the sources and the measurements.
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 

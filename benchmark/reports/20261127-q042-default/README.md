@@ -31,6 +31,6 @@ Mean scaled Jacobian better on 53, its 5th percentile on 53, mean distance on 40
 
 ## Where it is still behind
 
-`common3d/suzanne` (1.48% from its input) and `thingi10k/906891` (1.24%). `thingi10k/1514900` and `650187` still get about 128,000 quads as thin closed parts. Decision 0024 lists what is left.
+`common3d/suzanne` (1.48% from its input) and `thingi10k/906891` (1.24%). `thingi10k/1514900` and `650187` still get about 128,000 quads as thin closed parts.
 
 Files: [`quads_vs_oracle.md`](quads_vs_oracle.md) (every model), [`report.md`](report.md), `results.json`.

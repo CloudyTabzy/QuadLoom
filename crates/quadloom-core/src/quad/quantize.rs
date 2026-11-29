@@ -72,7 +72,7 @@ pub fn quantize(
 /// target count, where every segment is shorter than a quad, a unit of
 /// pattern cost is otherwise worth several quads on each segment, and the
 /// solver buys valid patterns with counts far over the target
-/// (`quad::target`, decision 0034).
+/// (`quad::target`).
 pub fn quantize_balanced(
     segments: &Segments,
     targets: &[f64],

@@ -85,7 +85,7 @@ pub struct Settings {
 /// another way, as randomised restarts do for a search that breaks ties by a
 /// fixed rule (Gomes, Selman & Kautz 1998, whose "heuristic equivalence"
 /// this band is). At 5%, 10% and 20% the best of several seeds gains the
-/// same, within what the 70 benchmark models can tell (decision 0027).
+/// same, within what the 70 benchmark models can tell.
 const EQUIVALENT: f64 = 0.1;
 
 impl Settings {

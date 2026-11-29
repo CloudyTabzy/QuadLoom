@@ -1,4 +1,4 @@
-//! Quads round thin parts (decision 0026).
+//! Quads round thin parts.
 //!
 //! Quad size follows the model's size and, by Adaptive Detail, its
 //! triangles' size. Neither knows how thick a part is: at a low Density or

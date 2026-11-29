@@ -293,7 +293,7 @@ fn cancel_honoured() {
 fn perf_dense_scan_remeshes_in_time() {
     // A 708×708 wavy grid ≈ 1M triangles, remeshed at the automatic target
     // (≈155k output faces, the oracle's density). Budget 40 s: ~29–31 s here,
-    // memory-bound on the directed-edge map (see decision 0004).
+    // memory-bound on the directed-edge map.
     let n = 708u32;
     let mut p = Vec::new();
     for y in 0..=n {

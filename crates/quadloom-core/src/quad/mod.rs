@@ -47,7 +47,7 @@ use smooth::Hold;
 /// like 0.56, 0.85, 1.03, 1.16, 1.27 of their spread for N = 2 to 6, and
 /// measured on the 70 benchmark models four attempts keep 82% of what six
 /// gain (three: 67%). The later attempts run side by side, so three and
-/// four cost the same, about half as long again as one (decision 0027).
+/// four cost the same, about half as long again as one.
 /// The add-on's Layout Attempts starts at the same number.
 pub const DEFAULT_ATTEMPTS: usize = 4;
 

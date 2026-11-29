@@ -3,8 +3,7 @@
 //! The prep mesh is cut along its feature lines, and field-aligned paths are
 //! traced on a graph of (vertex, field direction) nodes until every patch is
 //! a disk with 3 to `max_sides` convex corners (Pietroni et al., *Reliable
-//! Feature-Line Driven Quad-Remeshing*, SIGGRAPH 2021, §5). See
-//! decisions 0006 (field-traced layout) and 0008 (quads from the layout).
+//! Feature-Line Driven Quad-Remeshing*, SIGGRAPH 2021, §5).
 
 pub mod cut;
 pub mod graph;

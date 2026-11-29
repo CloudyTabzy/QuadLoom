@@ -1,6 +1,6 @@
 //! Frame setup: unit-area geometry, the transport between neighbouring faces,
-//! held faces, corner signs, odd singularities and cone one-rings (decision
-//! 0007). A cone is a field singularity or an odd vertex; its one-ring has no
+//! held faces, corner signs, odd singularities and cone one-rings. A cone is
+//! a field singularity or an odd vertex; its one-ring has no
 //! integrability constraint and its faces are held.
 //!
 //! Notation (shared with `residual.rs`): face `f = [i, j, k]` is
@@ -305,7 +305,7 @@ fn corner_of(t: &[u32; 3], v: u32) -> Option<usize> {
     t.iter().position(|&x| x == v)
 }
 
-/// The sign of v at every corner, and the odd vertices (decision 0007).
+/// The sign of v at every corner, and the odd vertices.
 ///
 /// Around each vertex m, a sign spreads across the fan: an interior edge {m, x}
 /// with an odd quarter-turn jump flips it. If two routes disagree, m is odd.

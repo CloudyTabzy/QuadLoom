@@ -399,7 +399,7 @@ class QUADLOOM_PG_settings(bpy.types.PropertyGroup):
         precision=3,
     )
 
-    # --- Attributes (decision 0019) ---------------------------------------------
+    # --- Attributes ----------------------------------------------------------------
     keep_attributes: BoolProperty(
         name="Keep Attributes",
         description="Carry the source's UV maps, materials, vertex groups, colors and rig over to the result",

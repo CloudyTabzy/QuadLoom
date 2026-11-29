@@ -28,9 +28,9 @@ python benchmark/compare_quads.py 20261127-q044-default 20261021-oracle-baseline
 
 ## How much of that is the version
 
-**Read these counts with decision 0026 in hand: a single run moves by this much on its own.** 0.4.3 run twice from the command line, the second time with a tolerance changed by 0.05%, is better than the oracle on 51 and then 48 of 60 by mean scaled Jacobian, and on 45 and then 46 by Hausdorff. This run and 0.4.2's are one run each.
+**Read these counts knowing that a single run moves by this much on its own.** 0.4.3 run twice from the command line, the second time with a tolerance changed by 0.05%, is better than the oracle on 51 and then 48 of 60 by mean scaled Jacobian, and on 45 and then 46 by Hausdorff. This run and 0.4.2's are one run each.
 
-What holds beyond that, from the paired command-line runs (decision 0026) and from looking at the models:
+What holds beyond that, from the paired command-line runs and from looking at the models:
 
 - `thingi10k/906891` keeps its pin holes: 1.24% off its input to 0.37%.
 - Model by model against 0.4.2, the Hausdorff distance is better on 37 and worse on 21 (median over the 70: 0.372% to 0.328%); quad shape is even (mean scaled Jacobian better on 31, worse on 28).
@@ -39,6 +39,6 @@ What holds beyond that, from the paired command-line runs (decision 0026) and fr
 
 ## Found by this run
 
-The first pass of this benchmark had AntiqueCamera at 270 s. The cause was a search in the relaxer with no bound, fixed before this run (decision 0026); the same model now takes 25 s here, and the run as a whole is 60 s shorter than 0.4.2's.
+The first pass of this benchmark had AntiqueCamera at 270 s. The cause was a search in the relaxer with no bound, fixed before this run; the same model now takes 25 s here, and the run as a whole is 60 s shorter than 0.4.2's.
 
 Files: [`quads_vs_oracle.md`](quads_vs_oracle.md) (every model), [`report.md`](report.md), `results.json`.
