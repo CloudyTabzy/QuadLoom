@@ -42,7 +42,8 @@ impl Warning {
 
 /// Fallback patterns above this share of patches are worth a warning.
 const FALLBACK_WARN_SHARE: f64 = 0.02;
-/// A kept side with less than this share of the surface is worth a warning.
+/// A kept side with less than this share of the surface (for one plane;
+/// half as much for each plane more) is worth a warning.
 const SMALL_SIDE_SHARE: f64 = 0.25;
 
 /// Everything a successful run produces.
@@ -174,7 +175,21 @@ pub fn run_upstream(
     // Symmetry: keep one side of the planes; the cut becomes a feature line.
     let mut warnings: Vec<Warning> = Vec::new();
     let (mut planes, mut seam) = (Vec::new(), Vec::new());
+    // Only the quad mesh is mirrored. Asked for by hand, the planes are cut
+    // anyway, and a warning says the result is one side; Auto Detect, which
+    // the add-on has on by default, looks for none when there is nothing it
+    // could mirror.
+    let mirrorable = params.quad.enabled && params.trace.enabled && params.field.enabled;
     let symmetry_report = params.symmetry.enabled().then(|| {
+        if params.symmetry.auto_detect && !mirrorable {
+            return SymmetryReport {
+                asymmetry: [-1.0; 3],
+                worst: [-1.0; 3],
+                kept_share: 1.0,
+                skipped: Some("no quad mesh is built, so there is nothing to mirror".into()),
+                ..SymmetryReport::default()
+            };
+        }
         let (found, mut report) =
             symmetry::planes(&repaired.positions, &repaired.triangles, &params.symmetry);
         if !found.is_empty() {
@@ -375,11 +390,14 @@ pub fn finish(upstream: Upstream, params: &Params, control: &Control) -> Result<
                 base * params.quad.edge_scale
             };
             let mut local = local_size(&positions, &triangles, base, params.quad.adaptivity, &part_scale);
-            let thin = quad::turn::cap(&mut local, &positions, &triangles, &feature_edges, unit);
+            let thin = quad::turn::cap(&mut local, &positions, &triangles, &feature_edges, unit, &planes);
             // All ones is no size field at all.
             let local = (params.quad.adaptivity > 0.0 || !part_scale.is_empty() || thin > 0).then_some(local);
-            let sizing =
-                quad::Sizing { scales: frame.as_ref().map(|f| f.scales.as_slice()), local: local.as_deref() };
+            let sizing = quad::Sizing {
+                scales: frame.as_ref().map(|f| f.scales.as_slice()),
+                local: local.as_deref(),
+                mirror: &planes,
+            };
             let built = if params.quad.target_quads > 0 {
                 quad::target::compute(layout, sizing, &params.quad, 1usize << planes.len(), control)
             } else {
@@ -898,6 +916,13 @@ fn symmetry_warnings(
 ) {
     let stage = Stage::Repair;
     let names = ["X", "Y", "Z"];
+    // Auto Detect finding nothing is an answer, not a problem: it is on by
+    // default in the add-on, and most models have no mirror plane. The
+    // report's `skipped` says why.
+    let found_nothing = report.axes.iter().all(|&a| !a);
+    if params.auto_detect && found_nothing && report.kept_share >= 1.0 {
+        return;
+    }
     if let Some(reason) = &report.skipped {
         let hint = if reason.contains("kept side") {
             "the mesh lies on the other side: try Keep Negative Side, or move the object's origin to its middle"
@@ -937,7 +962,12 @@ fn symmetry_warnings(
             }
         }
     }
-    if report.kept_share < SMALL_SIDE_SHARE {
+    // Each plane halves what is kept: an eighth of a symmetric box is all of
+    // it, mirrored three times. What is too little is less than a quarter
+    // of the share the planes leave.
+    let planes = report.axes.iter().filter(|&&a| a).count().max(1) as i32;
+    let expected = 0.5f64.powi(planes - 1);
+    if report.kept_share < SMALL_SIDE_SHARE * expected {
         out.push(Warning::new(
             stage,
             format!("only {:.0}% of the surface is on the kept side of the plane", 100.0 * report.kept_share),
@@ -1265,7 +1295,7 @@ mod tests {
         let unit = 0.3;
         let mut local = vec![1.0; kept.triangles.len()];
         assert_eq!(
-            quad::turn::cap(&mut local, &kept.positions, &kept.triangles, &kept.feature_edges, unit),
+            quad::turn::cap(&mut local, &kept.positions, &kept.triangles, &kept.feature_edges, unit, &[]),
             0
         );
     }

@@ -419,8 +419,14 @@ def build_steps(snapshot, result, scene):
     return made
 
 
-def build_result(snapshot, result, scene):
-    """Creates a new object from a run result. Never touches the source object.
+def build_result(snapshot, result, scene, replace=None):
+    """Creates a new object from a run result, or gives `replace` (an earlier result) the new
+    mesh in place. Never touches the source object.
+
+    Replacing keeps the object: its name, collections, transform parent and the modifiers the
+    user added. What the earlier run put on it goes with the old mesh, or is taken off: its
+    vertex groups (they weighted the old mesh's vertices) and the Armature modifiers Bind to Rig
+    added (named in its "quadloom_rig_modifiers").
 
     Raises ValueError (without leaving partial data behind) if the result is malformed.
     """
@@ -467,9 +473,31 @@ def build_result(snapshot, result, scene):
                 attr = mesh.attributes.new(attr_name, "FLOAT", "FACE")
                 attr.data.foreach_set("value", values)
 
-        obj = bpy.data.objects.new(name, mesh)
+        if replace is not None:
+            obj = replace
+            old = obj.data
+            obj.data = mesh
+            obj.vertex_groups.clear()
+            for modifier_name in str(obj.get("quadloom_rig_modifiers", "")).split("\n"):
+                modifier = obj.modifiers.get(modifier_name)
+                if modifier is not None and modifier.type == "ARMATURE":
+                    obj.modifiers.remove(modifier)
+            if "quadloom_rig_modifiers" in obj:
+                del obj["quadloom_rig_modifiers"]
+            if obj.get("quadloom_rig_parent"):
+                obj.parent = None
+                del obj["quadloom_rig_parent"]
+            if old is not None and old.users == 0:
+                bpy.data.meshes.remove(old)
+            mesh.name = name
+            try:
+                obj.hide_set(False)
+            except RuntimeError:  # not in the active view layer
+                pass
+        else:
+            obj = bpy.data.objects.new(name, mesh)
+            _target_collection(snapshot, scene).objects.link(obj)
         obj.matrix_world = snapshot.matrix_world
-        _target_collection(snapshot, scene).objects.link(obj)
         obj["quadloom_report"] = json.dumps(
             {key: dict(result[key]) for key in ("validation", "repair", "features") if key in result}
             | ({"trace": dict(result["trace"]["report"])} if result.get("trace") else {})
@@ -477,8 +505,9 @@ def build_result(snapshot, result, scene):
             | ({"quads": dict(quads["report"])} if quads else {})
         )
     except Exception:
-        if obj is not None:
+        if obj is not None and obj is not replace:
             bpy.data.objects.remove(obj)
-        bpy.data.meshes.remove(mesh)
+        if mesh.users == 0:
+            bpy.data.meshes.remove(mesh)
         raise
     return obj

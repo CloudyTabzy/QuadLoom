@@ -19,6 +19,7 @@ use std::collections::VecDeque;
 use faer::linalg::solvers::Solve;
 use faer::sparse::{SparseColMat, Triplet};
 use faer::{Mat, Side};
+use rayon::prelude::*;
 use tinyvec::TinyVec;
 
 use super::pattern::center_deficit;
@@ -61,8 +62,27 @@ pub fn quantize(
     effort: f64,
     control: &Control,
 ) -> Result<Vec<u32>, Error> {
+    quantize_balanced(segments, targets, regularity, effort, 1.0, control)
+}
+
+/// [`quantize`] with the deviation of segment `s` weighed by `1 / max(t,
+/// least)` (its target `t`). `least` 1 is the usual balance: deviation is
+/// relative on long segments and absolute on short ones. Under 1, short
+/// segments' deviations weigh more against the pattern cost: at a coarse
+/// target count, where every segment is shorter than a quad, a unit of
+/// pattern cost is otherwise worth several quads on each segment, and the
+/// solver buys valid patterns with counts far over the target
+/// (`quad::target`, decision 0034).
+pub fn quantize_balanced(
+    segments: &Segments,
+    targets: &[f64],
+    regularity: f64,
+    effort: f64,
+    least: f64,
+    control: &Control,
+) -> Result<Vec<u32>, Error> {
     let stage = Stage::Quantize;
-    let q = Problem::new(segments, targets, regularity);
+    let q = Problem::new(segments, targets, regularity, least);
     control.checkpoint(stage)?;
     let mut n = q.relaxed()?;
     control.checkpoint(stage)?;
@@ -74,18 +94,60 @@ pub fn quantize(
     q.fix_parity(&mut n);
     control.checkpoint(stage)?;
     control.set_progress(stage, 0.2);
-    // The integer program of each connected part, seeded with these counts,
-    // keeps only real improvements.
-    let spec = super::ilp::Spec { segments, targets, fixed: &q.fixed, regularity, effort };
-    let mut accept = |old: &[u32], new: &[u32], changed: &[usize]| q.improves(old, new, changed);
-    super::ilp::refine(spec, &mut n, &mut accept);
-    // Then region by region where problems remain.
+    // Then each connected part's counts as a bidirected flow, from these.
+    let parts = super::flowmodel::parts(segments, &q.fixed);
+    let current: &[u32] = &n;
+    let solved: Vec<Option<(super::flowmodel::Model, Vec<i64>)>> = parts
+        .par_iter()
+        .map(|part| {
+            let (model, mut flow) = super::flowmodel::build(
+                segments,
+                targets,
+                &q.fixed,
+                &q.floor,
+                regularity,
+                least,
+                &part.patches,
+                current,
+            )?;
+            solve_part(&model, &mut flow, effort);
+            Some((model, flow))
+        })
+        .collect();
+    for (model, flow) in solved.into_iter().flatten() {
+        super::flowmodel::read(&model, &flow, &mut n);
+    }
     control.checkpoint(stage)?;
-    control.set_progress(stage, 0.6);
-    let bad = |n: &[u32], p: usize| q.patch_cost(n, p) > 0.0;
-    super::ilp::neighbourhoods(spec, &mut n, &bad, &mut accept, control)?;
     Ok(n)
 }
+
+/// Solves one part's flow: [`crate::flow::refine`]'s rounds, then, if they
+/// could not prove the flow optimal, a branch and bound
+/// ([`crate::flow::integer::polish`]) whose nodes grow dearer with the
+/// part: fewer of them past [`NODES_UP_TO`] edges, none past
+/// [`SEARCH_UP_TO`]. The budgets scale with the solver effort.
+fn solve_part(model: &super::flowmodel::Model, flow: &mut [i64], effort: f64) {
+    let edges = model.net.edges.len().max(1) as f64;
+    let rounds = (ROUNDS * effort).ceil().max(4.0) as usize;
+    let branches = (BRANCHES * effort).ceil().max(4.0) as usize;
+    let limits = crate::flow::Limits { rounds, branches, ..crate::flow::Limits::default() };
+    let outcome = crate::flow::refine(&model.net, flow, limits);
+    if !outcome.optimal && edges <= SEARCH_UP_TO {
+        let nodes = (NODES * effort * (NODES_UP_TO / edges).min(1.0)).ceil().max(20.0) as u64;
+        crate::flow::integer::polish(&model.net, flow, nodes);
+    }
+}
+
+/// [`crate::flow::refine`]'s rounds and branch-and-bound nodes per round,
+/// at solver effort 1.
+const ROUNDS: f64 = 64.0;
+const BRANCHES: f64 = 32.0;
+/// The last branch and bound's nodes, at solver effort 1, for a part of up
+/// to [`NODES_UP_TO`] edges; none at all past [`SEARCH_UP_TO`], where one
+/// node of the integer program takes longer than all the rounds.
+const NODES: f64 = 2000.0;
+const NODES_UP_TO: f64 = 3_000.0;
+const SEARCH_UP_TO: f64 = 12_000.0;
 
 /// Target-only move candidates. A chord is only a proposal: callers must
 /// recheck complete side sums, parity, fixed counts and pattern validity.
@@ -95,7 +157,7 @@ pub(super) fn target_moves(
     targets: &[f64],
     control: &Control,
 ) -> Result<Vec<Vec<usize>>, Error> {
-    let problem = Problem::new(segments, targets, 0.0);
+    let problem = Problem::new(segments, targets, 0.0, 1.0);
     let seeds = counts.len().min(256);
     let mut moves = Vec::new();
     for i in 0..seeds {
@@ -126,28 +188,16 @@ struct Problem<'a> {
 }
 
 impl<'a> Problem<'a> {
-    fn new(segments: &'a Segments, targets: &'a [f64], regularity: f64) -> Self {
+    fn new(segments: &'a Segments, targets: &'a [f64], regularity: f64, least: f64) -> Self {
         let fixed = segments
             .segments
             .iter()
             .map(|s| s.polyline.then_some(2 * s.vertices.len().saturating_sub(1).max(1) as u32))
             .collect();
         // Relative deviation: long segments tolerate an extra quad more easily.
-        let weight = targets.iter().map(|&t| 1.0 / t.max(1.0)).collect();
+        let weight = targets.iter().map(|&t| 1.0 / t.max(least)).collect();
         let floor = targets.iter().enumerate().map(|(s, &t)| floor_of(segments, s, t)).collect();
         Self { segments, targets, regularity, fixed, weight, floor }
-    }
-
-    /// Whether the counts `new`, which differ from `old` in the segments
-    /// `changed` only, are the better: every patch those are sides of has an
-    /// even total, and the cost is lower. Only those segments and patches
-    /// are looked at, the rest being the same in both.
-    fn improves(&self, old: &[u32], new: &[u32], changed: &[usize]) -> bool {
-        let even = changed
-            .iter()
-            .flat_map(|&s| self.patches_of(s))
-            .all(|p| self.side_counts(new, p).is_none_or(|l| l.iter().sum::<u32>() % 2 == 0));
-        even && self.cost_of(new, changed) < self.cost_of(old, changed) - 1e-9
     }
 
     fn side_counts(&self, n: &[u32], p: usize) -> Option<TinyVec<[u32; 8]>> {

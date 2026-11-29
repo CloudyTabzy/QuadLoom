@@ -64,6 +64,51 @@ pub struct Plane {
     pub offset: f64,
 }
 
+impl Plane {
+    /// The mirror image of point `p`.
+    pub fn reflect(self, p: DVec3) -> DVec3 {
+        let mut q = p;
+        if let Some(c) = q.as_mut().get_mut(self.axis) {
+            *c = 2.0 * self.offset - *c;
+        }
+        q
+    }
+
+    /// The mirror image of direction `v`.
+    pub fn reflect_vector(self, v: DVec3) -> DVec3 {
+        let mut w = v;
+        if let Some(c) = w.as_mut().get_mut(self.axis) {
+            *c = -*c;
+        }
+        w
+    }
+
+    /// How far `p` is from the plane.
+    pub fn distance(self, p: DVec3) -> f64 {
+        p.to_array().get(self.axis).map_or(f64::INFINITY, |&c| (c - self.offset).abs())
+    }
+
+    /// `p` put on the plane.
+    pub fn project(self, p: DVec3) -> DVec3 {
+        let mut q = p;
+        if let Some(c) = q.as_mut().get_mut(self.axis) {
+            *c = self.offset;
+        }
+        q
+    }
+}
+
+/// How near a mirror plane a point of a mesh with these points must be to
+/// lie on it ([`ON_PLANE`] of their bounding-box diagonal, and a few steps
+/// of a 32-bit coordinate).
+pub fn on_plane_distance(positions: &[DVec3]) -> f64 {
+    let (lo, hi) = bounds(positions);
+    if !(lo.is_finite() && hi.is_finite()) {
+        return 0.0;
+    }
+    snap_distance(lo, hi)
+}
+
 /// The whole model a mesh stands for: itself, or the kept side of mirror
 /// planes together with its copies.
 ///
@@ -117,6 +162,51 @@ const ON_PLANE: f64 = 1e-6;
 fn snap_distance(lo: DVec3, hi: DVec3) -> f64 {
     let far = lo.abs().max(hi.abs()).max_element();
     (ON_PLANE * (hi - lo).length()).max(4.0 * f64::from(f32::EPSILON) * far).max(1e-300)
+}
+
+/// A face at the seam whose normal leans out of the mirror plane by more
+/// than this (the sine of 17.5°) meets its mirror image at more than the
+/// feature angle's default of 35°: the seam is a crease of the whole model
+/// there.
+pub const SMOOTH_ACROSS: f64 = 0.300_705_799_504_273;
+
+/// The edges of `triangles` lying on one of `mirror`'s planes (within
+/// `near`) whose faces all cross the plane smoothly, as a whole model's
+/// surface does at its middle: none leans out of the plane by more than
+/// [`SMOOTH_ACROSS`]. The others are where the seam is a crease of the
+/// model: a ridge along its middle, or a crease the model has in the plane
+/// (the oloid's edges lie in its two planes).
+pub fn smooth_across(
+    positions: &[DVec3],
+    triangles: &[[u32; 3]],
+    mirror: &[Plane],
+    near: f64,
+) -> hashbrown::HashSet<(u32, u32)> {
+    let mut crease: hashbrown::HashSet<(u32, u32)> = hashbrown::HashSet::new();
+    let mut seen: hashbrown::HashSet<(u32, u32)> = hashbrown::HashSet::new();
+    if mirror.is_empty() {
+        return seen;
+    }
+    let at = |v: u32| positions.get(v as usize).copied().unwrap_or(DVec3::ZERO);
+    for t in triangles {
+        let normal = (at(t[1]) - at(t[0])).cross(at(t[2]) - at(t[0])).normalize_or_zero();
+        for i in 0..3 {
+            let (a, b) = (t[i], t[(i + 1) % 3]);
+            let Some(plane) =
+                mirror.iter().find(|plane| plane.distance(at(a)) <= near && plane.distance(at(b)) <= near)
+            else {
+                continue;
+            };
+            let key = (a.min(b), a.max(b));
+            seen.insert(key);
+            let lean = normal.to_array().get(plane.axis).map_or(1.0, |c| c.abs());
+            if normal == DVec3::ZERO || lean > SMOOTH_ACROSS {
+                crease.insert(key);
+            }
+        }
+    }
+    seen.retain(|key| !crease.contains(key));
+    seen
 }
 
 /// What symmetry did.
@@ -654,6 +744,56 @@ mod tests {
     }
 
     #[test]
+    fn the_seam_is_smooth_where_the_faces_cross_the_plane() {
+        let plane = Plane { axis: 0, offset: 0.0 };
+        // A face standing across the plane x = 0, and one leaning out of it
+        // as one side of a ridge along the plane does.
+        let p = [
+            DVec3::new(0.0, 0.0, 0.0),
+            DVec3::new(0.0, 1.0, 0.0),
+            DVec3::new(1.0, 0.0, 0.0),
+            DVec3::new(0.0, 0.0, 1.0),
+            DVec3::new(0.0, 1.0, 1.0),
+            DVec3::new(1.0, 0.0, 0.2),
+        ];
+        let smooth = smooth_across(&p, &[[0, 2, 1], [3, 4, 5]], &[plane], 1e-9);
+        assert!(smooth.contains(&(0, 1)), "{smooth:?}");
+        assert!(!smooth.contains(&(3, 4)), "{smooth:?}");
+        assert_eq!(smooth.len(), 1);
+        assert!(smooth_across(&p, &[[0, 2, 1]], &[], 1e-9).is_empty());
+    }
+
+    #[test]
+    fn the_corners_where_planes_meet_stay_on_a_cube() {
+        // Three planes cut a cube into eighths; each face's centre is where
+        // two of them meet on it. The seams turn a right angle there, and a
+        // vertex there that slid along them would leave a dent in the face.
+        let (p, t, _) = cube(4);
+        let flat: Vec<f32> = p.iter().flat_map(|v| [v.x as f32, v.y as f32, v.z as f32]).collect();
+        let idx: Vec<u32> = t.iter().flatten().copied().collect();
+        let mut params = Params::default();
+        params.symmetry.auto_detect = true;
+        let out = crate::pipeline::run(&flat, &idx, &FeatureInput::default(), &params, &Control::default())
+            .unwrap();
+        assert_eq!(out.symmetry.as_ref().unwrap().axes, [true; 3]);
+        let q = out.quads.unwrap();
+        let (lo, hi) = bounds(&p);
+        let centre = 0.5 * (lo + hi);
+        for axis in 0..3 {
+            for end in [lo[axis], hi[axis]] {
+                let mut face = centre;
+                face[axis] = end;
+                let nearest =
+                    q.mesh.positions.iter().map(|&v| (v - face).length()).fold(f64::INFINITY, f64::min);
+                assert!(
+                    nearest < 1e-9 * (hi - lo).length().max(1.0),
+                    "{face}: nearest vertex {nearest} away"
+                );
+            }
+        }
+    }
+
+    #[test]
     fn two_planes_give_quarter_symmetry() {
         let (p, t) = torus(48, 24);
         let flat: Vec<f32> = p.iter().flat_map(|v| [v.x as f32, v.y as f32, v.z as f32]).collect();
@@ -715,6 +855,54 @@ mod tests {
         let shifted: Vec<DVec3> = p.iter().map(|&v| v - DVec3::new(0.9, 0.0, 0.0)).collect();
         let out = run_with(&shifted, &t, [true, false, false], false);
         assert!(warned(&out, "of the surface is on the kept side"), "{:?}", out.warnings);
+    }
+
+    #[test]
+    fn auto_detect_finding_nothing_is_not_a_warning() {
+        // Auto Detect is on by default in the add-on: on a mesh with no mirror
+        // plane it says so in the report, and the run has no warning for it.
+        let (p, t) = torus(48, 24);
+        let lopsided: Vec<DVec3> = p
+            .iter()
+            .map(|&v| {
+                v * DVec3::new(if v.x > 0.0 { 1.5 } else { 1.0 }, if v.y > 0.0 { 1.3 } else { 1.0 }, 1.0)
+            })
+            .map(|v| if v.z > 0.0 { v * DVec3::new(1.0, 1.0, 1.8) } else { v })
+            .collect();
+        let flat: Vec<f32> = lopsided.iter().flat_map(|v| [v.x as f32, v.y as f32, v.z as f32]).collect();
+        let idx: Vec<u32> = t.iter().flatten().copied().collect();
+        let mut params = Params::default();
+        params.symmetry.auto_detect = true;
+        let out = crate::pipeline::run(&flat, &idx, &FeatureInput::default(), &params, &Control::default())
+            .unwrap();
+        let report = out.symmetry.unwrap();
+        assert_eq!(report.axes, [false; 3]);
+        assert!(
+            report.skipped.as_deref().is_some_and(|s| s.starts_with("no symmetry plane found")),
+            "{report:?}"
+        );
+        assert!(out.warnings.is_empty(), "{:?}", out.warnings);
+        assert!(out.quads.is_some());
+        // A symmetric torus has three planes: an eighth of it is kept, which
+        // is all there should be, and no warning says it is too little.
+        let flat: Vec<f32> = p.iter().flat_map(|v| [v.x as f32, v.y as f32, v.z as f32]).collect();
+        let out = crate::pipeline::run(&flat, &idx, &FeatureInput::default(), &params, &Control::default())
+            .unwrap();
+        let report = out.symmetry.unwrap();
+        assert_eq!(report.axes, [true; 3]);
+        assert!((report.kept_share - 0.125).abs() < 0.02, "{report:?}");
+        assert!(out.warnings.is_empty(), "{:?}", out.warnings);
+        // With no quad mesh to mirror, Auto Detect does not cut the mesh at all.
+        params.quad.enabled = false;
+        let out = crate::pipeline::run(&flat, &idx, &FeatureInput::default(), &params, &Control::default())
+            .unwrap();
+        let report = out.symmetry.unwrap();
+        assert_eq!(report.axes, [false; 3]);
+        assert!(report.skipped.as_deref().is_some_and(|s| s.starts_with("no quad mesh")), "{report:?}");
+        assert!(out.warnings.iter().all(|w| !w.message.contains("symmetry")), "{:?}", out.warnings);
+        assert!(
+            out.mesh.positions.iter().any(|v| v.x < -0.5) && out.mesh.positions.iter().any(|v| v.x > 0.5)
+        );
     }
 
     #[test]

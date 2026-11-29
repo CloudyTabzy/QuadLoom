@@ -26,7 +26,7 @@ PRESETS = {name: {**_COMMON, **values} for name, values in PRESETS.items()}
 # Quad edge length at Density 1, as a multiple of the prep remesh's edge.
 BASE_EDGE_SCALE = 0.75
 
-# Solver Effort: multiples of the quad-count solver's node limits.
+# Solver Effort: multiples of the quad-count solver's budgets (its rounds and search nodes).
 SOLVER_EFFORT = {"FAST": 0.25, "BALANCED": 1.0, "THOROUGH": 4.0}
 
 # Regularity 0–1 maps onto the quantizer's weight 25–100 (0.5 → its default 50).
@@ -381,8 +381,9 @@ class QUADLOOM_PG_settings(bpy.types.PropertyGroup):
     symmetry_z: BoolProperty(name="Z", description="Remesh one side of the Z mirror plane and mirror it", default=False)
     symmetry_auto: BoolProperty(
         name="Auto Detect",
-        description="Find the mirror planes the mesh is symmetric about (through the origin or the bounding-box center)",
-        default=False,
+        description=("Find the mirror planes the mesh is symmetric about (through the origin or the bounding-box "
+                     "center), remesh one side and mirror it. A mesh without one is remeshed whole"),
+        default=True,
     )
     symmetry_flip: BoolProperty(
         name="Keep Negative Side",
@@ -438,6 +439,30 @@ class QUADLOOM_PG_settings(bpy.types.PropertyGroup):
             "Give the result the source's parent and Armature modifiers. A rigged mesh is remeshed in its "
             "rest shape, so the result deforms with the rig like the source"
         ),
+        default=True,
+    )
+
+    # --- The result in the scene ---------------------------------------------------
+    replace_result: BoolProperty(
+        name="Replace Last Result",
+        description=(
+            "Remeshing an object again replaces the result it made last, in place: the result keeps its name, "
+            "its place in the scene and your modifiers. Off, every run adds another object. A copy you made "
+            "of a result is never replaced"
+        ),
+        default=True,
+    )
+    hide_source: BoolProperty(
+        name="Hide Source",
+        description=(
+            "Hide the object that was remeshed once its result is made. With its result selected, Remesh "
+            "and Detect Settings work on the hidden source"
+        ),
+        default=True,
+    )
+    select_result: BoolProperty(
+        name="Select Result",
+        description="Select the result and make it the active object (in Object Mode)",
         default=True,
     )
 

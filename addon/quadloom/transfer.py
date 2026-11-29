@@ -377,6 +377,11 @@ def _apply_groups(obj, groups, index, weights):
             group.add(members.tolist(), float(weight), "REPLACE")
 
 
+def mesh_io_rig_key():
+    """The custom property naming the Armature modifiers QuadLoom added to a result."""
+    return "quadloom_rig_modifiers"
+
+
 def _apply_rig(obj, rig):
     import bpy
 
@@ -388,13 +393,19 @@ def _apply_rig(obj, rig):
             warnings.append((f'The parent "{parent_name}" was deleted during the run; the result is not parented', ""))
         else:
             obj.parent = parent
+            # A result replaced by the next run is unparented again (mesh_io.build_result).
+            obj["quadloom_rig_parent"] = True
             obj.parent_type = rig["parent_type"]
             if rig["parent_type"] == "BONE":
                 obj.parent_bone = rig["parent_bone"]
             obj.matrix_parent_inverse = rig["matrix_parent_inverse"]
             obj.matrix_basis = rig["matrix_basis"]
+    added = []
     for entry in rig["modifiers"]:
         modifier = obj.modifiers.new(entry["name"], "ARMATURE")
+        added.append(modifier.name)
+        # A result replaced by the next run drops these, and only these (mesh_io.build_result).
+        obj[mesh_io_rig_key()] = "\n".join(added)
         for identifier, value in entry["props"].items():
             if identifier == "object":
                 value = bpy.data.objects.get(value) if value else None

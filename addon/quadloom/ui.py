@@ -68,6 +68,9 @@ class QUADLOOM_PT_main(bpy.types.Panel):
             row.operator("quadloom.cancel", icon="CANCEL")
         else:
             row.operator("quadloom.remesh", icon="MOD_REMESH")
+            source = operators.result_source(context.active_object, context.scene)
+            if source is not None:
+                layout.label(text=f"Remeshes {source.name}, the Source of This Result", icon="INFO")
         _draw_result(layout, context.scene.quadloom_last_run)
 
 
@@ -135,7 +138,12 @@ def _draw_result(layout, last):
     box = layout.box()
     status = last.bl_rna.properties["status"].enum_items[last.status].name
     if last.status == "RUNNING":
-        box.label(text=last.message or "Running…", icon=STATUS_ICONS["RUNNING"])
+        progress = operators.active_progress()
+        if progress is not None and hasattr(box, "progress"):
+            fraction, text = progress
+            box.progress(factor=fraction, type="BAR", text=text)
+        else:
+            box.label(text=last.message or "Running…", icon=STATUS_ICONS["RUNNING"])
         box.label(text="Esc or Cancel to Stop", icon="BLANK1")
         return
     if last.status == "OK":
@@ -208,6 +216,18 @@ class QUADLOOM_PT_attributes(_SubPanel, bpy.types.Panel):
         col.prop(settings, "keep_vertex_groups")
         col.prop(settings, "keep_other_attributes")
         col.prop(settings, "bind_to_rig")
+
+
+class QUADLOOM_PT_result(_SubPanel, bpy.types.Panel):
+    bl_label = "Result"
+    bl_parent_id = "QUADLOOM_PT_main"
+
+    def draw(self, context):
+        settings = context.scene.quadloom
+        col = self.layout.column(align=True)
+        col.prop(settings, "replace_result")
+        col.prop(settings, "hide_source")
+        col.prop(settings, "select_result")
 
 
 class QUADLOOM_PT_details(_SubPanel, bpy.types.Panel):
@@ -433,6 +453,7 @@ def _wrap(text, width=38):
 classes = (
     QUADLOOM_PT_main,
     QUADLOOM_PT_attributes,
+    QUADLOOM_PT_result,
     QUADLOOM_PT_details,
     QUADLOOM_PT_advanced,
     QUADLOOM_PT_quads,

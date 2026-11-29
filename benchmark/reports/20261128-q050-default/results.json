@@ -1,0 +1,4346 @@
+{
+ "run_id": "20261128-q050-default",
+ "tool": "quadloom",
+ "cases": [
+  {
+   "case": "common3d/alligator",
+   "mesh": "common3d/alligator/alligator.obj",
+   "license": "per original source (see the repository README); Stanford models are for research use with credit",
+   "seconds": 2.25,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 5981,
+   "output_faces": 8500,
+   "tool_seconds": 1.619,
+   "distance": {
+    "hausdorff": 0.0006752410726347298,
+    "mean": 1.617656865309401e-06,
+    "reference_to_result_max": 0.0006752410726347298,
+    "reference_to_result_max_at": [
+     381.5,
+     0.0,
+     4.5
+    ],
+    "result_to_reference_max": 0.00036879528179266824,
+    "result_to_reference_max_at": [
+     167.0872802734375,
+     1.2000000424450263e-05,
+     160.81930541992188
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 52.43706649942601,
+     "mean": 9.948805983059428,
+     "min": 0.06750898904013525,
+     "p05": 0.9417007480997484,
+     "p95": 27.271829749497364
+    },
+    "aspect_ratio": {
+     "max": 77.69348161796894,
+     "mean": 1.42276766407288,
+     "min": 1.0035479348478837,
+     "p05": 1.0438527081475992,
+     "p95": 2.0999680843010777
+    },
+    "boundary_edges": 876,
+    "faces": 8500,
+    "irregular_boundary": 21,
+    "irregular_interior": 30,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 8500,
+    "scaled_jacobian": {
+     "max": 0.9999979715531228,
+     "mean": 0.9692531185899493,
+     "min": 0.19802259592369403,
+     "p05": 0.8772407365241984,
+     "p95": 0.9996720268202595
+    },
+    "singularities_per_1k_quads": 6.0,
+    "triangles": 0,
+    "vertices": 8939
+   }
+  },
+  {
+   "case": "common3d/armadillo",
+   "mesh": "common3d/armadillo/armadillo.obj",
+   "license": "per original source (see the repository README); Stanford models are for research use with credit",
+   "seconds": 10.73,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 99976,
+   "output_faces": 19871,
+   "tool_seconds": 9.998,
+   "distance": {
+    "hausdorff": 0.003963935915341131,
+    "mean": 0.0003663666778751366,
+    "reference_to_result_max": 0.003963935915341131,
+    "reference_to_result_max_at": [
+     2.4066250324249268,
+     34.283756256103516,
+     55.09903335571289
+    ],
+    "result_to_reference_max": 0.0027872921964458342,
+    "result_to_reference_max_at": [
+     -43.067087173461914,
+     8.748484373092651,
+     -52.91916275024414
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 89.63271975088131,
+     "mean": 11.069902733000351,
+     "min": 0.04766175611039358,
+     "p05": 1.5226831156754734,
+     "p95": 30.530926747345696
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 357.7056957619933,
+     "min": 1.0061243798312134,
+     "p05": 1.06727262382482,
+     "p95": 2.778026189323124
+    },
+    "boundary_edges": 0,
+    "faces": 19871,
+    "irregular_boundary": 0,
+    "irregular_interior": 353,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 19871,
+    "scaled_jacobian": {
+     "max": 0.9999748668959556,
+     "mean": 0.9388819532072683,
+     "min": -1.0,
+     "p05": 0.750113130357044,
+     "p95": 0.9980893799067985
+    },
+    "singularities_per_1k_quads": 17.764581551003975,
+    "triangles": 0,
+    "vertices": 19873
+   }
+  },
+  {
+   "case": "common3d/beetle",
+   "mesh": "common3d/beetle/beetle.obj",
+   "license": "per original source (see the repository README); Stanford models are for research use with credit",
+   "seconds": 2.48,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 2053,
+   "output_faces": 14420,
+   "tool_seconds": 1.822,
+   "distance": {
+    "hausdorff": 0.005537097292031369,
+    "mean": 0.00017971978060659353,
+    "reference_to_result_max": 0.003170372753727948,
+    "reference_to_result_max_at": [
+     0.1407579928636551,
+     -0.026040000841021538,
+     0.306086003780365
+    ],
+    "result_to_reference_max": 0.005537097292031369,
+    "result_to_reference_max_at": [
+     -0.1935179978609085,
+     0.15981799364089966,
+     0.390855997800827
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 89.99411235378639,
+     "mean": 14.480641610842998,
+     "min": 0.006791075792225598,
+     "p05": 1.1662848125380947,
+     "p95": 45.77688512895172
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 280.72295368538806,
+     "min": 1.0045056143903908,
+     "p05": 1.050384218398565,
+     "p95": 4.037980613022421
+    },
+    "boundary_edges": 2098,
+    "faces": 14420,
+    "irregular_boundary": 58,
+    "irregular_interior": 168,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 14420,
+    "scaled_jacobian": {
+     "max": 0.9999999802963461,
+     "mean": 0.9112029585882473,
+     "min": -1.0,
+     "p05": 0.5753636384310472,
+     "p95": 0.9993170521399748
+    },
+    "singularities_per_1k_quads": 15.672676837725382,
+    "triangles": 0,
+    "vertices": 15465
+   }
+  },
+  {
+   "case": "common3d/cheburashka",
+   "mesh": "common3d/cheburashka/cheburashka.obj",
+   "license": "per original source (see the repository README); Stanford models are for research use with credit",
+   "seconds": 3.93,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 13334,
+   "output_faces": 9513,
+   "tool_seconds": 3.27,
+   "distance": {
+    "hausdorff": 0.0024254329038827403,
+    "mean": 0.00031491813648863617,
+    "reference_to_result_max": 0.002321415010934683,
+    "reference_to_result_max_at": [
+     0.529433012008667,
+     -0.6478400230407715,
+     0.6788730025291443
+    ],
+    "result_to_reference_max": 0.0024254329038827403,
+    "result_to_reference_max_at": [
+     0.26538024842739105,
+     -0.4803117513656616,
+     0.2804352417588234
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 87.34211738109687,
+     "mean": 8.520232168343734,
+     "min": 0.06553539904711059,
+     "p05": 1.1962167027057298,
+     "p95": 23.048659746738313
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 422.83879155307403,
+     "min": 1.0061557963218477,
+     "p05": 1.0565931900922347,
+     "p95": 2.189183836910215
+    },
+    "boundary_edges": 0,
+    "faces": 9513,
+    "irregular_boundary": 0,
+    "irregular_interior": 90,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 9513,
+    "scaled_jacobian": {
+     "max": 0.9999838152339832,
+     "mean": 0.9640585503606964,
+     "min": -1.0,
+     "p05": 0.8550997064170495,
+     "p95": 0.9992954795286174
+    },
+    "singularities_per_1k_quads": 9.460737937559129,
+    "triangles": 0,
+    "vertices": 9515
+   }
+  },
+  {
+   "case": "common3d/cow",
+   "mesh": "common3d/cow/cow.obj",
+   "license": "per original source (see the repository README); Stanford models are for research use with credit",
+   "seconds": 6.41,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 5804,
+   "output_faces": 13243,
+   "tool_seconds": 5.754,
+   "distance": {
+    "hausdorff": 0.004292901926951647,
+    "mean": 0.00019359827497065967,
+    "reference_to_result_max": 0.004292901926951647,
+    "reference_to_result_max_at": [
+     -2.0486810207366943,
+     -0.4508430063724518,
+     -2.1652820110321045
+    ],
+    "result_to_reference_max": 0.0031582456153647124,
+    "result_to_reference_max_at": [
+     -2.0413815081119537,
+     -0.4436892494559288,
+     -2.1076422333717346
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 86.59579744948934,
+     "mean": 14.52021818848929,
+     "min": 0.09896778894097125,
+     "p05": 1.4786685098332235,
+     "p95": 43.36019038695974
+    },
+    "aspect_ratio": {
+     "max": 3456.994320543903,
+     "mean": 2.6439230525002744,
+     "min": 1.007309010763393,
+     "p05": 1.0829806478574682,
+     "p95": 3.949003915786344
+    },
+    "boundary_edges": 0,
+    "faces": 13243,
+    "irregular_boundary": 0,
+    "irregular_interior": 259,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 13243,
+    "scaled_jacobian": {
+     "max": 0.9999744898583867,
+     "mean": 0.9108033331124424,
+     "min": -0.07440886037988359,
+     "p05": 0.6004349377108753,
+     "p95": 0.9986228906574703
+    },
+    "singularities_per_1k_quads": 19.557502076568753,
+    "triangles": 0,
+    "vertices": 13245
+   }
+  },
+  {
+   "case": "common3d/fandisk",
+   "mesh": "common3d/fandisk/fandisk.obj",
+   "license": "per original source (see the repository README); Stanford models are for research use with credit",
+   "seconds": 2.41,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 12946,
+   "output_faces": 7348,
+   "tool_seconds": 1.759,
+   "distance": {
+    "hausdorff": 0.0019507245526348372,
+    "mean": 5.0045037089454174e-05,
+    "reference_to_result_max": 0.0019507245526348372,
+    "reference_to_result_max_at": [
+     2.873556693394979,
+     1.06474765141805,
+     15.527233441670736
+    ],
+    "result_to_reference_max": 0.001357657118263075,
+    "result_to_reference_max_at": [
+     3.2163809537887573,
+     1.1594102680683136,
+     15.456680059432983
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 44.78901358596485,
+     "mean": 6.640485555050754,
+     "min": 0.0024032765445696214,
+     "p05": 0.13234577381430768,
+     "p95": 20.51091049951383
+    },
+    "aspect_ratio": {
+     "max": 46.767650901869146,
+     "mean": 1.3312122880619974,
+     "min": 1.0005855704571043,
+     "p05": 1.035248531898111,
+     "p95": 1.9270166226051064
+    },
+    "boundary_edges": 0,
+    "faces": 7348,
+    "irregular_boundary": 0,
+    "irregular_interior": 32,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 7348,
+    "scaled_jacobian": {
+     "max": 0.9999999730392867,
+     "mean": 0.9825750663827323,
+     "min": 0.5334368899095581,
+     "p05": 0.9237177314730899,
+     "p95": 0.9999693853876259
+    },
+    "singularities_per_1k_quads": 4.354926510615133,
+    "triangles": 0,
+    "vertices": 7350
+   }
+  },
+  {
+   "case": "common3d/homer",
+   "mesh": "common3d/homer/homer.obj",
+   "license": "per original source (see the repository README); Stanford models are for research use with credit",
+   "seconds": 3.04,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 12000,
+   "output_faces": 11022,
+   "tool_seconds": 2.392,
+   "distance": {
+    "hausdorff": 0.004434048765958705,
+    "mean": 0.000572435293443209,
+    "reference_to_result_max": 0.004434048765958705,
+    "reference_to_result_max_at": [
+     0.4219689965248108,
+     -0.5049300193786621,
+     0.6174899935722351
+    ],
+    "result_to_reference_max": 0.004370134828165684,
+    "result_to_reference_max_at": [
+     0.42724600434303284,
+     -0.5341089963912964,
+     0.6186779737472534
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 85.53493318393035,
+     "mean": 8.285070482310468,
+     "min": 0.1149155188980231,
+     "p05": 0.8818107374781619,
+     "p95": 21.983853153635614
+    },
+    "aspect_ratio": {
+     "max": 145.380165399867,
+     "mean": 1.4214252735073933,
+     "min": 1.0047572261416982,
+     "p05": 1.0413768514566093,
+     "p95": 1.9485760430748564
+    },
+    "boundary_edges": 0,
+    "faces": 11022,
+    "irregular_boundary": 0,
+    "irregular_interior": 135,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 11022,
+    "scaled_jacobian": {
+     "max": 0.9999844396212941,
+     "mean": 0.9665363024008157,
+     "min": 0.014188511613837112,
+     "p05": 0.8655712344440423,
+     "p95": 0.9994899127071314
+    },
+    "singularities_per_1k_quads": 12.248230811105062,
+    "triangles": 0,
+    "vertices": 11024
+   }
+  },
+  {
+   "case": "common3d/igea",
+   "mesh": "common3d/igea/igea.obj",
+   "license": "per original source (see the repository README); Stanford models are for research use with credit",
+   "seconds": 9.31,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 268686,
+   "output_faces": 13034,
+   "tool_seconds": 8.477,
+   "distance": {
+    "hausdorff": 0.004002728030924118,
+    "mean": 0.00032038312848887393,
+    "reference_to_result_max": 0.004002728030924118,
+    "reference_to_result_max_at": [
+     0.03178200125694275,
+     -0.020274000242352486,
+     0.0024629998952150345
+    ],
+    "result_to_reference_max": 0.002971857754014099,
+    "result_to_reference_max_at": [
+     -0.005887249950319529,
+     -0.037901999428868294,
+     -0.03616399969905615
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 9.602485403394365,
+     "min": 0.07768828477645329,
+     "p05": 1.117437698065352,
+     "p95": 26.639951494516083
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 385.67075446131463,
+     "min": 1.006175324157334,
+     "p05": 1.0692208644645775,
+     "p95": 3.4385844015958122
+    },
+    "boundary_edges": 0,
+    "faces": 13034,
+    "irregular_boundary": 0,
+    "irregular_interior": 136,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 13034,
+    "scaled_jacobian": {
+     "max": 0.9999874564106566,
+     "mean": 0.9545912481779424,
+     "min": -1.0,
+     "p05": 0.8098005525124904,
+     "p95": 0.9991589714911475
+    },
+    "singularities_per_1k_quads": 10.434248887524936,
+    "triangles": 0,
+    "vertices": 13036
+   }
+  },
+  {
+   "case": "common3d/max-planck",
+   "mesh": "common3d/max-planck/max-planck.obj",
+   "license": "per original source (see the repository README); Stanford models are for research use with credit",
+   "seconds": 5.41,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 99991,
+   "output_faces": 10054,
+   "tool_seconds": 4.66,
+   "distance": {
+    "hausdorff": 0.0030421785510831387,
+    "mean": 0.0003437312078939045,
+    "reference_to_result_max": 0.0030421785510831387,
+    "reference_to_result_max_at": [
+     -64.84539794921875,
+     -123.0009994506836,
+     0.9731450080871582
+    ],
+    "result_to_reference_max": 0.0021027426063889086,
+    "result_to_reference_max_at": [
+     -44.401909828186035,
+     -109.23785209655762,
+     -19.72678518295288
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 89.9987599900249,
+     "mean": 8.687880700087788,
+     "min": 0.07964258501263188,
+     "p05": 1.0578172252191322,
+     "p95": 24.56107855521831
+    },
+    "aspect_ratio": {
+     "max": 28.17963138795681,
+     "mean": 1.4036003087565607,
+     "min": 1.0031164185485615,
+     "p05": 1.0506043376127867,
+     "p95": 2.1250392212553604
+    },
+    "boundary_edges": 90,
+    "faces": 10054,
+    "irregular_boundary": 3,
+    "irregular_interior": 56,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 10054,
+    "scaled_jacobian": {
+     "max": 0.9999948840719807,
+     "mean": 0.9705597039392435,
+     "min": -1.2734142204109736e-05,
+     "p05": 0.8772331256431277,
+     "p95": 0.9992831659193199
+    },
+    "singularities_per_1k_quads": 5.868311119952258,
+    "triangles": 0,
+    "vertices": 10100
+   }
+  },
+  {
+   "case": "common3d/rocker-arm",
+   "mesh": "common3d/rocker-arm/rocker-arm.obj",
+   "license": "per original source (see the repository README); Stanford models are for research use with credit",
+   "seconds": 4.07,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 20088,
+   "output_faces": 11987,
+   "tool_seconds": 3.43,
+   "distance": {
+    "hausdorff": 0.0035754370486338416,
+    "mean": 0.00034319569642820864,
+    "reference_to_result_max": 0.0035754370486338416,
+    "reference_to_result_max_at": [
+     -0.1494390070438385,
+     -0.20405299961566925,
+     0.010324000380933285
+    ],
+    "result_to_reference_max": 0.003020385831423192,
+    "result_to_reference_max_at": [
+     -0.018568249652162194,
+     0.32197074592113495,
+     -0.02287374995648861
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 81.23802708768244,
+     "mean": 9.245489727134471,
+     "min": 0.0456078064696932,
+     "p05": 0.9072836359797449,
+     "p95": 26.505984170310427
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 335.2138158101488,
+     "min": 1.0060617075232778,
+     "p05": 1.0550285112060107,
+     "p95": 2.370454525509713
+    },
+    "boundary_edges": 0,
+    "faces": 11987,
+    "irregular_boundary": 0,
+    "irregular_interior": 61,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 11987,
+    "scaled_jacobian": {
+     "max": 0.9999908552798873,
+     "mean": 0.9629091173650747,
+     "min": -1.0,
+     "p05": 0.8407131150914403,
+     "p95": 0.9995784713526223
+    },
+    "singularities_per_1k_quads": 5.08884625010428,
+    "triangles": 0,
+    "vertices": 11987
+   }
+  },
+  {
+   "case": "common3d/stanford-bunny",
+   "mesh": "common3d/stanford-bunny/stanford-bunny.obj",
+   "license": "per original source (see the repository README); Stanford models are for research use with credit",
+   "seconds": 6.73,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 69451,
+   "output_faces": 13600,
+   "tool_seconds": 5.933,
+   "distance": {
+    "hausdorff": 0.0037276464241640253,
+    "mean": 0.00030927707256986705,
+    "reference_to_result_max": 0.0037276464241640253,
+    "reference_to_result_max_at": [
+     -0.06207999959588051,
+     -0.017124999314546585,
+     0.03399600088596344
+    ],
+    "result_to_reference_max": 0.003026846908575952,
+    "result_to_reference_max_at": [
+     -0.06209374871104956,
+     -0.016352500300854445,
+     0.03471924923360348
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 75.80827935888156,
+     "mean": 11.144503573068867,
+     "min": 0.1521918678664811,
+     "p05": 1.389755519098248,
+     "p95": 31.134736544491524
+    },
+    "aspect_ratio": {
+     "max": 1020.7960588808012,
+     "mean": 1.7475684982546902,
+     "min": 1.0040556814155437,
+     "p05": 1.0640704411297224,
+     "p95": 2.6168179145676844
+    },
+    "boundary_edges": 222,
+    "faces": 13600,
+    "irregular_boundary": 62,
+    "irregular_interior": 158,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 13600,
+    "scaled_jacobian": {
+     "max": 0.9999852767805186,
+     "mean": 0.9468129362585811,
+     "min": -0.03564282869655957,
+     "p05": 0.7783745235093311,
+     "p95": 0.9986919548665165
+    },
+    "singularities_per_1k_quads": 16.176470588235293,
+    "triangles": 0,
+    "vertices": 13708
+   }
+  },
+  {
+   "case": "common3d/suzanne",
+   "mesh": "common3d/suzanne/suzanne.obj",
+   "license": "per original source (see the repository README); Stanford models are for research use with credit",
+   "seconds": 2.3,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 500,
+   "output_faces": 11014,
+   "tool_seconds": 1.694,
+   "distance": {
+    "hausdorff": 0.014278912222010706,
+    "mean": 0.0006278963454066028,
+    "reference_to_result_max": 0.009981538885040952,
+    "reference_to_result_max_at": [
+     -2.6841662724812827,
+     -4.640350500742595,
+     1.7699146668116252
+    ],
+    "result_to_reference_max": 0.014278912222010706,
+    "result_to_reference_max_at": [
+     -1.9455900192260742,
+     -3.6091508865356445,
+     1.8222349882125854
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 68.28690160120553,
+     "mean": 11.196488423355818,
+     "min": 0.2389111620884563,
+     "p05": 1.8357366571024691,
+     "p95": 28.67439757744186
+    },
+    "aspect_ratio": {
+     "max": 990.2066239156864,
+     "mean": 1.795528038815996,
+     "min": 1.0129356152713338,
+     "p05": 1.0768519026045924,
+     "p95": 2.373776879258946
+    },
+    "boundary_edges": 174,
+    "faces": 11014,
+    "irregular_boundary": 0,
+    "irregular_interior": 206,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 11014,
+    "scaled_jacobian": {
+     "max": 0.9999812939230669,
+     "mean": 0.9461342792236154,
+     "min": 0.17011935164180464,
+     "p05": 0.7917292647117793,
+     "p95": 0.9983967255870176
+    },
+    "singularities_per_1k_quads": 18.70346831305611,
+    "triangles": 0,
+    "vertices": 11103
+   }
+  },
+  {
+   "case": "common3d/teapot",
+   "mesh": "common3d/teapot/teapot.obj",
+   "license": "per original source (see the repository README); Stanford models are for research use with credit",
+   "seconds": 1.81,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 6320,
+   "output_faces": 10608,
+   "tool_seconds": 1.165,
+   "distance": {
+    "hausdorff": 0.003463345458945261,
+    "mean": 0.0001990280033576998,
+    "reference_to_result_max": 0.003463345458945261,
+    "reference_to_result_max_at": [
+     3.3780152797698975,
+     -0.09146800140539806,
+     2.4647063414255777
+    ],
+    "result_to_reference_max": 0.0020197707120054344,
+    "result_to_reference_max_at": [
+     3.1423507928848267,
+     0.15609724819660187,
+     2.4437555074691772
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 36.67283110314581,
+     "mean": 3.545336424274991,
+     "min": 0.06313407892607259,
+     "p05": 0.4460788611319835,
+     "p95": 12.95126263656637
+    },
+    "aspect_ratio": {
+     "max": 2.6330053367289676,
+     "mean": 1.149749990039577,
+     "min": 1.0010892708000712,
+     "p05": 1.016430566471919,
+     "p95": 1.5427766273874397
+    },
+    "boundary_edges": 356,
+    "faces": 10608,
+    "irregular_boundary": 0,
+    "irregular_interior": 28,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 10608,
+    "scaled_jacobian": {
+     "max": 0.9999975339064439,
+     "mean": 0.9917944276737332,
+     "min": 0.325831882574832,
+     "p05": 0.959534419087229,
+     "p95": 0.9999058233946401
+    },
+    "singularities_per_1k_quads": 2.6395173453996983,
+    "triangles": 0,
+    "vertices": 10788
+   }
+  },
+  {
+   "case": "common3d/woody",
+   "mesh": "common3d/woody/woody.obj",
+   "license": "per original source (see the repository README); Stanford models are for research use with credit",
+   "seconds": 2.25,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 1267,
+   "output_faces": 9716,
+   "tool_seconds": 1.547,
+   "distance": {
+    "hausdorff": 0.000881603517107783,
+    "mean": 9.680227200839212e-07,
+    "reference_to_result_max": 0.000881603517107783,
+    "reference_to_result_max_at": [
+     10.5,
+     1.5999999959603883e-05,
+     214.5
+    ],
+    "result_to_reference_max": 0.0003928150936167315,
+    "result_to_reference_max_at": [
+     93.69950103759766,
+     1.5999999959603883e-05,
+     209.22848510742188
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 38.01921813056556,
+     "mean": 10.14885869191834,
+     "min": 0.06343430080764634,
+     "p05": 0.920951519538594,
+     "p95": 26.399596874134083
+    },
+    "aspect_ratio": {
+     "max": 3.4627032660098673,
+     "mean": 1.258982737778518,
+     "min": 1.0019558193748317,
+     "p05": 1.0345516423279473,
+     "p95": 1.5967970284285062
+    },
+    "boundary_edges": 530,
+    "faces": 9716,
+    "irregular_boundary": 5,
+    "irregular_interior": 13,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 9716,
+    "scaled_jacobian": {
+     "max": 0.9999977958122533,
+     "mean": 0.971249516158076,
+     "min": 0.607712152928241,
+     "p05": 0.8791696303555336,
+     "p95": 0.9997314040267791
+    },
+    "singularities_per_1k_quads": 1.8526142445450804,
+    "triangles": 0,
+    "vertices": 9982
+   }
+  },
+  {
+   "case": "crane/blub",
+   "mesh": "crane/blub/blub/blub_triangulated.obj",
+   "license": "CC0-1.0 for most models per the repository page; verify per model",
+   "seconds": 2.18,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 14208,
+   "output_faces": 10664,
+   "tool_seconds": 1.463,
+   "distance": {
+    "hausdorff": 0.0036552389576166864,
+    "mean": 0.00019852757335730601,
+    "reference_to_result_max": 0.0036552389576166864,
+    "reference_to_result_max_at": [
+     -0.026587000116705894,
+     1.4766100247701008,
+     -0.3894173304239909
+    ],
+    "result_to_reference_max": 0.002694059803100142,
+    "result_to_reference_max_at": [
+     -0.021364249289035797,
+     1.4869212806224823,
+     -0.3765312507748604
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 11.219792316156196,
+     "min": 0.16800119182484963,
+     "p05": 1.0336639044017524,
+     "p95": 35.531294088897084
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 564.1065178523195,
+     "min": 1.0053655524062974,
+     "p05": 1.0712357073015746,
+     "p95": 2.2125612431197723
+    },
+    "boundary_edges": 0,
+    "faces": 10664,
+    "irregular_boundary": 0,
+    "irregular_interior": 64,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 10664,
+    "scaled_jacobian": {
+     "max": 0.9999915171943782,
+     "mean": 0.9483803928202573,
+     "min": -1.0,
+     "p05": 0.7689497063231047,
+     "p95": 0.9994685728256435
+    },
+    "singularities_per_1k_quads": 6.001500375093774,
+    "triangles": 0,
+    "vertices": 10666
+   }
+  },
+  {
+   "case": "crane/bob",
+   "mesh": "crane/bob/bob/bob_tri.obj",
+   "license": "CC0-1.0 for most models per the repository page; verify per model",
+   "seconds": 1.95,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 10688,
+   "output_faces": 7408,
+   "tool_seconds": 1.268,
+   "distance": {
+    "hausdorff": 0.004384378948516562,
+    "mean": 0.00021069288741510555,
+    "reference_to_result_max": 0.004384378948516562,
+    "reference_to_result_max_at": [
+     0.8525959849357605,
+     0.014853999949991703,
+     0.19418899714946747
+    ],
+    "result_to_reference_max": 0.0034647126303887967,
+    "result_to_reference_max_at": [
+     0.8453527539968491,
+     -0.017593249678611755,
+     0.18147174641489983
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 36.72725247199721,
+     "mean": 8.99749423700859,
+     "min": 0.13727260142869824,
+     "p05": 0.9976446747081305,
+     "p95": 23.64332909535055
+    },
+    "aspect_ratio": {
+     "max": 2.623520709409982,
+     "mean": 1.3767215607546786,
+     "min": 1.0076334798852669,
+     "p05": 1.0547882856807889,
+     "p95": 1.8929887029150236
+    },
+    "boundary_edges": 0,
+    "faces": 7408,
+    "irregular_boundary": 0,
+    "irregular_interior": 16,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 7408,
+    "scaled_jacobian": {
+     "max": 0.9999915523961229,
+     "mean": 0.9730080922158305,
+     "min": 0.5973190038381041,
+     "p05": 0.8956777153553573,
+     "p95": 0.9994982231383631
+    },
+    "singularities_per_1k_quads": 2.159827213822894,
+    "triangles": 0,
+    "vertices": 7408
+   }
+  },
+  {
+   "case": "crane/crumpleddevelopable",
+   "mesh": "crane/crumpleddevelopable/CrumpledDevelopable.obj",
+   "license": "CC0-1.0 for most models per the repository page; verify per model",
+   "seconds": 2.84,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 512,
+   "output_faces": 9721,
+   "tool_seconds": 2.203,
+   "distance": {
+    "hausdorff": 0.0053005085391259485,
+    "mean": 0.00012875784778981422,
+    "reference_to_result_max": 0.0053005085391259485,
+    "reference_to_result_max_at": [
+     0.7031509876251221,
+     -0.09012900292873383,
+     -0.0679280012845993
+    ],
+    "result_to_reference_max": 0.003305504917313772,
+    "result_to_reference_max_at": [
+     0.6038767695426941,
+     -0.007980749767739326,
+     0.019871750148013234
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 84.89972217942444,
+     "mean": 13.886904019833201,
+     "min": 0.07124971093526256,
+     "p05": 1.9047049663078965,
+     "p95": 35.93268391480401
+    },
+    "aspect_ratio": {
+     "max": 113.4216962039113,
+     "mean": 1.753626148032464,
+     "min": 1.0090764216280095,
+     "p05": 1.067687759560364,
+     "p95": 2.851124706498647
+    },
+    "boundary_edges": 440,
+    "faces": 9721,
+    "irregular_boundary": 7,
+    "irregular_interior": 40,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 9721,
+    "scaled_jacobian": {
+     "max": 0.9999977759771022,
+     "mean": 0.9253182980614143,
+     "min": 0.0178825658133448,
+     "p05": 0.7212638793023879,
+     "p95": 0.9981922498467218
+    },
+    "singularities_per_1k_quads": 4.834893529472277,
+    "triangles": 0,
+    "vertices": 9942
+   }
+  },
+  {
+   "case": "crane/ogre",
+   "mesh": "crane/ogre/bs_rest.obj",
+   "license": "CC0-1.0 for most models per the repository page; verify per model",
+   "seconds": 3.33,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 39856,
+   "output_faces": 12754,
+   "tool_seconds": 2.66,
+   "distance": {
+    "hausdorff": 0.0042378673247338286,
+    "mean": 0.00034963660117606,
+    "reference_to_result_max": 0.0042378673247338286,
+    "reference_to_result_max_at": [
+     -0.3285059928894043,
+     -0.025200000032782555,
+     -6.000000212225132e-06
+    ],
+    "result_to_reference_max": 0.0032952320941528933,
+    "result_to_reference_max_at": [
+     -0.33194550126791,
+     -0.02242349972948432,
+     0.005709999823011458
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 9.379582134644522,
+     "min": 0.17685144363100136,
+     "p05": 1.2415573577420602,
+     "p95": 27.151837121215124
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 1884.9666461261065,
+     "min": 1.0051867568635728,
+     "p05": 1.0641850333384744,
+     "p95": 4.625721206100618
+    },
+    "boundary_edges": 228,
+    "faces": 12754,
+    "irregular_boundary": 0,
+    "irregular_interior": 164,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 12754,
+    "scaled_jacobian": {
+     "max": 0.9999614509445108,
+     "mean": 0.9478738739608973,
+     "min": -1.0,
+     "p05": 0.7842465755191197,
+     "p95": 0.9990425841749621
+    },
+    "singularities_per_1k_quads": 12.858710992629764,
+    "triangles": 0,
+    "vertices": 12869
+   }
+  },
+  {
+   "case": "crane/oloid",
+   "mesh": "crane/oloid/oloid4096_tri.obj",
+   "license": "CC0-1.0 for most models per the repository page; verify per model",
+   "seconds": 3.73,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 8192,
+   "output_faces": 9772,
+   "tool_seconds": 3.044,
+   "distance": {
+    "hausdorff": 0.0003848487280501171,
+    "mean": 7.318998873432637e-05,
+    "reference_to_result_max": 0.00021283917264346705,
+    "reference_to_result_max_at": [
+     0.2100523312886556,
+     -0.5994906822840372,
+     0.11620201667149861
+    ],
+    "result_to_reference_max": 0.0003848487280501171,
+    "result_to_reference_max_at": [
+     -0.8615817576646805,
+     -0.013677250128239393,
+     0.49883799999952316
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 42.37482538027348,
+     "mean": 18.48270080184624,
+     "min": 0.20959655449914294,
+     "p05": 4.99963337941027,
+     "p95": 34.30923545536993
+    },
+    "aspect_ratio": {
+     "max": 3.4780584116489064,
+     "mean": 1.193343891364955,
+     "min": 1.001228990455702,
+     "p05": 1.0076317765738623,
+     "p95": 1.5980393688824055
+    },
+    "boundary_edges": 4,
+    "faces": 9772,
+    "irregular_boundary": 2,
+    "irregular_interior": 8,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 9772,
+    "scaled_jacobian": {
+     "max": 0.9999658676152048,
+     "mean": 0.9329470164773673,
+     "min": 0.6101872213040577,
+     "p05": 0.8124392697654614,
+     "p95": 0.9956045288870995
+    },
+    "singularities_per_1k_quads": 1.023331968890708,
+    "triangles": 0,
+    "vertices": 9775
+   }
+  },
+  {
+   "case": "crane/pig",
+   "mesh": "crane/pig/pig/pig_triangulated.obj",
+   "license": "CC0-1.0 for most models per the repository page; verify per model",
+   "seconds": 6.21,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 11392,
+   "output_faces": 11835,
+   "tool_seconds": 5.537,
+   "distance": {
+    "hausdorff": 0.004325798885924001,
+    "mean": 0.0002849265620040192,
+    "reference_to_result_max": 0.004325798885924001,
+    "reference_to_result_max_at": [
+     -0.8814889788627625,
+     1.831529974937439,
+     0.9145209789276123
+    ],
+    "result_to_reference_max": 0.0034664375403379404,
+    "result_to_reference_max_at": [
+     -0.8700162470340729,
+     1.8518142700195312,
+     0.905256986618042
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 11.531164406198565,
+     "min": 0.10542827588851011,
+     "p05": 1.3144700144585784,
+     "p95": 37.37459602899438
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 258.4018571619778,
+     "min": 1.00567351898848,
+     "p05": 1.0545194133050297,
+     "p95": 2.7709534207452724
+    },
+    "boundary_edges": 0,
+    "faces": 11835,
+    "irregular_boundary": 0,
+    "irregular_interior": 163,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 11835,
+    "scaled_jacobian": {
+     "max": 0.9999760204294589,
+     "mean": 0.9358045683869934,
+     "min": -1.0,
+     "p05": 0.6971530467475611,
+     "p95": 0.9990449616478541
+    },
+    "singularities_per_1k_quads": 13.772708069286017,
+    "triangles": 0,
+    "vertices": 11843
+   }
+  },
+  {
+   "case": "crane/spot",
+   "mesh": "crane/spot/spot/spot_triangulated.obj",
+   "license": "CC0-1.0 for most models per the repository page; verify per model",
+   "seconds": 2.2,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 5856,
+   "output_faces": 9848,
+   "tool_seconds": 1.572,
+   "distance": {
+    "hausdorff": 0.0032237409971240037,
+    "mean": 0.000205074914840697,
+    "reference_to_result_max": 0.0032237409971240037,
+    "reference_to_result_max_at": [
+     -0.05359999959667524,
+     -1.007306655248006,
+     -0.07852233201265335
+    ],
+    "result_to_reference_max": 0.0022635567629819588,
+    "result_to_reference_max_at": [
+     -0.04913325048983097,
+     -1.0081399977207184,
+     -0.07385750114917755
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 67.37940119874138,
+     "mean": 7.867641297383256,
+     "min": 0.08609161857900105,
+     "p05": 0.7373228913509635,
+     "p95": 23.291450632654414
+    },
+    "aspect_ratio": {
+     "max": 95.66165736351842,
+     "mean": 1.4068883876996297,
+     "min": 1.0031365379243051,
+     "p05": 1.0415305781399695,
+     "p95": 2.0695912132248044
+    },
+    "boundary_edges": 0,
+    "faces": 9848,
+    "irregular_boundary": 0,
+    "irregular_interior": 96,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 9848,
+    "scaled_jacobian": {
+     "max": 0.9999872624584834,
+     "mean": 0.9691245367822615,
+     "min": 0.31952157852393376,
+     "p05": 0.8737207892193918,
+     "p95": 0.9996965973035166
+    },
+    "singularities_per_1k_quads": 9.748172217709179,
+    "triangles": 0,
+    "vertices": 9850
+   }
+  },
+  {
+   "case": "khronos/ABeautifulGame",
+   "mesh": "khronos/ABeautifulGame/ABeautifulGame.glb",
+   "license": "CC-BY-4.0",
+   "seconds": 31.7,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 1498828,
+   "output_faces": 95896,
+   "tool_seconds": 28.451,
+   "distance": {
+    "hausdorff": 0.0037851041350644137,
+    "mean": 0.00020572903860866003,
+    "reference_to_result_max": 0.0037851041350644137,
+    "reference_to_result_max_at": [
+     -0.35218700766563416,
+     0.3085629940032959,
+     2.1333332976306945e-05
+    ],
+    "result_to_reference_max": 0.0033616001399688024,
+    "result_to_reference_max_at": [
+     0.256934255361557,
+     0.09591599926352501,
+     0.0034057499524351442
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 10.535232664605074,
+     "min": 0.0017274547585230948,
+     "p05": 0.3966904203894899,
+     "p95": 33.04906003168165
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 325.9977248688201,
+     "min": 1.0000229578627928,
+     "p05": 1.0123595325496477,
+     "p95": 3.2609199559344733
+    },
+    "boundary_edges": 32,
+    "faces": 95896,
+    "irregular_boundary": 0,
+    "irregular_interior": 2332,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 95896,
+    "scaled_jacobian": {
+     "max": 0.9999999995441802,
+     "mean": 0.9305575045322555,
+     "min": -1.0,
+     "p05": 0.686597160457582,
+     "p95": 0.9999696786147517
+    },
+    "singularities_per_1k_quads": 24.31801117877701,
+    "triangles": 0,
+    "vertices": 96096
+   }
+  },
+  {
+   "case": "khronos/AntiqueCamera",
+   "mesh": "khronos/AntiqueCamera/AntiqueCamera.glb",
+   "license": "CC0-1.0 / LicenseRef-LegalMark-UX3D",
+   "seconds": 18.39,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 20066,
+   "output_faces": 82175,
+   "tool_seconds": 17.428,
+   "distance": {
+    "hausdorff": 0.002485058473086215,
+    "mean": 6.044169811493182e-05,
+    "reference_to_result_max": 0.002485058473086215,
+    "reference_to_result_max_at": [
+     -0.544090986251831,
+     0.5490390062332153,
+     5.768919944763184
+    ],
+    "result_to_reference_max": 0.001687517968113082,
+    "result_to_reference_max_at": [
+     -0.22336450219154358,
+     0.3664492517709732,
+     5.387146949768066
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 14.072849939813631,
+     "min": 0.0,
+     "p05": 0.4438826341090909,
+     "p95": 53.9802459532723
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 1251.445904564797,
+     "min": 1.0001257450807755,
+     "p05": 1.0311434249294447,
+     "p95": 6.607004941705446
+    },
+    "boundary_edges": 908,
+    "faces": 82175,
+    "irregular_boundary": 26,
+    "irregular_interior": 2246,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 82175,
+    "scaled_jacobian": {
+     "max": 1.0,
+     "mean": 0.8985936690586375,
+     "min": -1.0,
+     "p05": 0.40315455308110704,
+     "p95": 0.9999338545769225
+    },
+    "singularities_per_1k_quads": 27.648311530270764,
+    "triangles": 0,
+    "vertices": 82761
+   }
+  },
+  {
+   "case": "khronos/Avocado",
+   "mesh": "khronos/Avocado/Avocado.glb",
+   "license": "CC0-1.0",
+   "seconds": 2.78,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 682,
+   "output_faces": 10341,
+   "tool_seconds": 1.716,
+   "distance": {
+    "hausdorff": 0.0022086325183255707,
+    "mean": 8.388590655232808e-05,
+    "reference_to_result_max": 0.0022086325183255707,
+    "reference_to_result_max_at": [
+     0.007120999973267317,
+     -0.004089999943971634,
+     0.0615760013461113
+    ],
+    "result_to_reference_max": 0.0016771668423801876,
+    "result_to_reference_max_at": [
+     0.00807299988809973,
+     -0.010526500176638365,
+     0.03234874922782183
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 41.17110532481888,
+     "mean": 6.313150771983363,
+     "min": 0.0736934142112915,
+     "p05": 0.5981754096727379,
+     "p95": 20.80315161073333
+    },
+    "aspect_ratio": {
+     "max": 3.086206037765413,
+     "mean": 1.1980332832403267,
+     "min": 1.002735890150616,
+     "p05": 1.0263346695916764,
+     "p95": 1.5729541407629613
+    },
+    "boundary_edges": 92,
+    "faces": 10341,
+    "irregular_boundary": 0,
+    "irregular_interior": 14,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 10341,
+    "scaled_jacobian": {
+     "max": 0.9999966646672012,
+     "mean": 0.9835176787408092,
+     "min": 0.63098376666448,
+     "p05": 0.9173111928379003,
+     "p95": 0.9997966325007255
+    },
+    "singularities_per_1k_quads": 1.3538342520065758,
+    "triangles": 0,
+    "vertices": 10390
+   }
+  },
+  {
+   "case": "khronos/BarramundiFish",
+   "mesh": "khronos/BarramundiFish/BarramundiFish.glb",
+   "license": "CC0-1.0",
+   "seconds": 6.32,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 3864,
+   "output_faces": 12857,
+   "tool_seconds": 5.393,
+   "distance": {
+    "hausdorff": 0.0027073748779725894,
+    "mean": 0.00012401428227158643,
+    "reference_to_result_max": 0.0027073748779725894,
+    "reference_to_result_max_at": [
+     0.0004330000083427876,
+     0.17021900415420532,
+     0.08938899636268616
+    ],
+    "result_to_reference_max": 0.0019681146302600507,
+    "result_to_reference_max_at": [
+     0.036047750152647495,
+     -0.2568344995379448,
+     0.08823350071907043
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 15.402733160637998,
+     "min": 0.05394517521225595,
+     "p05": 1.0478891801970853,
+     "p95": 53.69124302416468
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 1950.6462996401992,
+     "min": 1.0056783102392153,
+     "p05": 1.0603989060921637,
+     "p95": 6.775549512722392
+    },
+    "boundary_edges": 0,
+    "faces": 12857,
+    "irregular_boundary": 0,
+    "irregular_interior": 178,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 12857,
+    "scaled_jacobian": {
+     "max": 0.9999984805628287,
+     "mean": 0.8932599517878297,
+     "min": -1.0,
+     "p05": 0.3599444370967385,
+     "p95": 0.9994482017008739
+    },
+    "singularities_per_1k_quads": 13.844598273314148,
+    "triangles": 0,
+    "vertices": 12863
+   }
+  },
+  {
+   "case": "khronos/BoomBox",
+   "mesh": "khronos/BoomBox/BoomBox.glb",
+   "license": "CC0-1.0",
+   "seconds": 2.91,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 6036,
+   "output_faces": 12663,
+   "tool_seconds": 2.035,
+   "distance": {
+    "hausdorff": 0.002279056997594925,
+    "mean": 0.00016107019922213247,
+    "reference_to_result_max": 0.002279056997594925,
+    "reference_to_result_max_at": [
+     -0.008671999908983707,
+     0.0010189999593421817,
+     0.0017320000333711505
+    ],
+    "result_to_reference_max": 0.0016264303452475934,
+    "result_to_reference_max_at": [
+     0.00908250012435019,
+     0.000987500010523945,
+     0.001047749989083968
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 67.16474530071359,
+     "mean": 7.997638701760482,
+     "min": 0.0,
+     "p05": 0.3102765719503928,
+     "p95": 25.548145318708592
+    },
+    "aspect_ratio": {
+     "max": 15.400435118122548,
+     "mean": 1.3416237483858766,
+     "min": 1.0000011686716967,
+     "p05": 1.0143669193299056,
+     "p95": 2.1911118565027645
+    },
+    "boundary_edges": 272,
+    "faces": 12663,
+    "irregular_boundary": 0,
+    "irregular_interior": 86,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 12663,
+    "scaled_jacobian": {
+     "max": 1.0,
+     "mean": 0.9700776033216565,
+     "min": -0.20690822004332665,
+     "p05": 0.858836611987036,
+     "p95": 0.9999358778888157
+    },
+    "singularities_per_1k_quads": 6.791439627260523,
+    "triangles": 0,
+    "vertices": 12817
+   }
+  },
+  {
+   "case": "khronos/BrainStem",
+   "mesh": "khronos/BrainStem/BrainStem.glb",
+   "license": "LicenseRef-Poser-EULA",
+   "seconds": 10.8,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 61666,
+   "output_faces": 84690,
+   "tool_seconds": 9.547,
+   "distance": {
+    "hausdorff": 0.002593073106055679,
+    "mean": 0.0001233527925528894,
+    "reference_to_result_max": 0.002593073106055679,
+    "reference_to_result_max_at": [
+     -0.06354500353336334,
+     -1.5099400281906128,
+     -0.1152309998869896
+    ],
+    "result_to_reference_max": 0.0024256331106283194,
+    "result_to_reference_max_at": [
+     -0.008975250297226012,
+     -1.5894242525100708,
+     0.08941499888896942
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 10.612987330885488,
+     "min": 0.0,
+     "p05": 0.00980609437420199,
+     "p95": 35.20831513358202
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 515.4695890660324,
+     "min": 1.0000003569455596,
+     "p05": 1.0529026943660649,
+     "p95": 3.8696909168953777
+    },
+    "boundary_edges": 5090,
+    "faces": 84690,
+    "irregular_boundary": 515,
+    "irregular_interior": 5406,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 84690,
+    "scaled_jacobian": {
+     "max": 1.0,
+     "mean": 0.9251208260964121,
+     "min": -1.0,
+     "p05": 0.6425959555942796,
+     "p95": 0.9999999602620545
+    },
+    "singularities_per_1k_quads": 69.91380328255993,
+    "triangles": 0,
+    "vertices": 87541
+   }
+  },
+  {
+   "case": "khronos/CesiumMan",
+   "mesh": "khronos/CesiumMan/CesiumMan.glb",
+   "license": "CC-BY-4.0 / LicenseRef-LegalMark-Cesium",
+   "seconds": 2.67,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 4672,
+   "output_faces": 8900,
+   "tool_seconds": 1.844,
+   "distance": {
+    "hausdorff": 0.002176481031657036,
+    "mean": 0.00010491822070953074,
+    "reference_to_result_max": 0.002176481031657036,
+    "reference_to_result_max_at": [
+     -0.0647130012512207,
+     -0.009975000284612179,
+     -0.0644650012254715
+    ],
+    "result_to_reference_max": 0.001836556439824727,
+    "result_to_reference_max_at": [
+     0.021777249639853835,
+     -1.0965107679367065,
+     -0.09913174994289875
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 83.39099293669399,
+     "mean": 8.94620206001071,
+     "min": 0.103340528780965,
+     "p05": 0.5901436693713364,
+     "p95": 26.04494624376143
+    },
+    "aspect_ratio": {
+     "max": 15.106736760564056,
+     "mean": 1.3815199779631664,
+     "min": 1.0011972884082267,
+     "p05": 1.023097031944673,
+     "p95": 2.0087789691331555
+    },
+    "boundary_edges": 0,
+    "faces": 8900,
+    "irregular_boundary": 0,
+    "irregular_interior": 68,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 8900,
+    "scaled_jacobian": {
+     "max": 0.9999949750755506,
+     "mean": 0.9684956838771948,
+     "min": -0.00019030025997570336,
+     "p05": 0.8582548341674031,
+     "p95": 0.9998333022860181
+    },
+    "singularities_per_1k_quads": 7.640449438202247,
+    "triangles": 0,
+    "vertices": 8902
+   }
+  },
+  {
+   "case": "khronos/CesiumMilkTruck",
+   "mesh": "khronos/CesiumMilkTruck/CesiumMilkTruck.glb",
+   "license": "CC-BY-4.0 / LicenseRef-LegalMark-Cesium",
+   "seconds": 4.54,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 3624,
+   "output_faces": 16908,
+   "tool_seconds": 3.555,
+   "distance": {
+    "hausdorff": 0.005516469901985636,
+    "mean": 0.0002726848317690664,
+    "reference_to_result_max": 0.005516469901985636,
+    "reference_to_result_max_at": [
+     0.17548300325870514,
+     2.3965799808502197,
+     -1.100000023841858
+    ],
+    "result_to_reference_max": 0.0037860888168632636,
+    "result_to_reference_max_at": [
+     -2.2396832704544067,
+     2.5463827252388,
+     -1.072520762681961
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 84.85392132601467,
+     "mean": 10.34876027806315,
+     "min": 0.0,
+     "p05": 0.24709604015873055,
+     "p95": 38.70626410669837
+    },
+    "aspect_ratio": {
+     "max": 91061.50774125756,
+     "mean": 16.622810116037815,
+     "min": 1.0023597246563285,
+     "p05": 1.0433149499945042,
+     "p95": 4.147616806319867
+    },
+    "boundary_edges": 640,
+    "faces": 16908,
+    "irregular_boundary": 0,
+    "irregular_interior": 328,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 16908,
+    "scaled_jacobian": {
+     "max": 0.9999999999999998,
+     "mean": 0.9397098314078826,
+     "min": -0.42862094746028667,
+     "p05": 0.6440877277534123,
+     "p95": 0.9999663940328365
+    },
+    "singularities_per_1k_quads": 19.39910101726993,
+    "triangles": 0,
+    "vertices": 17256
+   }
+  },
+  {
+   "case": "khronos/ChronographWatch",
+   "mesh": "khronos/ChronographWatch/ChronographWatch.glb",
+   "license": "CC-BY-4.0 / LicenseRef-LegalMark-DGG / LicenseRef-LegalMark-Khronos",
+   "seconds": 37.54,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 100002,
+   "output_faces": 105265,
+   "tool_seconds": 35.865,
+   "distance": {
+    "hausdorff": 0.007088436073041973,
+    "mean": 0.0001853641948732854,
+    "reference_to_result_max": 0.007088436073041973,
+    "reference_to_result_max_at": [
+     1.015097975730896,
+     -0.7215269804000854,
+     -0.6786109805107117
+    ],
+    "result_to_reference_max": 0.005394265462519387,
+    "result_to_reference_max_at": [
+     0.6988589912652969,
+     2.9888014793395996,
+     -2.560703754425049
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 22.922708701375853,
+     "min": 5.986563140325529e-05,
+     "p05": 1.990514299996839,
+     "p95": 69.54952091367777
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 3672.9473652285164,
+     "min": 1.0007715924459377,
+     "p05": 1.0961760548478343,
+     "p95": 11.326444040130308
+    },
+    "boundary_edges": 4930,
+    "faces": 105265,
+    "irregular_boundary": 551,
+    "irregular_interior": 7027,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 105265,
+    "scaled_jacobian": {
+     "max": 0.9999999999993232,
+     "mean": 0.7856910182346237,
+     "min": -1.0,
+     "p05": 0.15650023227315218,
+     "p95": 0.9984173462728441
+    },
+    "singularities_per_1k_quads": 71.98974017954686,
+    "triangles": 0,
+    "vertices": 107599
+   }
+  },
+  {
+   "case": "khronos/CommercialRefrigerator",
+   "mesh": "khronos/CommercialRefrigerator/CommercialRefrigerator.glb",
+   "license": "CC-BY-4.0",
+   "seconds": 11.08,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 208679,
+   "output_faces": 105160,
+   "tool_seconds": 9.805,
+   "distance": {
+    "hausdorff": 0.0020327394560926515,
+    "mean": 0.000269708875987119,
+    "reference_to_result_max": 0.0020038649311709387,
+    "reference_to_result_max_at": [
+     -0.24051399528980255,
+     -0.24213799834251404,
+     1.0946439504623413
+    ],
+    "result_to_reference_max": 0.0020327394560926515,
+    "result_to_reference_max_at": [
+     -0.20059575140476227,
+     -0.052114750258624554,
+     1.4585817456245422
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 89.94489645904017,
+     "mean": 5.782713169139669,
+     "min": 0.0,
+     "p05": 0.0,
+     "p95": 27.27265932467543
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 136.3979760789322,
+     "min": 1.0001174611868808,
+     "p05": 1.0309970260757484,
+     "p95": 5.575192238042043
+    },
+    "boundary_edges": 8516,
+    "faces": 105160,
+    "irregular_boundary": 38,
+    "irregular_interior": 1234,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 105160,
+    "scaled_jacobian": {
+     "max": 1.0,
+     "mean": 0.9653568716463368,
+     "min": -1.0,
+     "p05": 0.8143004428691057,
+     "p95": 1.0
+    },
+    "singularities_per_1k_quads": 12.095853936858122,
+    "triangles": 0,
+    "vertices": 109762
+   }
+  },
+  {
+   "case": "khronos/Corset",
+   "mesh": "khronos/Corset/Corset.glb",
+   "license": "CC0-1.0",
+   "seconds": 4.27,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 18324,
+   "output_faces": 32657,
+   "tool_seconds": 3.416,
+   "distance": {
+    "hausdorff": 0.0031370897464908063,
+    "mean": 8.74917860840574e-05,
+    "reference_to_result_max": 0.0031370897464908063,
+    "reference_to_result_max_at": [
+     -0.007973000407218933,
+     -0.010564999654889107,
+     0.044870998710393906
+    ],
+    "result_to_reference_max": 0.0023414383150262667,
+    "result_to_reference_max_at": [
+     0.008061999920755625,
+     -0.011654500151053071,
+     0.044109249487519264
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 11.237669766210717,
+     "min": 0.0,
+     "p05": 0.7920862618739726,
+     "p95": 37.98056126492422
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 1319.100648057043,
+     "min": 1.0015669080156255,
+     "p05": 1.0266109657183238,
+     "p95": 4.8539451391443
+    },
+    "boundary_edges": 2278,
+    "faces": 32657,
+    "irregular_boundary": 51,
+    "irregular_interior": 644,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 32657,
+    "scaled_jacobian": {
+     "max": 1.0,
+     "mean": 0.9329911977286325,
+     "min": -1.0,
+     "p05": 0.6717462227091396,
+     "p95": 0.9997193858234034
+    },
+    "singularities_per_1k_quads": 21.281807881924244,
+    "triangles": 0,
+    "vertices": 33836
+   }
+  },
+  {
+   "case": "khronos/DamagedHelmet",
+   "mesh": "khronos/DamagedHelmet/DamagedHelmet.glb",
+   "license": "CC-BY-4.0 / CC-BY-NC-4.0",
+   "seconds": 5.56,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 15452,
+   "output_faces": 34508,
+   "tool_seconds": 3.929,
+   "distance": {
+    "hausdorff": 0.006724445464022468,
+    "mean": 0.00018609496183017327,
+    "reference_to_result_max": 0.004123870576152103,
+    "reference_to_result_max_at": [
+     -0.6532923380533854,
+     0.2604093352953593,
+     -0.30869966745376587
+    ],
+    "result_to_reference_max": 0.006724445464022468,
+    "result_to_reference_max_at": [
+     -0.40252000093460083,
+     -0.2500239908695221,
+     -0.6518120169639587
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 89.4763227602634,
+     "mean": 11.51271941555812,
+     "min": 0.004448214421660879,
+     "p05": 1.0215892198652554,
+     "p95": 36.70479237089839
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 177.71321638962462,
+     "min": 1.0019099768040767,
+     "p05": 1.044470895011585,
+     "p95": 3.7804423711863353
+    },
+    "boundary_edges": 4702,
+    "faces": 34508,
+    "irregular_boundary": 120,
+    "irregular_interior": 608,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 34508,
+    "scaled_jacobian": {
+     "max": 0.9999999878255963,
+     "mean": 0.936253808177625,
+     "min": -1.0,
+     "p05": 0.7069389568285077,
+     "p95": 0.9994953741818369
+    },
+    "singularities_per_1k_quads": 21.09655732004173,
+    "triangles": 0,
+    "vertices": 36889
+   }
+  },
+  {
+   "case": "khronos/DragonAttenuation",
+   "mesh": "khronos/DragonAttenuation/DragonAttenuation.glb",
+   "license": "CC0-1.0 / LicenseRef-Stanford-Graphics",
+   "seconds": 30.67,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 134995,
+   "output_faces": 43956,
+   "tool_seconds": 28.965,
+   "distance": {
+    "hausdorff": 0.0028961858268431746,
+    "mean": 0.0002059738007767666,
+    "reference_to_result_max": 0.002827461696791572,
+    "reference_to_result_max_at": [
+     1.7548999786376953,
+     0.09462500363588333,
+     0.7240269780158997
+    ],
+    "result_to_reference_max": 0.0028961858268431746,
+    "result_to_reference_max_at": [
+     -0.35353250801563263,
+     0.27907299995422363,
+     1.5002924799919128
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 19.622894233994685,
+     "min": 0.03529875061583354,
+     "p05": 1.457362782090506,
+     "p95": 51.95049601162348
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 1044.4044414919292,
+     "min": 1.000662688618348,
+     "p05": 1.1116894549737095,
+     "p95": 6.921827560546953
+    },
+    "boundary_edges": 372,
+    "faces": 43956,
+    "irregular_boundary": 3,
+    "irregular_interior": 4203,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 43956,
+    "scaled_jacobian": {
+     "max": 0.9999992408923922,
+     "mean": 0.807247847529464,
+     "min": -1.0,
+     "p05": 0.2983554949441355,
+     "p95": 0.999188324075756
+    },
+    "singularities_per_1k_quads": 95.68659568659568,
+    "triangles": 0,
+    "vertices": 44141
+   }
+  },
+  {
+   "case": "khronos/Duck",
+   "mesh": "khronos/Duck/Duck.glb",
+   "license": "SCEA",
+   "seconds": 3.29,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 4212,
+   "output_faces": 9440,
+   "tool_seconds": 2.476,
+   "distance": {
+    "hausdorff": 0.0030563831151533905,
+    "mean": 0.00021200354462787264,
+    "reference_to_result_max": 0.0030563831151533905,
+    "reference_to_result_max_at": [
+     88.30009460449219,
+     20.080398559570312,
+     106.16400146484375
+    ],
+    "result_to_reference_max": 0.0027458838386359165,
+    "result_to_reference_max_at": [
+     87.82795143127441,
+     20.239434719085693,
+     106.93793296813965
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 56.801838282656824,
+     "mean": 6.796104036196716,
+     "min": 0.0555483118944089,
+     "p05": 0.6960375356041233,
+     "p95": 19.739407832407803
+    },
+    "aspect_ratio": {
+     "max": 1287.5619537314176,
+     "mean": 1.5551107487331906,
+     "min": 1.0072155255701933,
+     "p05": 1.0448454578769824,
+     "p95": 1.846466318343671
+    },
+    "boundary_edges": 0,
+    "faces": 9440,
+    "irregular_boundary": 0,
+    "irregular_interior": 61,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 9440,
+    "scaled_jacobian": {
+     "max": 0.9999950625516314,
+     "mean": 0.977379125156635,
+     "min": 0.353535374410764,
+     "p05": 0.8972693941875335,
+     "p95": 0.999696935385356
+    },
+    "singularities_per_1k_quads": 6.461864406779661,
+    "triangles": 0,
+    "vertices": 9442
+   }
+  },
+  {
+   "case": "khronos/Fox",
+   "mesh": "khronos/Fox/Fox.glb",
+   "license": "CC-BY-4.0 / CC0-1.0",
+   "seconds": 2.28,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 576,
+   "output_faces": 10182,
+   "tool_seconds": 1.475,
+   "distance": {
+    "hausdorff": 0.002667913363120618,
+    "mean": 9.791895537121648e-05,
+    "reference_to_result_max": 0.002667913363120618,
+    "reference_to_result_max_at": [
+     7.071896076202393,
+     16.991374969482422,
+     32.333778381347656
+    ],
+    "result_to_reference_max": 0.0026336876990679563,
+    "result_to_reference_max_at": [
+     -9.837522745132446,
+     -18.836042404174805,
+     33.09035682678223
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 75.99771189951528,
+     "mean": 12.450339233175395,
+     "min": 0.132949895047755,
+     "p05": 1.154837754229547,
+     "p95": 34.236842891502505
+    },
+    "aspect_ratio": {
+     "max": 63086.99978612522,
+     "mean": 25.515295445160948,
+     "min": 1.0025576280022466,
+     "p05": 1.0224625978530606,
+     "p95": 2.903178235233422
+    },
+    "boundary_edges": 0,
+    "faces": 10182,
+    "irregular_boundary": 0,
+    "irregular_interior": 98,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 10182,
+    "scaled_jacobian": {
+     "max": 0.9999892313825233,
+     "mean": 0.9396702574004394,
+     "min": -1.3316853118567332e-06,
+     "p05": 0.7492247943830652,
+     "p95": 0.9994714499879056
+    },
+    "singularities_per_1k_quads": 9.624828128069142,
+    "triangles": 0,
+    "vertices": 10184
+   }
+  },
+  {
+   "case": "khronos/GlamVelvetSofa",
+   "mesh": "khronos/GlamVelvetSofa/GlamVelvetSofa.glb",
+   "license": "CC-BY-4.0",
+   "seconds": 9.4,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 4196,
+   "output_faces": 13248,
+   "tool_seconds": 8.464,
+   "distance": {
+    "hausdorff": 0.0036364279583900967,
+    "mean": 0.00016001121353297686,
+    "reference_to_result_max": 0.0036364279583900967,
+    "reference_to_result_max_at": [
+     -0.7109529972076416,
+     0.3845460116863251,
+     0.4319489896297455
+    ],
+    "result_to_reference_max": 0.0028481043582064816,
+    "result_to_reference_max_at": [
+     -0.9781112521886826,
+     0.19747549667954445,
+     0.44307374954223633
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 89.10992383689378,
+     "mean": 11.844941572476186,
+     "min": 0.13807620677578214,
+     "p05": 0.976307481775688,
+     "p95": 39.13143380231501
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 311.27893952695047,
+     "min": 1.0050553179571464,
+     "p05": 1.0746864783111398,
+     "p95": 3.577110808122094
+    },
+    "boundary_edges": 80,
+    "faces": 13248,
+    "irregular_boundary": 0,
+    "irregular_interior": 104,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 13248,
+    "scaled_jacobian": {
+     "max": 0.9999870191273046,
+     "mean": 0.9406088300682246,
+     "min": -1.0,
+     "p05": 0.7081398089502934,
+     "p95": 0.9995687953576606
+    },
+    "singularities_per_1k_quads": 7.85024154589372,
+    "triangles": 0,
+    "vertices": 13299
+   }
+  },
+  {
+   "case": "khronos/Lantern",
+   "mesh": "khronos/Lantern/Lantern.glb",
+   "license": "CC0-1.0",
+   "seconds": 2.12,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 5394,
+   "output_faces": 14708,
+   "tool_seconds": 1.172,
+   "distance": {
+    "hausdorff": 0.002652898887947214,
+    "mean": 9.402582267399741e-05,
+    "reference_to_result_max": 0.0025011113248943535,
+    "reference_to_result_max_at": [
+     -0.840794026851654,
+     -0.840794026851654,
+     25.798139572143555
+    ],
+    "result_to_reference_max": 0.002652898887947214,
+    "result_to_reference_max_at": [
+     -1.4920109510421753,
+     -0.49476999044418335,
+     20.47787857055664
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 71.46066564602413,
+     "mean": 4.327752521018965,
+     "min": 0.0007708713627572195,
+     "p05": 0.03845132664264739,
+     "p95": 16.66172569343816
+    },
+    "aspect_ratio": {
+     "max": 44.05906179433126,
+     "mean": 1.4997235534789473,
+     "min": 1.0000205684282457,
+     "p05": 1.01810046010728,
+     "p95": 2.321831887700502
+    },
+    "boundary_edges": 190,
+    "faces": 14708,
+    "irregular_boundary": 6,
+    "irregular_interior": 200,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 14708,
+    "scaled_jacobian": {
+     "max": 0.9999999998366061,
+     "mean": 0.9819025460432729,
+     "min": 4.422741370363574e-05,
+     "p05": 0.9218888241537099,
+     "p95": 0.9999994808047661
+    },
+    "singularities_per_1k_quads": 14.005983138428066,
+    "triangles": 0,
+    "vertices": 14819
+   }
+  },
+  {
+   "case": "khronos/MaterialsVariantsShoe",
+   "mesh": "khronos/MaterialsVariantsShoe/MaterialsVariantsShoe.glb",
+   "license": "CC-BY-4.0",
+   "seconds": 3.82,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 22700,
+   "output_faces": 21215,
+   "tool_seconds": 2.983,
+   "distance": {
+    "hausdorff": 0.003926755781498009,
+    "mean": 0.00021143475925220357,
+    "reference_to_result_max": 0.003926755781498009,
+    "reference_to_result_max_at": [
+     -0.5933110117912292,
+     0.2555600106716156,
+     -0.2555840015411377
+    ],
+    "result_to_reference_max": 0.003409175893068227,
+    "result_to_reference_max_at": [
+     0.26750824600458145,
+     -0.11915175057947636,
+     -0.10100249946117401
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 88.49907418881048,
+     "mean": 11.861403373703324,
+     "min": 0.03914337769881371,
+     "p05": 1.2352246477479767,
+     "p95": 41.223917401569565
+    },
+    "aspect_ratio": {
+     "max": 22446.069791554568,
+     "mean": 3.857103235968602,
+     "min": 1.003394498791887,
+     "p05": 1.0479368181711797,
+     "p95": 3.291856559335136
+    },
+    "boundary_edges": 1666,
+    "faces": 21215,
+    "irregular_boundary": 12,
+    "irregular_interior": 69,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 21215,
+    "scaled_jacobian": {
+     "max": 0.999998531936967,
+     "mean": 0.9419089138254328,
+     "min": 0.0004814571698780346,
+     "p05": 0.7055226430938917,
+     "p95": 0.9992219276999748
+    },
+    "singularities_per_1k_quads": 3.818053264199859,
+    "triangles": 0,
+    "vertices": 22054
+   }
+  },
+  {
+   "case": "khronos/SciFiHelmet",
+   "mesh": "khronos/SciFiHelmet/glTF/SciFiHelmet.gltf",
+   "license": "CC0-1.0",
+   "seconds": 11.67,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 23358,
+   "output_faces": 38210,
+   "tool_seconds": 10.602,
+   "distance": {
+    "hausdorff": 0.005106838869346711,
+    "mean": 0.00028166386553977584,
+    "reference_to_result_max": 0.005106838869346711,
+    "reference_to_result_max_at": [
+     -0.34398800134658813,
+     0.15971200168132782,
+     1.2302600145339966
+    ],
+    "result_to_reference_max": 0.0037851858117400636,
+    "result_to_reference_max_at": [
+     -0.830416738986969,
+     0.053839500178582966,
+     0.3828365057706833
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 15.145149603181604,
+     "min": 0.06328610828668246,
+     "p05": 1.9228967214877883,
+     "p95": 42.68085049791276
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 264.35515345050186,
+     "min": 1.0093932285666762,
+     "p05": 1.1104104496039826,
+     "p95": 4.363459590622949
+    },
+    "boundary_edges": 978,
+    "faces": 38210,
+    "irregular_boundary": 21,
+    "irregular_interior": 1358,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 38210,
+    "scaled_jacobian": {
+     "max": 0.9999989706723845,
+     "mean": 0.8882798207654152,
+     "min": -1.0,
+     "p05": 0.511301547250316,
+     "p95": 0.9980140919892715
+    },
+    "singularities_per_1k_quads": 36.09002878827532,
+    "triangles": 0,
+    "vertices": 38689
+   }
+  },
+  {
+   "case": "khronos/SheenChair",
+   "mesh": "khronos/SheenChair/SheenChair.glb",
+   "license": "CC0-1.0",
+   "seconds": 7.6,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 39936,
+   "output_faces": 28976,
+   "tool_seconds": 6.708,
+   "distance": {
+    "hausdorff": 0.0035960684902389445,
+    "mean": 0.0003158814149272525,
+    "reference_to_result_max": 0.0035960684902389445,
+    "reference_to_result_max_at": [
+     -0.19245100021362305,
+     0.07303900271654129,
+     0.33133000135421753
+    ],
+    "result_to_reference_max": 0.002532628700800858,
+    "result_to_reference_max_at": [
+     -0.39978449791669846,
+     -0.20503824949264526,
+     0.31495674699544907
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 89.98735475343071,
+     "mean": 6.200558011019695,
+     "min": 0.007068767886789118,
+     "p05": 0.6800681844642611,
+     "p95": 18.596049154961776
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 416.219512827765,
+     "min": 1.0012536377460508,
+     "p05": 1.0298607738527807,
+     "p95": 1.7550949549791988
+    },
+    "boundary_edges": 980,
+    "faces": 28976,
+    "irregular_boundary": 38,
+    "irregular_interior": 297,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 28976,
+    "scaled_jacobian": {
+     "max": 0.9999999222531458,
+     "mean": 0.9748631155433705,
+     "min": -1.0,
+     "p05": 0.8938946009220735,
+     "p95": 0.9997154181910635
+    },
+    "singularities_per_1k_quads": 11.56129210381005,
+    "triangles": 0,
+    "vertices": 29509
+   }
+  },
+  {
+   "case": "khronos/SheenCloth",
+   "mesh": "khronos/SheenCloth/glTF/SheenCloth.gltf",
+   "license": "CC0-1.0",
+   "seconds": 5.35,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 115200,
+   "output_faces": 13821,
+   "tool_seconds": 4.313,
+   "distance": {
+    "hausdorff": 0.003716715924156651,
+    "mean": 0.00034649498488018243,
+    "reference_to_result_max": 0.003716715924156651,
+    "reference_to_result_max_at": [
+     0.011508000083267689,
+     0.011025000363588333,
+     0.019933000206947327
+    ],
+    "result_to_reference_max": 0.0032394343372269515,
+    "result_to_reference_max_at": [
+     0.011148749617859721,
+     0.010593750048428774,
+     0.019819500390440226
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 80.69523179599815,
+     "mean": 6.409834104286884,
+     "min": 0.05205129759522009,
+     "p05": 0.893285584225378,
+     "p95": 16.322055559258448
+    },
+    "aspect_ratio": {
+     "max": 160.78628273652023,
+     "mean": 1.3235235411978397,
+     "min": 1.0013977713405404,
+     "p05": 1.0340073578761986,
+     "p95": 1.771148988484381
+    },
+    "boundary_edges": 468,
+    "faces": 13821,
+    "irregular_boundary": 0,
+    "irregular_interior": 2,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 13821,
+    "scaled_jacobian": {
+     "max": 0.9999983493776073,
+     "mean": 0.9785138356604149,
+     "min": 0.04521851662694787,
+     "p05": 0.9286826406306199,
+     "p95": 0.9992037223425458
+    },
+    "singularities_per_1k_quads": 0.14470732942623543,
+    "triangles": 0,
+    "vertices": 14056
+   }
+  },
+  {
+   "case": "khronos/SpecularSilkPouf",
+   "mesh": "khronos/SpecularSilkPouf/SpecularSilkPouf.glb",
+   "license": "CC-BY-4.0",
+   "seconds": 40.75,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 81280,
+   "output_faces": 94252,
+   "tool_seconds": 39.771,
+   "distance": {
+    "hausdorff": 0.003566886470192177,
+    "mean": 0.00012635853976502017,
+    "reference_to_result_max": 0.003566886470192177,
+    "reference_to_result_max_at": [
+     0.02759700082242489,
+     -0.009712000377476215,
+     -0.2249709963798523
+    ],
+    "result_to_reference_max": 0.0034060174161712154,
+    "result_to_reference_max_at": [
+     -0.01961824973113835,
+     -0.010254999971948564,
+     0.21833700314164162
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 26.150251582288877,
+     "min": 0.08128485281244835,
+     "p05": 1.810273094169201,
+     "p95": 71.47713910417067
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 1791.505210003639,
+     "min": 1.0017789781729844,
+     "p05": 1.1413243093434213,
+     "p95": 8.737638565267208
+    },
+    "boundary_edges": 1398,
+    "faces": 94252,
+    "irregular_boundary": 272,
+    "irregular_interior": 1604,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 94252,
+    "scaled_jacobian": {
+     "max": 0.9999957365115334,
+     "mean": 0.790803870394548,
+     "min": -1.0,
+     "p05": 0.20629739505391967,
+     "p95": 0.9984079083699564
+    },
+    "singularities_per_1k_quads": 19.904086915927515,
+    "triangles": 0,
+    "vertices": 94954
+   }
+  },
+  {
+   "case": "khronos/SunglassesKhronos",
+   "mesh": "khronos/SunglassesKhronos/SunglassesKhronos.glb",
+   "license": "CC-BY-4.0 / LicenseRef-LegalMark-Khronos",
+   "seconds": 3.13,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 13396,
+   "output_faces": 24829,
+   "tool_seconds": 2.295,
+   "distance": {
+    "hausdorff": 0.0015411247644535658,
+    "mean": 8.196197266629702e-05,
+    "reference_to_result_max": 0.0015411247644535658,
+    "reference_to_result_max_at": [
+     -0.0622359998524189,
+     -0.005229000002145767,
+     0.15690599381923676
+    ],
+    "result_to_reference_max": 0.0011984730500892709,
+    "result_to_reference_max_at": [
+     -0.062165750190615654,
+     -0.005008499952964485,
+     0.1563127487897873
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 88.62071447814722,
+     "mean": 13.336704328320293,
+     "min": 0.0,
+     "p05": 0.681924145800803,
+     "p95": 45.16519055966221
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 485.5912956817723,
+     "min": 1.001770405487437,
+     "p05": 1.0264576128345784,
+     "p95": 3.644986772018862
+    },
+    "boundary_edges": 812,
+    "faces": 24829,
+    "irregular_boundary": 6,
+    "irregular_interior": 351,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 24829,
+    "scaled_jacobian": {
+     "max": 1.0,
+     "mean": 0.9277313287157406,
+     "min": -1.0,
+     "p05": 0.5967021231159775,
+     "p95": 0.9998260166277052
+    },
+    "singularities_per_1k_quads": 14.378347899633493,
+    "triangles": 0,
+    "vertices": 25265
+   }
+  },
+  {
+   "case": "khronos/ToyCar",
+   "mesh": "khronos/ToyCar/ToyCar.glb",
+   "license": "CC0-1.0",
+   "seconds": 13.17,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 108936,
+   "output_faces": 52638,
+   "tool_seconds": 12.112,
+   "distance": {
+    "hausdorff": 0.0048522582932197045,
+    "mean": 0.00020342852610983272,
+    "reference_to_result_max": 0.0048522582932197045,
+    "reference_to_result_max_at": [
+     0.030690999701619148,
+     0.005286999978125095,
+     -0.015475000254809856
+    ],
+    "result_to_reference_max": 0.003890945048033895,
+    "result_to_reference_max_at": [
+     -0.0004669999943871517,
+     0.024238749872893095,
+     -0.015383749501779675
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 13.567176749548823,
+     "min": 0.02204942261970544,
+     "p05": 1.4409952649843234,
+     "p95": 39.17801500957587
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 1598.3121798988825,
+     "min": 1.003666679855799,
+     "p05": 1.062653022174759,
+     "p95": 5.8915970464385605
+    },
+    "boundary_edges": 3402,
+    "faces": 52638,
+    "irregular_boundary": 78,
+    "irregular_interior": 2239,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 52638,
+    "scaled_jacobian": {
+     "max": 0.9999999253465545,
+     "mean": 0.9031102420493735,
+     "min": -1.0,
+     "p05": 0.5710040296753525,
+     "p95": 0.998989666514386
+    },
+    "singularities_per_1k_quads": 44.0176298491584,
+    "triangles": 0,
+    "vertices": 54356
+   }
+  },
+  {
+   "case": "khronos/TrafficCone",
+   "mesh": "khronos/TrafficCone/TrafficCone.glb",
+   "license": "CC-BY-4.0 / CC0-1.0",
+   "seconds": 3.04,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 17224,
+   "output_faces": 25380,
+   "tool_seconds": 2.113,
+   "distance": {
+    "hausdorff": 0.0018205016012550685,
+    "mean": 0.00012103053879647288,
+    "reference_to_result_max": 0.0018205016012550685,
+    "reference_to_result_max_at": [
+     0.2863183319568634,
+     -0.5182116627693176,
+     -0.012803000397980213
+    ],
+    "result_to_reference_max": 0.0010164941722789408,
+    "result_to_reference_max_at": [
+     -0.5042082518339157,
+     -0.018850249936804175,
+     -0.1523282527923584
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 72.74647292325547,
+     "mean": 7.15358554358614,
+     "min": 6.477565348461667e-05,
+     "p05": 0.007809407530597667,
+     "p95": 21.957941130243107
+    },
+    "aspect_ratio": {
+     "max": 123.69874068992759,
+     "mean": 1.9996604852666195,
+     "min": 1.0056640223567355,
+     "p05": 1.0122160788066736,
+     "p95": 4.858350341608709
+    },
+    "boundary_edges": 558,
+    "faces": 25380,
+    "irregular_boundary": 4,
+    "irregular_interior": 32,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 25380,
+    "scaled_jacobian": {
+     "max": 0.9999999999992163,
+     "mean": 0.9749216472996889,
+     "min": 0.07823059631950144,
+     "p05": 0.904607437100902,
+     "p95": 0.9999999798840604
+    },
+    "singularities_per_1k_quads": 1.4184397163120568,
+    "triangles": 0,
+    "vertices": 25660
+   }
+  },
+  {
+   "case": "khronos/WaterBottle",
+   "mesh": "khronos/WaterBottle/WaterBottle.glb",
+   "license": "CC0-1.0",
+   "seconds": 2.02,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 4510,
+   "output_faces": 13528,
+   "tool_seconds": 1.036,
+   "distance": {
+    "hausdorff": 0.0020970327667126703,
+    "mean": 0.0001683956422420894,
+    "reference_to_result_max": 0.0020970327667126703,
+    "reference_to_result_max_at": [
+     0.02831600047647953,
+     -0.004484999924898148,
+     0.12433700263500214
+    ],
+    "result_to_reference_max": 0.0018377820300914964,
+    "result_to_reference_max_at": [
+     0.027445250190794468,
+     0.005643750017043203,
+     0.12424150109291077
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 57.972662947066205,
+     "mean": 3.837205607625557,
+     "min": 0.007860256153595202,
+     "p05": 0.0902838824081229,
+     "p95": 12.547408627009364
+    },
+    "aspect_ratio": {
+     "max": 13.183394235320606,
+     "mean": 1.3319007769202413,
+     "min": 1.0060689756105665,
+     "p05": 1.025171094260216,
+     "p95": 1.939051107039075
+    },
+    "boundary_edges": 724,
+    "faces": 13528,
+    "irregular_boundary": 0,
+    "irregular_interior": 24,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 13528,
+    "scaled_jacobian": {
+     "max": 0.999999900951657,
+     "mean": 0.9870986547607319,
+     "min": 0.1594861301295233,
+     "p05": 0.9610236732527834,
+     "p95": 0.9999931060592765
+    },
+    "singularities_per_1k_quads": 1.7740981667652276,
+    "triangles": 0,
+    "vertices": 13888
+   }
+  },
+  {
+   "case": "thingi10k/105762",
+   "mesh": "thingi10k/105762/105762.stl",
+   "license": "CC-BY-SA (thing 37117 by BenitoSanduchi)",
+   "seconds": 10.73,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 30572,
+   "output_faces": 30813,
+   "tool_seconds": 9.565,
+   "distance": {
+    "hausdorff": 0.006521295446622812,
+    "mean": 9.12379938573491e-05,
+    "reference_to_result_max": 0.006521295446622812,
+    "reference_to_result_max_at": [
+     -7.898070812225342,
+     31.682750701904297,
+     61.56462860107422
+    ],
+    "result_to_reference_max": 0.005710488597382107,
+    "result_to_reference_max_at": [
+     -6.825911045074463,
+     32.32780456542969,
+     61.571906089782715
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 80.28687583770972,
+     "mean": 16.033794428376147,
+     "min": 0.04442301720447972,
+     "p05": 1.3956682931340971,
+     "p95": 38.92267254916619
+    },
+    "aspect_ratio": {
+     "max": 50.26736218245785,
+     "mean": 1.554172963093252,
+     "min": 1.0026625676281755,
+     "p05": 1.0400392546161819,
+     "p95": 2.6396455141275283
+    },
+    "boundary_edges": 0,
+    "faces": 30813,
+    "irregular_boundary": 0,
+    "irregular_interior": 197,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 30813,
+    "scaled_jacobian": {
+     "max": 0.9999942012521528,
+     "mean": 0.9307541941801295,
+     "min": 0.15989965237386972,
+     "p05": 0.749457458680349,
+     "p95": 0.9990774222786548
+    },
+    "singularities_per_1k_quads": 6.3934053808457465,
+    "triangles": 0,
+    "vertices": 30815
+   }
+  },
+  {
+   "case": "thingi10k/124040",
+   "mesh": "thingi10k/124040/124040.stl",
+   "license": "CC-BY (thing 42877 by MakerBot)",
+   "seconds": 3.15,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 7384,
+   "output_faces": 10802,
+   "tool_seconds": 2.491,
+   "distance": {
+    "hausdorff": 0.0018106005990868744,
+    "mean": 0.00011069876903452506,
+    "reference_to_result_max": 0.0018106005990868744,
+    "reference_to_result_max_at": [
+     -2.8557066122690835,
+     -2.1949210166931152,
+     0.10416666666666667
+    ],
+    "result_to_reference_max": 0.0014410794227082127,
+    "result_to_reference_max_at": [
+     4.35754668712616,
+     -0.4539957419037819,
+     2.362784445285797
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 49.2367295272868,
+     "mean": 11.630628287227829,
+     "min": 0.014132894606273538,
+     "p05": 1.139432802303869,
+     "p95": 38.81058605385935
+    },
+    "aspect_ratio": {
+     "max": 3.09522610688062,
+     "mean": 1.2107712186928825,
+     "min": 1.0037878659782642,
+     "p05": 1.035376445762796,
+     "p95": 1.6050337143049664
+    },
+    "boundary_edges": 0,
+    "faces": 10802,
+    "irregular_boundary": 0,
+    "irregular_interior": 66,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 10802,
+    "scaled_jacobian": {
+     "max": 0.999999931767429,
+     "mean": 0.9553050266353763,
+     "min": 0.38237289013118364,
+     "p05": 0.7646728532696875,
+     "p95": 0.9994354296232247
+    },
+    "singularities_per_1k_quads": 6.109979633401222,
+    "triangles": 0,
+    "vertices": 10804
+   }
+  },
+  {
+   "case": "thingi10k/1458674",
+   "mesh": "thingi10k/1458674/1458674.stl",
+   "license": "CC-BY (thing 83024 by barspin)",
+   "seconds": 3.39,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 4438,
+   "output_faces": 14734,
+   "tool_seconds": 2.767,
+   "distance": {
+    "hausdorff": 0.0029659018557893044,
+    "mean": 0.00014373441306576667,
+    "reference_to_result_max": 0.0029659018557893044,
+    "reference_to_result_max_at": [
+     -17.395000457763672,
+     -0.027000000700354576,
+     53.70399856567383
+    ],
+    "result_to_reference_max": 0.0026553270093216024,
+    "result_to_reference_max_at": [
+     17.250744342803955,
+     -0.10133524425327778,
+     53.5669059753418
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 65.13337934181635,
+     "mean": 7.469416529671269,
+     "min": 0.00716574830621397,
+     "p05": 0.3477244936799977,
+     "p95": 22.718975064693495
+    },
+    "aspect_ratio": {
+     "max": 20.42335416570553,
+     "mean": 1.4086801655377454,
+     "min": 1.0026716221835033,
+     "p05": 1.0310125599772644,
+     "p95": 1.9883117057711683
+    },
+    "boundary_edges": 0,
+    "faces": 14734,
+    "irregular_boundary": 0,
+    "irregular_interior": 268,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 14734,
+    "scaled_jacobian": {
+     "max": 0.9999999809561245,
+     "mean": 0.9705899640581598,
+     "min": 0.15476255370891034,
+     "p05": 0.8661577599008009,
+     "p95": 0.9999416745127182
+    },
+    "singularities_per_1k_quads": 18.18922220713995,
+    "triangles": 0,
+    "vertices": 14728
+   }
+  },
+  {
+   "case": "thingi10k/1492345",
+   "mesh": "thingi10k/1492345/1492345.stl",
+   "license": "CC-BY-SA (thing 939266 by daGHIZmo)",
+   "seconds": 2.06,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 10424,
+   "output_faces": 14084,
+   "tool_seconds": 1.328,
+   "distance": {
+    "hausdorff": 0.002650222715905558,
+    "mean": 0.00021025569691521302,
+    "reference_to_result_max": 0.002650222715905558,
+    "reference_to_result_max_at": [
+     184.17787170410156,
+     10.87820053100586,
+     13.617042541503906
+    ],
+    "result_to_reference_max": 0.0019249260804746354,
+    "result_to_reference_max_at": [
+     184.1729736328125,
+     11.204381465911865,
+     13.321495771408081
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 65.22720515297476,
+     "mean": 5.4505739795859345,
+     "min": 0.012985652774162304,
+     "p05": 0.4329830905881451,
+     "p95": 16.874777768489135
+    },
+    "aspect_ratio": {
+     "max": 8.568151156528925,
+     "mean": 1.3310733663222352,
+     "min": 1.002363805201129,
+     "p05": 1.00707501508241,
+     "p95": 2.35333085769092
+    },
+    "boundary_edges": 0,
+    "faces": 14084,
+    "irregular_boundary": 0,
+    "irregular_interior": 48,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 14084,
+    "scaled_jacobian": {
+     "max": 0.99999989726645,
+     "mean": 0.9840944212512099,
+     "min": 0.2764325844238942,
+     "p05": 0.9360841058349544,
+     "p95": 0.9999283438516157
+    },
+    "singularities_per_1k_quads": 3.408122692416927,
+    "triangles": 0,
+    "vertices": 14082
+   }
+  },
+  {
+   "case": "thingi10k/1505036",
+   "mesh": "thingi10k/1505036/1505036.stl",
+   "license": "CC-BY-SA (thing 952564 by hyperplanemike)",
+   "seconds": 5.15,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 4410,
+   "output_faces": 14076,
+   "tool_seconds": 4.536,
+   "distance": {
+    "hausdorff": 0.003992231316838561,
+    "mean": 7.985953316297613e-05,
+    "reference_to_result_max": 0.003992231316838561,
+    "reference_to_result_max_at": [
+     -61.335853576660156,
+     -3.9288489818573,
+     -48.46829605102539
+    ],
+    "result_to_reference_max": 0.0028858653864439615,
+    "result_to_reference_max_at": [
+     -47.751991271972656,
+     -6.234044790267944,
+     -25.62003803253174
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 89.999551706006,
+     "mean": 8.620544119112388,
+     "min": 0.028693719953711394,
+     "p05": 0.7921784152536198,
+     "p95": 24.48793057263069
+    },
+    "aspect_ratio": {
+     "max": 821464.5722903606,
+     "mean": 73.60471431740622,
+     "min": 1.0024463849828305,
+     "p05": 1.074954926719101,
+     "p95": 3.250317622633119
+    },
+    "boundary_edges": 0,
+    "faces": 14076,
+    "irregular_boundary": 0,
+    "irregular_interior": 389,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 14076,
+    "scaled_jacobian": {
+     "max": 0.9999969352741964,
+     "mean": 0.9611193993171423,
+     "min": -1.4588190361811417e-05,
+     "p05": 0.8301208670910012,
+     "p95": 0.9997300264759998
+    },
+    "singularities_per_1k_quads": 27.635691957942598,
+    "triangles": 0,
+    "vertices": 14076
+   }
+  },
+  {
+   "case": "thingi10k/1514900",
+   "mesh": "thingi10k/1514900/1514900.stl",
+   "license": "CC-BY-SA (thing 935144 by tone001)",
+   "seconds": 33.22,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 7066,
+   "output_faces": 123717,
+   "tool_seconds": 32.559,
+   "distance": {
+    "hausdorff": 0.001676228550311823,
+    "mean": 3.3460209369928094e-05,
+    "reference_to_result_max": 0.0016029971659772123,
+    "reference_to_result_max_at": [
+     -53.65315246582031,
+     -8.108736038208008,
+     0.00019099999917671084
+    ],
+    "result_to_reference_max": 0.001676228550311823,
+    "result_to_reference_max_at": [
+     -51.388054847717285,
+     -8.175075650215149,
+     14.645072221755981
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 14.110177421828446,
+     "min": 0.007171517423518736,
+     "p05": 0.6753891680927744,
+     "p95": 45.44779135992381
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 201.3955326162405,
+     "min": 1.0005362375728775,
+     "p05": 1.02556378646322,
+     "p95": 1.9476561577155942
+    },
+    "boundary_edges": 0,
+    "faces": 123717,
+    "irregular_boundary": 0,
+    "irregular_interior": 436,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 123717,
+    "scaled_jacobian": {
+     "max": 0.999999970427458,
+     "mean": 0.9312046943997434,
+     "min": -1.0,
+     "p05": 0.6918090168568137,
+     "p95": 0.9998632752892365
+    },
+    "singularities_per_1k_quads": 3.5241721024596457,
+    "triangles": 0,
+    "vertices": 123719
+   }
+  },
+  {
+   "case": "thingi10k/1706457",
+   "mesh": "thingi10k/1706457/1706457.stl",
+   "license": "CC-BY-SA (thing 1085472 by CreativeTools)",
+   "seconds": 1.82,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 17748,
+   "output_faces": 11436,
+   "tool_seconds": 1.156,
+   "distance": {
+    "hausdorff": 0.0046341832001328504,
+    "mean": 0.00035428556696417887,
+    "reference_to_result_max": 0.0046341832001328504,
+    "reference_to_result_max_at": [
+     16.324748992919922,
+     -0.6051669716835022,
+     41.0
+    ],
+    "result_to_reference_max": 0.003764917449512812,
+    "result_to_reference_max_at": [
+     0.4774787425994873,
+     -16.040433645248413,
+     40.66095733642578
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 47.40843201328821,
+     "mean": 7.466105479307477,
+     "min": 0.02169709040022738,
+     "p05": 0.7456417751905917,
+     "p95": 20.51917655254868
+    },
+    "aspect_ratio": {
+     "max": 13.494612589508785,
+     "mean": 1.8605205499120785,
+     "min": 1.011477110949522,
+     "p05": 1.0668709044355986,
+     "p95": 3.370095700543257
+    },
+    "boundary_edges": 0,
+    "faces": 11436,
+    "irregular_boundary": 0,
+    "irregular_interior": 44,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 11436,
+    "scaled_jacobian": {
+     "max": 0.9999890782239694,
+     "mean": 0.976911826690163,
+     "min": 0.5353621719631108,
+     "p05": 0.9111803359718493,
+     "p95": 0.9996847560755692
+    },
+    "singularities_per_1k_quads": 3.8474991255683806,
+    "triangles": 0,
+    "vertices": 11436
+   }
+  },
+  {
+   "case": "thingi10k/250397",
+   "mesh": "thingi10k/250397/250397.stl",
+   "license": "CC-BY (thing 121702 by Robo)",
+   "seconds": 4.72,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 3424,
+   "output_faces": 42328,
+   "tool_seconds": 4.061,
+   "distance": {
+    "hausdorff": 0.0019176958531751198,
+    "mean": 8.289083266711443e-05,
+    "reference_to_result_max": 0.0019176958531751198,
+    "reference_to_result_max_at": [
+     -2.9851698875427246,
+     -30.885499954223633,
+     96.64450073242188
+    ],
+    "result_to_reference_max": 0.0011672102225346414,
+    "result_to_reference_max_at": [
+     -3.0267449617385864,
+     -30.865646839141846,
+     96.38290786743164
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 45.54974708110921,
+     "mean": 1.0658295182455448,
+     "min": 0.0034876492562432304,
+     "p05": 0.10691251387479639,
+     "p95": 3.460041658060053
+    },
+    "aspect_ratio": {
+     "max": 14.597458642335642,
+     "mean": 1.1548082139711406,
+     "min": 1.0006357890315423,
+     "p05": 1.0395951919752864,
+     "p95": 1.2481898253856811
+    },
+    "boundary_edges": 0,
+    "faces": 42328,
+    "irregular_boundary": 0,
+    "irregular_interior": 7,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 42328,
+    "scaled_jacobian": {
+     "max": 0.9999999803393225,
+     "mean": 0.9986453503559762,
+     "min": 0.379907704889732,
+     "p05": 0.9975760876805081,
+     "p95": 0.9999914315012409
+    },
+    "singularities_per_1k_quads": 0.16537516537516536,
+    "triangles": 0,
+    "vertices": 42328
+   }
+  },
+  {
+   "case": "thingi10k/271869",
+   "mesh": "thingi10k/271869/271869.stl",
+   "license": "CC-BY (thing 136235 by Mr_MegaTronic)",
+   "seconds": 14.4,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 6648,
+   "output_faces": 38166,
+   "tool_seconds": 13.709,
+   "distance": {
+    "hausdorff": 0.0025795677325111833,
+    "mean": 5.555441713472094e-05,
+    "reference_to_result_max": 0.0025795677325111833,
+    "reference_to_result_max_at": [
+     -124.72169494628906,
+     -55.699100494384766,
+     21.0
+    ],
+    "result_to_reference_max": 0.002388468279492449,
+    "result_to_reference_max_at": [
+     -113.72455596923828,
+     -61.4449462890625,
+     29.43128728866577
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 18.017291083521112,
+     "min": 0.0,
+     "p05": 0.658979686863038,
+     "p95": 58.16793411314167
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 699.0702968919662,
+     "min": 1.0016696324416694,
+     "p05": 1.0361799951782775,
+     "p95": 4.665853577577195
+    },
+    "boundary_edges": 0,
+    "faces": 38166,
+    "irregular_boundary": 0,
+    "irregular_interior": 882,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 38166,
+    "scaled_jacobian": {
+     "max": 1.0,
+     "mean": 0.879024384385887,
+     "min": -1.0,
+     "p05": 0.3985361552479247,
+     "p95": 0.9998652162230118
+    },
+    "singularities_per_1k_quads": 23.10957396635749,
+    "triangles": 0,
+    "vertices": 38158
+   }
+  },
+  {
+   "case": "thingi10k/37883",
+   "mesh": "thingi10k/37883/37883.stl",
+   "license": "CC-BY-SA (thing 11836 by Thing-O-Fun)",
+   "seconds": 3.15,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 3302,
+   "output_faces": 11580,
+   "tool_seconds": 2.372,
+   "distance": {
+    "hausdorff": 0.0028080556139042675,
+    "mean": 0.00012444534402514845,
+    "reference_to_result_max": 0.0028080556139042675,
+    "reference_to_result_max_at": [
+     18.999542236328125,
+     11.599397659301758,
+     14.077184677124023
+    ],
+    "result_to_reference_max": 0.0028045613633642555,
+    "result_to_reference_max_at": [
+     23.314971923828125,
+     20.274452209472656,
+     9.299692630767822
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 89.80934376442701,
+     "mean": 8.98835874606911,
+     "min": 0.015489714210673355,
+     "p05": 0.8904662561987777,
+     "p95": 23.481034947156054
+    },
+    "aspect_ratio": {
+     "max": 8157.574133538113,
+     "mean": 3.767577220156704,
+     "min": 1.0012672912459557,
+     "p05": 1.0547083156100834,
+     "p95": 2.303372087710617
+    },
+    "boundary_edges": 0,
+    "faces": 11580,
+    "irregular_boundary": 0,
+    "irregular_interior": 196,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 11580,
+    "scaled_jacobian": {
+     "max": 0.9999998846234299,
+     "mean": 0.9616193631404379,
+     "min": -0.011271600693427882,
+     "p05": 0.8522380213593593,
+     "p95": 0.9996674118597062
+    },
+    "singularities_per_1k_quads": 16.92573402417962,
+    "triangles": 0,
+    "vertices": 11580
+   }
+  },
+  {
+   "case": "thingi10k/40994",
+   "mesh": "thingi10k/40994/40994.stl",
+   "license": "CC-BY-SA (thing 12652 by hlbrosnihan)",
+   "seconds": 3.49,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 34984,
+   "output_faces": 9634,
+   "tool_seconds": 2.342,
+   "distance": {
+    "hausdorff": 0.0029741828597111674,
+    "mean": 0.0002485960193325291,
+    "reference_to_result_max": 0.002962761799999251,
+    "reference_to_result_max_at": [
+     30.510752995808918,
+     -14.303643544514975,
+     30.565471013387043
+    ],
+    "result_to_reference_max": 0.0029741828597111674,
+    "result_to_reference_max_at": [
+     20.2169508934021,
+     -14.418447971343994,
+     30.54610252380371
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 71.77174883528438,
+     "mean": 7.627967848807122,
+     "min": 0.05653703409398503,
+     "p05": 0.7583045715556125,
+     "p95": 24.401903129376226
+    },
+    "aspect_ratio": {
+     "max": 189.98960932459065,
+     "mean": 1.3079350184876852,
+     "min": 1.0026626793450313,
+     "p05": 1.0288791640660453,
+     "p95": 1.3999769477001056
+    },
+    "boundary_edges": 0,
+    "faces": 9634,
+    "irregular_boundary": 0,
+    "irregular_interior": 46,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 9634,
+    "scaled_jacobian": {
+     "max": 0.9999973602616328,
+     "mean": 0.9754220351202357,
+     "min": 0.2628989480287923,
+     "p05": 0.8790844534304552,
+     "p95": 0.9996870533992528
+    },
+    "singularities_per_1k_quads": 4.774756072244135,
+    "triangles": 0,
+    "vertices": 9636
+   }
+  },
+  {
+   "case": "thingi10k/472206",
+   "mesh": "thingi10k/472206/472206.stl",
+   "license": "CC-BY (thing 259005 by MakerBot)",
+   "seconds": 1.91,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 32912,
+   "output_faces": 11440,
+   "tool_seconds": 1.252,
+   "distance": {
+    "hausdorff": 0.0029907775376936158,
+    "mean": 0.00022930611192089996,
+    "reference_to_result_max": 0.0029907775376936158,
+    "reference_to_result_max_at": [
+     11.165839195251465,
+     1.8399579524993896,
+     10.069649696350098
+    ],
+    "result_to_reference_max": 0.0015391496714391938,
+    "result_to_reference_max_at": [
+     11.354495763778687,
+     1.6515167355537415,
+     9.75265622138977
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 49.1526867649152,
+     "mean": 1.4548867800344485,
+     "min": 0.0037431581214413256,
+     "p05": 0.09396752504132166,
+     "p95": 4.938772725949974
+    },
+    "aspect_ratio": {
+     "max": 5.052362088001785,
+     "mean": 1.782631531156828,
+     "min": 1.0516537389277174,
+     "p05": 1.1992839101207184,
+     "p95": 2.259349172095033
+    },
+    "boundary_edges": 0,
+    "faces": 11440,
+    "irregular_boundary": 0,
+    "irregular_interior": 40,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 11440,
+    "scaled_jacobian": {
+     "max": 0.9999999914638689,
+     "mean": 0.995257577321172,
+     "min": 0.3361145699673826,
+     "p05": 0.9888933155244332,
+     "p95": 0.9999891095461226
+    },
+    "singularities_per_1k_quads": 3.4965034965034967,
+    "triangles": 0,
+    "vertices": 11440
+   }
+  },
+  {
+   "case": "thingi10k/49382",
+   "mesh": "thingi10k/49382/49382.stl",
+   "license": "CC-BY-SA (thing 14974 by cptnAWESOME)",
+   "seconds": 1.43,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 9190,
+   "output_faces": 8720,
+   "tool_seconds": 0.775,
+   "distance": {
+    "hausdorff": 0.0010270552855841844,
+    "mean": 0.0002892886722988689,
+    "reference_to_result_max": 0.0010270552855841844,
+    "reference_to_result_max_at": [
+     -18.14965057373047,
+     -6.785287857055664,
+     17.261629104614258
+    ],
+    "result_to_reference_max": 0.0008910339641480879,
+    "result_to_reference_max_at": [
+     -18.68397569656372,
+     -2.1553392708301544,
+     20.206255435943604
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 18.539462611004424,
+     "mean": 3.375409173339235,
+     "min": 0.029110112174162595,
+     "p05": 0.2335143827515047,
+     "p95": 10.64779270545078
+    },
+    "aspect_ratio": {
+     "max": 1.9135342689763677,
+     "mean": 1.421388233954926,
+     "min": 1.0056897092825123,
+     "p05": 1.0242510057221892,
+     "p95": 1.829577992100062
+    },
+    "boundary_edges": 0,
+    "faces": 8720,
+    "irregular_boundary": 0,
+    "irregular_interior": 8,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 8720,
+    "scaled_jacobian": {
+     "max": 0.9999978755148106,
+     "mean": 0.9944998833088348,
+     "min": 0.7990060788596722,
+     "p05": 0.9742616372717224,
+     "p95": 0.9999579001384414
+    },
+    "singularities_per_1k_quads": 0.9174311926605505,
+    "triangles": 0,
+    "vertices": 8722
+   }
+  },
+  {
+   "case": "thingi10k/62287",
+   "mesh": "thingi10k/62287/62287.stl",
+   "license": "CC-BY (thing 19518 by PrettySmallThings)",
+   "seconds": 3.96,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 3368,
+   "output_faces": 12464,
+   "tool_seconds": 3.322,
+   "distance": {
+    "hausdorff": 0.0029133744739337068,
+    "mean": 0.00013797111057001874,
+    "reference_to_result_max": 0.0028519937160416307,
+    "reference_to_result_max_at": [
+     -23.597759246826172,
+     -14.48246955871582,
+     9.765366554260254
+    ],
+    "result_to_reference_max": 0.0029133744739337068,
+    "result_to_reference_max_at": [
+     23.478832244873047,
+     -9.590341329574585,
+     2.283556044101715
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 77.07232115600476,
+     "mean": 7.874161407707603,
+     "min": 0.013304041504767383,
+     "p05": 0.5819978168051207,
+     "p95": 23.260262088174215
+    },
+    "aspect_ratio": {
+     "max": 4996.9522491017115,
+     "mean": 2.3687467466458068,
+     "min": 1.0036075556282393,
+     "p05": 1.0317140396054294,
+     "p95": 2.1190198653282137
+    },
+    "boundary_edges": 0,
+    "faces": 12464,
+    "irregular_boundary": 0,
+    "irregular_interior": 167,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 12464,
+    "scaled_jacobian": {
+     "max": 0.9999998963513769,
+     "mean": 0.9705011072306539,
+     "min": -0.738457122243164,
+     "p05": 0.8678544445597175,
+     "p95": 0.9998919651736513
+    },
+    "singularities_per_1k_quads": 13.398587933247754,
+    "triangles": 0,
+    "vertices": 12466
+   }
+  },
+  {
+   "case": "thingi10k/650187",
+   "mesh": "thingi10k/650187/650187.stl",
+   "license": "CC-BY-SA (thing 367262 by 9999NYC)",
+   "seconds": 26.38,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 25400,
+   "output_faces": 103896,
+   "tool_seconds": 25.719,
+   "distance": {
+    "hausdorff": 0.0006962897232793614,
+    "mean": 1.8267780945388516e-05,
+    "reference_to_result_max": 0.0006962897232793614,
+    "reference_to_result_max_at": [
+     1.9158940315246582,
+     -1.123528003692627,
+     3.999999989900971e-06
+    ],
+    "result_to_reference_max": 0.0006353785320421799,
+    "result_to_reference_max_at": [
+     1.851426750421524,
+     6.2838393449783325,
+     0.005626750028113747
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 88.32968687142218,
+     "mean": 9.866829761262405,
+     "min": 0.02119527024135337,
+     "p05": 1.0355417658721215,
+     "p95": 18.851936695483385
+    },
+    "aspect_ratio": {
+     "max": 18497.281964196187,
+     "mean": 1.6671692042011659,
+     "min": 1.000327967610342,
+     "p05": 1.016265139145057,
+     "p95": 1.3751846895325992
+    },
+    "boundary_edges": 0,
+    "faces": 103896,
+    "irregular_boundary": 0,
+    "irregular_interior": 0,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 103896,
+    "scaled_jacobian": {
+     "max": 0.999999573263051,
+     "mean": 0.9712595632896825,
+     "min": 0.0011099381525611315,
+     "p05": 0.9437406111751437,
+     "p95": 0.9997581736066794
+    },
+    "singularities_per_1k_quads": 0.0,
+    "triangles": 0,
+    "vertices": 103896
+   }
+  },
+  {
+   "case": "thingi10k/71712",
+   "mesh": "thingi10k/71712/71712.stl",
+   "license": "CC-BY (thing 23589 by Daid)",
+   "seconds": 4.16,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 4488,
+   "output_faces": 32304,
+   "tool_seconds": 3.489,
+   "distance": {
+    "hausdorff": 0.002445323478514274,
+    "mean": 2.1366988820249438e-05,
+    "reference_to_result_max": 0.002378344105514548,
+    "reference_to_result_max_at": [
+     -13.174000104268393,
+     -3.998333295186361,
+     2.8666667143503823
+    ],
+    "result_to_reference_max": 0.002445323478514274,
+    "result_to_reference_max_at": [
+     -13.162369012832642,
+     -3.8543221950531006,
+     3.0334450006484985
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 56.3605584060285,
+     "mean": 7.339706701212305,
+     "min": 0.0006513764477702466,
+     "p05": 0.07142198662356236,
+     "p95": 24.24990840007093
+    },
+    "aspect_ratio": {
+     "max": 11.518711828780532,
+     "mean": 1.2378229423498415,
+     "min": 1.0011428692218967,
+     "p05": 1.0224870844605634,
+     "p95": 1.7704470798549405
+    },
+    "boundary_edges": 0,
+    "faces": 32304,
+    "irregular_boundary": 0,
+    "irregular_interior": 388,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 32304,
+    "scaled_jacobian": {
+     "max": 0.9999999997414584,
+     "mean": 0.9762499691898378,
+     "min": 0.23689076624109068,
+     "p05": 0.8822861413204368,
+     "p95": 0.9999973635721283
+    },
+    "singularities_per_1k_quads": 12.010896483407627,
+    "triangles": 0,
+    "vertices": 32286
+   }
+  },
+  {
+   "case": "thingi10k/75117",
+   "mesh": "thingi10k/75117/75117.stl",
+   "license": "CC-BY-SA (thing 24908 by Oblomobka)",
+   "seconds": 2.08,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 9094,
+   "output_faces": 9176,
+   "tool_seconds": 1.436,
+   "distance": {
+    "hausdorff": 0.005664474414762572,
+    "mean": 0.00012765263681349635,
+    "reference_to_result_max": 0.005664474414762572,
+    "reference_to_result_max_at": [
+     -15.0,
+     -14.375,
+     15.0
+    ],
+    "result_to_reference_max": 0.002610306197062357,
+    "result_to_reference_max_at": [
+     -15.186577558517456,
+     -15.000512838363647,
+     15.371273040771484
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 66.74361043226827,
+     "mean": 8.3837270436712,
+     "min": 0.0,
+     "p05": 0.44447540977762046,
+     "p95": 24.92432296180612
+    },
+    "aspect_ratio": {
+     "max": 15.542227019503073,
+     "mean": 1.2745384550133239,
+     "min": 1.0029163380287114,
+     "p05": 1.0339501241785762,
+     "p95": 1.9265443418965544
+    },
+    "boundary_edges": 0,
+    "faces": 9176,
+    "irregular_boundary": 0,
+    "irregular_interior": 44,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 9176,
+    "scaled_jacobian": {
+     "max": 1.0,
+     "mean": 0.9704302413354672,
+     "min": 0.27570128225864615,
+     "p05": 0.8719200624742794,
+     "p95": 0.9999211591386629
+    },
+    "singularities_per_1k_quads": 4.795117698343505,
+    "triangles": 0,
+    "vertices": 9178
+   }
+  },
+  {
+   "case": "thingi10k/756803",
+   "mesh": "thingi10k/756803/756803.stl",
+   "license": "CC-BY-SA (thing 452651 by pauloblank)",
+   "seconds": 14.65,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 13584,
+   "output_faces": 86888,
+   "tool_seconds": 13.889,
+   "distance": {
+    "hausdorff": 0.003076116889198114,
+    "mean": 7.657106739282016e-05,
+    "reference_to_result_max": 0.003076116889198114,
+    "reference_to_result_max_at": [
+     19.05401039123535,
+     29.88447634379069,
+     14.790000279744467
+    ],
+    "result_to_reference_max": 0.0022970322265712167,
+    "result_to_reference_max_at": [
+     -12.652664184570312,
+     16.83552598953247,
+     14.193082571029663
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 90.0,
+     "mean": 16.49558138355704,
+     "min": 0.000548334190117572,
+     "p05": 0.03291806497870553,
+     "p95": 45.35712433589097
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 1109.1279630991698,
+     "min": 1.009276583717304,
+     "p05": 1.1674188103552219,
+     "p95": 5.698398461537476
+    },
+    "boundary_edges": 0,
+    "faces": 86888,
+    "irregular_boundary": 0,
+    "irregular_interior": 7858,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 86888,
+    "scaled_jacobian": {
+     "max": 0.9999999989551303,
+     "mean": 0.845869571277381,
+     "min": -1.0,
+     "p05": 0.35552627423599414,
+     "p95": 0.9999818247793366
+    },
+    "singularities_per_1k_quads": 90.43826535309825,
+    "triangles": 0,
+    "vertices": 86888
+   }
+  },
+  {
+   "case": "thingi10k/87355",
+   "mesh": "thingi10k/87355/87355.stl",
+   "license": "CC-BY-SA (thing 29731 by lili_czarina)",
+   "seconds": 7.6,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 22752,
+   "output_faces": 13272,
+   "tool_seconds": 6.753,
+   "distance": {
+    "hausdorff": 0.003989558520294118,
+    "mean": 0.0002769740893460526,
+    "reference_to_result_max": 0.003989558520294118,
+    "reference_to_result_max_at": [
+     0.1284720003604889,
+     -3.492219924926758,
+     1.1147099733352661
+    ],
+    "result_to_reference_max": 0.003781165539764809,
+    "result_to_reference_max_at": [
+     -6.89958930015564,
+     0.5976897552609444,
+     -13.435530424118042
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 85.74650033834968,
+     "mean": 12.762824458350757,
+     "min": 0.16191438739921793,
+     "p05": 1.599606901158669,
+     "p95": 32.76589958512335
+    },
+    "aspect_ratio": {
+     "max": 1000000.0,
+     "mean": 304.1904736547711,
+     "min": 1.0026210085723983,
+     "p05": 1.0568456084774671,
+     "p95": 3.1348050720135623
+    },
+    "boundary_edges": 0,
+    "faces": 13272,
+    "irregular_boundary": 0,
+    "irregular_interior": 151,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 13272,
+    "scaled_jacobian": {
+     "max": 0.9999888841541493,
+     "mean": 0.9383243646926589,
+     "min": -1.0,
+     "p05": 0.7614495909211622,
+     "p95": 0.998496605767122
+    },
+    "singularities_per_1k_quads": 11.377335744424352,
+    "triangles": 0,
+    "vertices": 13274
+   }
+  },
+  {
+   "case": "thingi10k/906891",
+   "mesh": "thingi10k/906891/906891.stl",
+   "license": "CC-BY (thing 508896 by CreativeTools)",
+   "seconds": 2.62,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 41300,
+   "output_faces": 16256,
+   "tool_seconds": 1.947,
+   "distance": {
+    "hausdorff": 0.002123854638627674,
+    "mean": 0.00024058634969907242,
+    "reference_to_result_max": 0.002123854638627674,
+    "reference_to_result_max_at": [
+     -11.816296895345053,
+     37.85065460205078,
+     0.2514386624097824
+    ],
+    "result_to_reference_max": 0.0016948511630335084,
+    "result_to_reference_max_at": [
+     27.079177856445312,
+     28.753746509552002,
+     0.6549995169043541
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 59.727195708097454,
+     "mean": 9.282221831100063,
+     "min": 0.024161332058039164,
+     "p05": 0.731151582600436,
+     "p95": 33.87972645901773
+    },
+    "aspect_ratio": {
+     "max": 38.7587727590459,
+     "mean": 1.462319811886728,
+     "min": 1.0068838216902491,
+     "p05": 1.0555109611287852,
+     "p95": 2.449018339049729
+    },
+    "boundary_edges": 0,
+    "faces": 16256,
+    "irregular_boundary": 0,
+    "irregular_interior": 502,
+    "ngons": 0,
+    "non_manifold_edges": 12,
+    "pure_quad": true,
+    "quads": 16256,
+    "scaled_jacobian": {
+     "max": 0.9999996443470189,
+     "mean": 0.9513642664600601,
+     "min": 0.17364814966815423,
+     "p05": 0.7547390826385165,
+     "p95": 0.9997857906325586
+    },
+    "singularities_per_1k_quads": 30.880905511811022,
+    "triangles": 0,
+    "vertices": 16240
+   }
+  },
+  {
+   "case": "thingi10k/94990",
+   "mesh": "thingi10k/94990/94990.stl",
+   "license": "CC-BY (thing 32884 by MakerBot)",
+   "seconds": 2.43,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 27200,
+   "output_faces": 10702,
+   "tool_seconds": 1.649,
+   "distance": {
+    "hausdorff": 0.002656826663286757,
+    "mean": 0.00022191532910032576,
+    "reference_to_result_max": 0.002656826663286757,
+    "reference_to_result_max_at": [
+     4.388730049133301,
+     17.352432250976562,
+     5.0
+    ],
+    "result_to_reference_max": 0.001450182207478404,
+    "result_to_reference_max_at": [
+     14.762555599212646,
+     1.8998192250728607,
+     0.8956047743558884
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 40.21796612238838,
+     "mean": 5.1673464258122355,
+     "min": 0.0027346005861197398,
+     "p05": 0.6009475646528948,
+     "p95": 14.050086484014894
+    },
+    "aspect_ratio": {
+     "max": 4.559339711075092,
+     "mean": 1.7639890459247543,
+     "min": 1.004073323180406,
+     "p05": 1.0599119736044778,
+     "p95": 2.8560385158791495
+    },
+    "boundary_edges": 0,
+    "faces": 10702,
+    "irregular_boundary": 0,
+    "irregular_interior": 52,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 10702,
+    "scaled_jacobian": {
+     "max": 0.9999999954441174,
+     "mean": 0.9879699813391417,
+     "min": 0.3194574611737232,
+     "p05": 0.9570317855739425,
+     "p95": 0.9998237798236843
+    },
+    "singularities_per_1k_quads": 4.858904877592973,
+    "triangles": 0,
+    "vertices": 10704
+   }
+  },
+  {
+   "case": "thingi10k/97730",
+   "mesh": "thingi10k/97730/97730.stl",
+   "license": "CC-BY-SA (thing 33940 by Camos)",
+   "seconds": 1.54,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 3110,
+   "output_faces": 8628,
+   "tool_seconds": 0.903,
+   "distance": {
+    "hausdorff": 0.0026509999842264822,
+    "mean": 0.0002203214652820456,
+    "reference_to_result_max": 0.002154155452387913,
+    "reference_to_result_max_at": [
+     14.91200065612793,
+     2.421999931335449,
+     17.89000129699707
+    ],
+    "result_to_reference_max": 0.0026509999842264822,
+    "result_to_reference_max_at": [
+     7.965214490890503,
+     4.366523861885071,
+     7.073259711265564
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 59.321616802919266,
+     "mean": 10.063538941871503,
+     "min": 0.008587664298492115,
+     "p05": 0.16943843397559988,
+     "p95": 45.25777750981865
+    },
+    "aspect_ratio": {
+     "max": 2.385059492211789,
+     "mean": 1.2634830115714055,
+     "min": 1.0020086374886292,
+     "p05": 1.018645095366651,
+     "p95": 1.7324603359243815
+    },
+    "boundary_edges": 0,
+    "faces": 8628,
+    "irregular_boundary": 0,
+    "irregular_interior": 24,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 8628,
+    "scaled_jacobian": {
+     "max": 0.9999999501240798,
+     "mean": 0.9507802080027431,
+     "min": 0.3730702392515444,
+     "p05": 0.6739267382948021,
+     "p95": 0.9999846534482212
+    },
+    "singularities_per_1k_quads": 2.7816411682892905,
+    "triangles": 0,
+    "vertices": 8628
+   }
+  },
+  {
+   "case": "thingi10k/99836",
+   "mesh": "thingi10k/99836/99836.stl",
+   "license": "CC-BY (thing 34404 by Mr_MegaTronic)",
+   "seconds": 5.79,
+   "status": "ok",
+   "message": "",
+   "blender_exit": 0,
+   "input_faces": 3136,
+   "output_faces": 12149,
+   "tool_seconds": 4.798,
+   "distance": {
+    "hausdorff": 0.0024361975398106014,
+    "mean": 9.943036494168286e-05,
+    "reference_to_result_max": 0.0024361975398106014,
+    "reference_to_result_max_at": [
+     -75.5,
+     -15.0,
+     24.005338668823242
+    ],
+    "result_to_reference_max": 0.0019159224951588842,
+    "result_to_reference_max_at": [
+     -75.48310279846191,
+     -14.366480827331543,
+     24.507577419281006
+    ]
+   },
+   "quality": {
+    "angle_deviation_deg": {
+     "max": 88.3474779556093,
+     "mean": 10.89129551765876,
+     "min": 0.009850248635828507,
+     "p05": 0.7016567632316466,
+     "p95": 31.679251054856966
+    },
+    "aspect_ratio": {
+     "max": 1349.2079918034406,
+     "mean": 1.9357334873819478,
+     "min": 1.002117504104364,
+     "p05": 1.0634364240222292,
+     "p95": 2.7447366129980377
+    },
+    "boundary_edges": 0,
+    "faces": 12149,
+    "irregular_boundary": 0,
+    "irregular_interior": 356,
+    "ngons": 0,
+    "non_manifold_edges": 0,
+    "pure_quad": true,
+    "quads": 12149,
+    "scaled_jacobian": {
+     "max": 0.9999999472653575,
+     "mean": 0.9358944637965135,
+     "min": 0.0,
+     "p05": 0.6967115874043065,
+     "p95": 0.9998587142722338
+    },
+    "singularities_per_1k_quads": 29.30282327763602,
+    "triangles": 0,
+    "vertices": 12149
+   }
+  }
+ ]
+}

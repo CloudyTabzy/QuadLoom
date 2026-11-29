@@ -29,8 +29,13 @@ class Job:
         self.scene_pointer = scene.as_pointer()
         # Warnings found before the run (selection, transform), as (message, hint).
         self.preflight = list(warnings)
+        # Warnings about the object's scale, shown only if the result is mirrored.
+        self.mirror_warnings = []
         # Also build the intermediate meshes (Show Intermediate Steps).
         self.show_steps = False
+        # The object remeshed, and (replace, hide, select) as set when the run started.
+        self.source = None
+        self.placement = (False, False, False)
         self.control = worker.Control()
         self.result = None
         self.error = None
@@ -96,6 +101,88 @@ def clear_cache():
     _cache = None
 
 
+# A result's source (an ID property on the result) and a source's last result (on the source).
+SOURCE_KEY = "quadloom_source"
+RESULT_KEY = "quadloom_result"
+
+# How much of a run each stage takes, roughly (stage timings over the benchmark): the
+# progress bar's share for each.
+STAGE_WEIGHTS = {
+    "validate": 1, "repair": 2, "features": 3, "prep_remesh": 25, "field": 3, "frame": 2,
+    "trace": 8, "layout": 1, "quantize": 15, "patterns": 3, "map": 1, "smooth": 10,
+    "attempts": 22, "output": 2, "transfer": 2,
+}
+
+
+def result_source(obj, scene=None):
+    """The source `obj` is the last QuadLoom result of, if that source still exists (and is in
+    `scene`, when given); else None. A copy of a result is not its source's last result."""
+    if obj is None:
+        return None
+    try:
+        source = obj.get(SOURCE_KEY)
+        if not isinstance(source, bpy.types.Object) or source.type != "MESH" or source.get(RESULT_KEY) != obj:
+            return None
+        if scene is not None and scene.objects.get(source.name) is not source:
+            return None
+    except ReferenceError:
+        return None
+    return source
+
+
+def remesh_target(context):
+    """The object Remesh and Detect Settings work on: the active object, or, if it is the last
+    result of a source still in the scene, that source (hidden after the run by default)."""
+    obj = context.active_object
+    return result_source(obj, context.scene) or obj
+
+
+def progress_fraction(job):
+    """How far the whole run is, 0 to 1, from the stage it is in and how far that stage is."""
+    stage, fraction = job.control.progress()
+    order = list(STAGE_WEIGHTS)
+    if stage not in STAGE_WEIGHTS:
+        return 0.0
+    done = sum(STAGE_WEIGHTS[s] for s in order[: order.index(stage)])
+    total = sum(STAGE_WEIGHTS.values())
+    return max(0.0, min(1.0, (done + STAGE_WEIGHTS[stage] * max(0.0, min(1.0, fraction))) / total))
+
+
+def active_progress():
+    """The running job's (overall fraction, status text), or None."""
+    job = _active_job
+    if job is None or job.done:
+        return None
+    return progress_fraction(job), progress_message(job)
+
+
+class _shown:
+    """Shows a hidden object while the block runs, so the depsgraph evaluates it."""
+
+    def __init__(self, obj, context):
+        self.obj, self.context, self.hidden = obj, context, False
+
+    def __enter__(self):
+        if self.obj is None:
+            return self
+        try:
+            self.hidden = self.obj.hide_get()
+            if self.hidden:
+                self.obj.hide_set(False)
+                self.context.view_layer.update()
+        except RuntimeError:  # not in the active view layer
+            self.hidden = False
+        return self
+
+    def __exit__(self, *exc):
+        if self.hidden:
+            try:
+                self.obj.hide_set(True)
+            except RuntimeError:
+                pass
+        return False
+
+
 def progress_message(job):
     """The running status: the stage and how far it is, e.g. "Quick Re-run: Quad Sizes… 60%"."""
     stage, fraction = job.control.progress()
@@ -113,13 +200,15 @@ def start_job(context):
     if job_running():
         raise RuntimeError("a QuadLoom run is already in progress")
     settings = context.scene.quadloom
-    obj = context.active_object
+    obj = remesh_target(context)
     if obj is not None and obj.mode == "EDIT":
         # Edit Mode changes reach the mesh data only when flushed.
         obj.update_from_editmode()
-    preflight = preflight_warnings(context, settings)
+    preflight = preflight_warnings(context, settings, obj)
+    mirror_warnings = scale_warnings(obj, settings)
     keep = transfer.Options.from_settings(settings) if settings.keep_attributes else None
-    snapshot = mesh_io.extract(obj, context.evaluated_depsgraph_get(), settings.max_faces, keep)
+    with _shown(obj, context):
+        snapshot = mesh_io.extract(obj, context.evaluated_depsgraph_get(), settings.max_faces, keep)
     kwargs = {"max_faces": settings.max_faces, "memory_limit_mb": settings.worker_memory_mb,
               "runtime": (worker.python_executable(), worker.native_path()),
               "params": props.run_params(settings), **snapshot.feature_kwargs()}
@@ -129,7 +218,10 @@ def start_job(context):
     if cache is not None:
         kwargs["cache"] = cache
     job = Job(snapshot, kwargs, context.scene, preflight)
+    job.mirror_warnings = mirror_warnings
     job.show_steps = settings.show_steps
+    job.source = obj
+    job.placement = (settings.replace_result, settings.hide_source, settings.select_result)
     last = context.scene.quadloom_last_run
     last.status, last.message, last.stage, last.hint = "RUNNING", "Starting…", "", ""
     last.faces_in, last.faces_out, last.elapsed_ms, last.report_json = snapshot.face_count, 0, 0.0, ""
@@ -171,12 +263,18 @@ def finish_job(context, job):
     if job.control.is_cancelled():
         error = worker.WorkerCancelled("cancelled by user", job.control.progress()[0])
     if error is None:
+        replace, hide, select = job.placement
+        source = _living(job.source)
+        previous = _last_result(source, context.scene) if replace and source is not None else None
         try:
-            obj = mesh_io.build_result(job.snapshot, job.result, context.scene)
+            obj = mesh_io.build_result(job.snapshot, job.result, context.scene, replace=previous)
         except Exception as e:  # building the object failed; report, don't crash
             error = e
         else:
-            last.status, last.message = "OK", f"Created {obj.name}"
+            if source is not None:
+                obj[SOURCE_KEY] = source
+                source[RESULT_KEY] = obj
+            last.status, last.message = "OK", f"{'Updated' if previous is not None else 'Created'} {obj.name}"
             last.faces_out = len(obj.data.polygons)
             sides = array.array("i", [0]) * len(obj.data.polygons)
             obj.data.polygons.foreach_get("loop_total", sides)
@@ -193,6 +291,8 @@ def finish_job(context, job):
             last.quad_summary = quad_summary(job.result.get("quads"), job.result.get("quad_error"))
             last.symmetry_summary = symmetry_summary(job.result.get("symmetry"))
             warnings = job.preflight + [(w["message"], w.get("hint") or "") for w in job.result.get("warnings", [])]
+            if any((job.result.get("symmetry") or {}).get("axes") or ()):
+                warnings += job.mirror_warnings
             warnings += _apply_transfer(obj, job)
             if job.show_steps:
                 try:
@@ -202,6 +302,7 @@ def finish_job(context, job):
                 else:
                     last.message += f" and {len(steps)} hidden steps in \"{mesh_io.STEPS_COLLECTION}\""
             last.warnings = "\n".join(f"{m}\t{h}" for m, h in warnings)
+            _place(context, source, obj, hide, select)
             title = "QuadLoom (Quick Re-run)" if last.reused else "QuadLoom"
             if warnings:
                 more = f" (+{len(warnings) - 1} more, see the panel)" if len(warnings) > 1 else ""
@@ -216,6 +317,44 @@ def finish_job(context, job):
     if cancelled:
         return {"CANCELLED"}, ("INFO", "QuadLoom: Cancelled")
     return {"CANCELLED"}, ("ERROR", f"QuadLoom failed: {last.message}")
+
+
+def _living(obj):
+    """`obj` if it still exists, else None (an object removed during the run)."""
+    try:
+        return obj if obj is not None and obj.name in bpy.data.objects else None
+    except ReferenceError:
+        return None
+
+
+def _last_result(source, scene):
+    """The result `source` made last, if it still exists in `scene` and still names `source`."""
+    previous = source.get(RESULT_KEY)
+    if not isinstance(previous, bpy.types.Object) or previous.type != "MESH":
+        return None
+    if scene.objects.get(previous.name) is not previous or previous.get(SOURCE_KEY) != source:
+        return None
+    return previous
+
+
+def _place(context, source, obj, hide, select):
+    """Hides the source and selects the result, as the settings ask, in Object Mode (in Edit
+    Mode the scene is left as it is). Never raises."""
+    if context.mode != "OBJECT":
+        return
+    if hide and source is not None and source is not obj:
+        try:
+            source.hide_set(True)
+        except RuntimeError:  # not in the active view layer
+            pass
+    if select:
+        try:
+            for other in list(context.selected_objects):
+                other.select_set(False)
+            obj.select_set(True)
+            context.view_layer.objects.active = obj
+        except RuntimeError:
+            pass
 
 
 def _apply_transfer(obj, job):
@@ -354,13 +493,25 @@ def quad_summary(quads, error=None):
     return wording.title(text)
 
 
-def preflight_warnings(context, settings):
-    """Warnings Blender knows about before the run: (message, hint) pairs."""
+def preflight_warnings(context, settings, obj=None):
+    """Warnings Blender knows about before the run: (message, hint) pairs. `obj` is the object
+    remeshed (the active one, or the source of the active result)."""
     warnings = []
-    obj = context.active_object
-    selected = [o for o in context.selected_objects if o is not obj]
+    obj = obj if obj is not None else context.active_object
+    active = context.active_object
+    selected = [o for o in context.selected_objects if o is not obj and o is not active]
     if selected:
         warnings.append(("Only the active object is remeshed; other selected objects are ignored", ""))
+    return warnings
+
+
+def scale_warnings(obj, settings):
+    """Warnings about `obj`'s scale that matter only if the result is mirrored.
+
+    Shown after the run, and only when it found or was given a plane: with Auto Detect on by
+    default they would otherwise appear for every scaled object.
+    """
+    warnings = []
     symmetric = settings.symmetry_auto or settings.symmetry_x or settings.symmetry_y or settings.symmetry_z
     if obj is not None and symmetric:
         scale = obj.matrix_world.to_scale()
@@ -377,8 +528,15 @@ def symmetry_summary(symmetry):
     """One line about symmetry, e.g. "Symmetry: Mirrored X, Z (Auto, Asymmetry 0.12%)"; empty when off."""
     if not symmetry:
         return ""
-    if symmetry.get("skipped"):
-        return f"Symmetry: Skipped ({wording.sentence(symmetry['skipped'])})"
+    skipped = symmetry.get("skipped")
+    if skipped and skipped.startswith("no symmetry plane found"):
+        # Auto Detect's answer for an asymmetric mesh, with the detail when one side has something extra.
+        detail = skipped.partition(":")[2].strip()
+        return wording.title("Symmetry: no mirror plane" + (f" ({detail})" if detail else ""))
+    if skipped and skipped.startswith("no quad mesh is built"):
+        return ""
+    if skipped:
+        return f"Symmetry: Skipped ({wording.sentence(skipped)})"
     axes = [name for name, on in zip("XYZ", symmetry["axes"]) if on]
     text = "Symmetry: mirrored " + ", ".join(axes)
     measured = [a for a, on in zip(symmetry["asymmetry"], symmetry["axes"]) if on and a >= 0]
@@ -450,7 +608,8 @@ def _redraw_panels(context):
 class QUADLOOM_OT_remesh(bpy.types.Operator):
     bl_idname = "quadloom.remesh"
     bl_label = "Remesh"
-    bl_description = "Remesh the active object into a new quad mesh. The original is left untouched"
+    bl_description = ("Remesh the active object into a quad mesh (with a result selected, its source). "
+                      "The original is left untouched")
     # UNDO: the step is pushed when the modal operator returns FINISHED, so
     # Ctrl+Z removes exactly the result object. No REGISTER: "Adjust Last
     # Operation" would re-run the background job synchronously, which a modal
@@ -468,7 +627,7 @@ class QUADLOOM_OT_remesh(bpy.types.Operator):
         if job_running():
             cls.poll_message_set("A QuadLoom run is already in progress")
             return False
-        obj = context.active_object
+        obj = remesh_target(context)
         if obj is None or obj.type != "MESH":
             cls.poll_message_set("Select a mesh object")
             return False
@@ -571,7 +730,7 @@ def _run_job_blocking(context, timeout_s=30.0, on_started=None):
 def detection_is_current(context):
     """Whether the stored detection is of the active object as it is now."""
     detection = getattr(context.scene, "quadloom_detection", None)
-    obj = context.active_object
+    obj = remesh_target(context)
     if detection is None or not detection.valid or obj is None or obj.type != "MESH":
         return False
     return (detection.object_name == obj.name
@@ -606,12 +765,13 @@ class QUADLOOM_OT_detect(bpy.types.Operator):
 
     def execute(self, context):
         settings, detection = context.scene.quadloom, context.scene.quadloom_detection
-        obj = context.active_object
+        obj = remesh_target(context)
         detection.valid = False
         try:
             if obj.mode == "EDIT":
                 obj.update_from_editmode()
-            snapshot = mesh_io.extract(obj, context.evaluated_depsgraph_get(), settings.max_faces)
+            with _shown(obj, context):
+                snapshot = mesh_io.extract(obj, context.evaluated_depsgraph_get(), settings.max_faces)
             advice = bridge.advise(snapshot.positions, snapshot.indices, bridge.new_control(),
                                    max_faces=settings.max_faces, params=props.run_params(settings),
                                    **snapshot.feature_kwargs())

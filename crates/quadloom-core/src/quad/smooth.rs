@@ -36,6 +36,13 @@
 //! - on a feature line or border it **slides along the line**, and its
 //!   spacing target is its two neighbours on the line.
 //! - at a corner or junction of feature lines it stays.
+//! - on the **seam** of a model cut at mirror planes it moves as a vertex
+//!   on the plane of the whole model would: the quads round it and their
+//!   mirror images pull it, its neighbours and theirs space it, the cover
+//!   pull (below) reaches it, and it lands on the seam within the stretch it
+//!   may reach. Slid as a feature line's vertex, with half its quads and no
+//!   cover, it was pulled off the model's profile: a seam edge cut across a
+//!   brow or stopped short of a spout's tip.
 //!
 //! A vertex is put back on the triangles of its own patches and their
 //! neighbours that face the way it does, so it can't jump through a thin part.
@@ -56,12 +63,14 @@
 use hashbrown::HashSet;
 
 use glam::{DMat3, DVec2, DVec3};
+use microlp::{ComparisonOp, OptimizationDirection, Problem};
 use rayon::prelude::*;
 
 use super::curves::Curves;
 use crate::control::{Control, Stage};
 use crate::mesh::PolyMesh;
 use crate::spatial::TriangleBvh;
+use crate::symmetry::Plane;
 use crate::trace::TraceOutput;
 
 /// What relaxing may do with a vertex.
@@ -116,7 +125,8 @@ const SQUARE: [DVec2; 4] =
 /// Relaxes `mesh` in place for `iterations` rounds. `holds` says how each
 /// vertex may move (and is updated as vertices slide), `feature_edges` are the
 /// mesh's edges along feature lines, `patch_of_face` names the layout patch
-/// of each face (to limit where a vertex may land).
+/// of each face (to limit where a vertex may land), `mirror` the planes the
+/// layout's mesh is one side of.
 #[allow(clippy::too_many_arguments)]
 pub fn smooth(
     mesh: &mut PolyMesh,
@@ -125,6 +135,7 @@ pub fn smooth(
     curves: &Curves,
     patch_of_face: &[u32],
     trace: &TraceOutput,
+    mirror: &[Plane],
     iterations: usize,
     control: &Control,
 ) {
@@ -175,6 +186,16 @@ pub fn smooth(
     }
     let on_line = |a: u32, b: u32| along.get(a as usize).is_some_and(|list| list.contains(&b));
     let tm = &trace.mesh;
+    // The chains of the seam, and the plane each lies on.
+    let near = crate::symmetry::on_plane_distance(&tm.positions);
+    let seam: Vec<Option<Plane>> = curves
+        .chains
+        .iter()
+        .map(|chain| {
+            mirror.iter().copied().find(|plane| chain.points().iter().all(|&p| plane.distance(p) <= near))
+        })
+        .collect();
+    let seam_of = |chain: u32| seam.get(chain as usize).copied().flatten();
     let surface = TriangleBvh::new(&tm.positions, &tm.triangles);
     let face_normal: Vec<DVec3> = tm
         .triangles
@@ -188,7 +209,7 @@ pub fn smooth(
     // alone would clamp a drifting vertex onto a shared patch corner.
     let regions = projection_regions(&patches, trace);
     let world = Surface { bvh: &surface, face_normal: &face_normal, regions: &regions, trace };
-    let cover = Cover::new(trace, &face_normal);
+    let cover = Cover::new(trace, &face_normal, mirror);
     // The way the surface faces at each vertex, kept up as vertices move.
     let mut normals: Vec<DVec3> = {
         let positions = &mesh.positions;
@@ -257,6 +278,28 @@ pub fn smooth(
                     list.iter().map(|&u| current[u as usize]).sum::<DVec3>() / list.len() as f64
                 };
                 match hold {
+                    Hold::Curve { chain, at } if seam_of(chain).is_some() => {
+                        let (Some(line), Some(plane)) = (curves.chain(chain), seam_of(chain)) else {
+                            return stay;
+                        };
+                        let &[a, b] = along[v].as_slice() else { return stay };
+                        let reach = COVER_REACH
+                            * neighbours[v].iter().map(|&u| (current[u as usize] - p).length()).sum::<f64>()
+                            / neighbours[v].len() as f64;
+                        let goal = on_the_plane(
+                            plane,
+                            p,
+                            (firm, wanted, loose),
+                            &neighbours[v],
+                            &along[v],
+                            current,
+                            uncovered.get(v).copied().unwrap_or(DVec3::ZERO).clamp_length_max(reach),
+                        );
+                        let (back, ahead) =
+                            reach_along(p, line.tangent(at), current[a as usize], current[b as usize]);
+                        let at = line.nearest_within(goal, at - back, at + ahead);
+                        (line.point(at), normals[v], Hold::Curve { chain, at })
+                    }
                     Hold::Curve { chain, at } => {
                         let Some(line) = curves.chain(chain) else { return stay };
                         // Spacing on a line is between its two neighbours on the line.
@@ -314,7 +357,72 @@ pub fn smooth(
         }
         mesh.positions = kept;
     }
-    repair(&mut mesh.positions, holds, &faces, &corners, &neighbours, &along, &mut normals, curves, &world);
+    repair(
+        &mut mesh.positions,
+        holds,
+        &faces,
+        &corners,
+        &neighbours,
+        &along,
+        &mut normals,
+        curves,
+        &seam,
+        &world,
+    );
+}
+
+/// Where a vertex at `p` on the seam of `plane` wants to go: the move a
+/// vertex of the whole model would make there, with the mirror images of
+/// its quads and of its neighbours off the seam, and `cover` (its cover
+/// pull, as found on this side).
+///
+/// `shape` is what the quads round it ask (their holds summed, the holds
+/// applied to their moves, and what spacing is weighed against), as in
+/// [`smooth`]. A quad's mirror image asks the mirror image of that, so the
+/// sums go to `F + R F R` and `w + R w`, with `R` the reflection; spacing
+/// is the mean of the neighbours on the seam and of the others with their
+/// images. Everything is then the same on both sides, and the move lies in
+/// the plane.
+fn on_the_plane(
+    plane: Plane,
+    p: DVec3,
+    shape: (DMat3, DVec3, f64),
+    neighbours: &[u32],
+    along: &[u32],
+    current: &[DVec3],
+    cover: DVec3,
+) -> DVec3 {
+    let (firm, wanted, loose) = shape;
+    let firm = firm + reflected(firm, plane.axis);
+    let wanted = wanted + plane.reflect_vector(wanted);
+    let loose = 2.0 * loose;
+    let (mut sum, mut count) = (DVec3::ZERO, 0.0);
+    for &u in neighbours {
+        let q = current.get(u as usize).copied().unwrap_or(p);
+        if along.contains(&u) {
+            sum += q;
+            count += 1.0;
+        } else {
+            sum += q + plane.reflect(q);
+            count += 2.0;
+        }
+    }
+    let to_spacing = if count > 0.0 { sum / count - p } else { DVec3::ZERO };
+    let spacing = loose * SPACING / (1.0 - SPACING);
+    let solved =
+        (firm + DMat3::from_diagonal(DVec3::splat(spacing))).inverse() * (wanted + spacing * to_spacing);
+    let pull = STEP * if spacing > 0.0 && solved.is_finite() { solved } else { to_spacing };
+    let cover = 0.5 * (cover + plane.reflect_vector(cover));
+    plane.project(p + pull + cover)
+}
+
+/// `R m R`, with `R` the reflection that turns coordinate `axis` round.
+fn reflected(m: DMat3, axis: usize) -> DMat3 {
+    let mut s = DVec3::ONE;
+    if let Some(c) = s.as_mut().get_mut(axis) {
+        *c = -1.0;
+    }
+    DMat3::from_cols(m.x_axis * s * s.x, m.y_axis * s * s.y, m.z_axis * s * s.z)
 }
 
 /// How far a vertex at `p` on a line with direction `tangent` may slide in
@@ -351,6 +459,111 @@ fn worst_corner(p: [DVec3; 4], facing: DVec3) -> f64 {
     worst
 }
 
+/// The position, within `reach` of `p`, that makes the worst corner of the
+/// quads round a vertex at `p` as good as it can be (`round`: each quad's
+/// corners, which of them is the vertex, and the way the quad faces).
+/// `None` if there is no plane to work in or the program fails.
+///
+/// This is the untangling step of Freitag and Plassmann (2000), on Vachal
+/// and Shashkov's feasible set: in the plane through `p` square to `normal`
+/// (or along `line`, for a vertex on a feature line), the sine of each
+/// corner the vertex touches is a linear function of where it is, once its
+/// edges' lengths are taken as they are now. So the place where the least of
+/// them is greatest is a linear program in two unknowns and that least
+/// value. A vertex the relaxer left beside a reflex corner is moved to where
+/// all the corners round it open, if there is such a place. The corner
+/// opposite the vertex does not depend on it and is left out.
+fn best_place(
+    p: DVec3,
+    normal: DVec3,
+    round: &[([DVec3; 4], usize, DVec3)],
+    reach: f64,
+    line: Option<DVec3>,
+) -> Option<DVec3> {
+    let n = normal.try_normalize()?;
+    if !(reach.is_finite() && reach > 0.0) || round.is_empty() {
+        return None;
+    }
+    let t1 = match line {
+        Some(d) => (d - n * n.dot(d)).try_normalize()?,
+        None => n.any_orthonormal_vector(),
+    };
+    let t2 = n.cross(t1);
+    let flat = |q: DVec3| DVec2::new((q - p).dot(t1), (q - p).dot(t2));
+    let mut lp = Problem::new(OptimizationDirection::Maximize);
+    let x = lp.add_var(0.0, (-reach, reach));
+    let y = line.is_none().then(|| lp.add_var(0.0, (-reach, reach)));
+    let least = lp.add_var(1.0, (-4.0, 4.0));
+    let mut rows = 0;
+    for &(q, k, facing) in round {
+        let side = if facing.dot(n) < 0.0 { -1.0 } else { 1.0 };
+        let (a3, b3, c3) = (q[(k + 1) % 4], q[(k + 2) % 4], q[(k + 3) % 4]);
+        let (a, b, c) = (flat(a3), flat(b3), flat(c3));
+        // Each corner's cross product as constant + cx·x + cy·y, and the
+        // lengths of its two edges now.
+        let corners = [
+            // At the vertex: (a − v) × (c − v).
+            (a.perp_dot(c), a.y - c.y, c.x - a.x, (a3 - p).length() * (c3 - p).length()),
+            // At a: (b − a) × (v − a).
+            (
+                (b - a).y * a.x - (b - a).x * a.y,
+                -(b - a).y,
+                (b - a).x,
+                (b3 - a3).length() * (p - a3).length(),
+            ),
+            // At c: (v − c) × (b − c).
+            (
+                (b - c).x * c.y - (b - c).y * c.x,
+                (b - c).y,
+                -(b - c).x,
+                (p - c3).length() * (b3 - c3).length(),
+            ),
+        ];
+        for (constant, cx, cy, scale) in corners {
+            if !(scale.is_finite() && scale > 0.0) {
+                continue;
+            }
+            // side · (constant + cx·x + cy·y) ≥ scale · least
+            let mut row = vec![(x, side * cx), (least, -scale)];
+            if let Some(y) = y {
+                row.push((y, side * cy));
+            }
+            lp.add_constraint(row, ComparisonOp::Ge, -side * constant);
+            rows += 1;
+        }
+    }
+    if rows == 0 {
+        return None;
+    }
+    let outcome = lp.solve().ok()?;
+    let solution = outcome.solution()?;
+    let (dx, dy) = (solution.var_value(x), y.map_or(0.0, |y| solution.var_value(y)));
+    let place = p + t1 * dx + t2 * dy;
+    place.is_finite().then_some(place)
+}
+
+/// [`best_place`] looks no farther than this share of the vertex's mean edge
+/// length: its corners are linear in where it is only while their edges
+/// keep about the lengths they have.
+const UNTANGLE_REACH: f64 = 0.5;
+
+/// The worst corner of quad `p` in its own plane, as the quality report
+/// measures it (`metrics::quality`): reflex or twisted at 0 or under,
+/// whichever way the surface faces.
+fn own_worst_corner(p: [DVec3; 4]) -> f64 {
+    let Some(normal) = (p[2] - p[0]).cross(p[3] - p[1]).try_normalize() else { return -1.0 };
+    let mut worst = f64::INFINITY;
+    for k in 0..4 {
+        let (next, prev) = (p[(k + 1) % 4] - p[k], p[(k + 3) % 4] - p[k]);
+        let scale = next.length() * prev.length();
+        if scale.is_nan() || scale <= 0.0 {
+            return -1.0;
+        }
+        worst = worst.min(next.cross(prev).dot(normal) / scale);
+    }
+    worst
+}
+
 /// Unfolds what relaxing left folded or pinched: the vertices of every quad
 /// whose worst corner is under [`PINCHED`], one at a time in a fixed order.
 /// Each is tried part and all of the way to a few targets (the corner of
@@ -369,6 +582,7 @@ fn repair(
     along: &[Vec<u32>],
     normals: &mut [DVec3],
     curves: &Curves,
+    seam: &[Option<Plane>],
     world: &Surface<'_>,
 ) {
     let quad = |positions: &[DVec3], f: u32| -> Option<([u32; 4], [DVec3; 4])> {
@@ -392,6 +606,20 @@ fn repair(
             count += 1;
         }
         (worst.min(SOUND), if count > 0 { sum / count as f64 } else { 0.0 })
+    };
+    // How many quads round `v`, with `v` at `at`, are reflex or twisted in
+    // their own plane, as the quality report counts them: repair must not
+    // add to them while it opens the corners it reads against the surface.
+    let reflex = |positions: &[DVec3], v: usize, at: DVec3| -> usize {
+        corners[v]
+            .iter()
+            .filter(|&&(f, k)| {
+                quad(positions, f).is_some_and(|(_, mut p)| {
+                    p[k as usize] = at;
+                    own_worst_corner(p) <= 0.0
+                })
+            })
+            .count()
     };
     for _ in 0..REPAIR_PASSES {
         let mut pinched: Vec<u32> = Vec::new();
@@ -427,8 +655,26 @@ fn repair(
                 neighbours[v].iter().map(|&u| positions[u as usize]).sum::<DVec3>()
                     / neighbours[v].len() as f64,
             );
+            // And the place that makes the worst corner round it best.
+            let reach = UNTANGLE_REACH
+                * neighbours[v].iter().map(|&u| (positions[u as usize] - p).length()).sum::<f64>()
+                / neighbours[v].len() as f64;
+            let line = match hold {
+                Hold::Curve { chain, at } => curves.chain(chain).map(|line| line.tangent(at)),
+                _ => None,
+            };
+            let round: Vec<([DVec3; 4], usize, DVec3)> = corners[v]
+                .iter()
+                .filter_map(|&(f, k)| {
+                    quad(positions, f).map(|(ids, q)| (q, k as usize, facing(normals, ids)))
+                })
+                .collect();
+            if let Some(place) = best_place(p, normals[v], &round, reach, line) {
+                targets.push(place);
+            }
             let mut best = (around(positions, normals, v, p), p, normals[v], hold);
             let before = best.0;
+            let reflex_before = reflex(positions, v, p);
             for target in targets {
                 for step in REPAIR_STEPS {
                     let goal = p.lerp(target, step);
@@ -440,7 +686,12 @@ fn repair(
                             let tangent = line.tangent(at);
                             let (back, ahead) =
                                 reach_along(p, tangent, positions[a as usize], positions[b as usize]);
-                            let at = line.bound(at + (goal - p).dot(tangent).clamp(-back, ahead));
+                            let at = match seam.get(chain as usize).copied().flatten() {
+                                Some(plane) => {
+                                    line.nearest_within(plane.project(goal), at - back, at + ahead)
+                                }
+                                None => line.bound(at + (goal - p).dot(tangent).clamp(-back, ahead)),
+                            };
                             (line.point(at), normals[v], Hold::Curve { chain, at })
                         }
                         _ => match world.land(v, goal, normals[v], p) {
@@ -449,7 +700,7 @@ fn repair(
                         },
                     };
                     let score = around(positions, normals, v, candidate.0);
-                    if score > best.0 {
+                    if score > best.0 && reflex(positions, v, candidate.0) <= reflex_before {
                         best = (score, candidate.0, candidate.1, candidate.2);
                     }
                 }
@@ -522,8 +773,12 @@ struct Cover {
 
 impl Cover {
     /// The layout mesh's vertices off its feature lines (a quad edge runs
-    /// along a feature line, and the quads either side of it face apart).
-    fn new(trace: &TraceOutput, face_normal: &[DVec3]) -> Self {
+    /// along a feature line, and the quads either side of it face apart),
+    /// and those on the seam of `mirror`'s planes, which is no feature of
+    /// the model's: the quads either side of it are mirror images, and a
+    /// tip or a brow on it would pull nothing back otherwise. Their normal
+    /// is the whole model's there, in the plane.
+    fn new(trace: &TraceOutput, face_normal: &[DVec3], mirror: &[Plane]) -> Self {
         let tm = &trace.mesh;
         let mut normal = vec![DVec3::ZERO; tm.positions.len()];
         let mut patch = vec![u32::MAX; tm.positions.len()];
@@ -539,17 +794,42 @@ impl Cover {
                 }
             }
         }
+        let near = crate::symmetry::on_plane_distance(&tm.positions);
+        let at = |v: u32| tm.positions.get(v as usize).copied().unwrap_or(DVec3::ZERO);
+        let seam_plane = |a: u32, b: u32| {
+            mirror
+                .iter()
+                .copied()
+                .find(|plane| plane.distance(at(a)) <= near && plane.distance(at(b)) <= near)
+        };
         let mut on_feature = vec![false; tm.positions.len()];
+        let mut on_seam: Vec<Option<Plane>> = vec![None; tm.positions.len()];
         for &[a, b] in &tm.feature_edges {
+            let plane = seam_plane(a, b);
             for v in [a, b] {
-                if let Some(flag) = on_feature.get_mut(v as usize) {
-                    *flag = true;
+                match plane {
+                    Some(plane) => {
+                        if let Some(slot) = on_seam.get_mut(v as usize) {
+                            *slot = Some(plane);
+                        }
+                    }
+                    None => {
+                        if let Some(flag) = on_feature.get_mut(v as usize) {
+                            *flag = true;
+                        }
+                    }
                 }
             }
         }
         let points = (0..tm.positions.len())
             .filter(|&v| !on_feature[v] && patch[v] != u32::MAX)
-            .filter_map(|v| Some((tm.positions[v], normal[v].try_normalize()?, patch[v])))
+            .filter_map(|v| {
+                let normal = match on_seam[v] {
+                    Some(plane) => 0.5 * (normal[v] + plane.reflect_vector(normal[v])),
+                    None => normal[v],
+                };
+                Some((tm.positions[v], normal.try_normalize()?, patch[v]))
+            })
             .collect();
         Self { points }
     }
@@ -1187,6 +1467,7 @@ mod tests {
             &curves,
             &patch_of_face,
             &trace,
+            &[],
             20,
             &Control::default(),
         );
@@ -1212,6 +1493,92 @@ mod tests {
         assert!(outside.iter().all(|w| (0.0..=1.0).contains(w)));
         assert!((outside.iter().sum::<f64>() - 1.0).abs() < 1e-12);
         assert!(barycentric(p, [DVec3::ZERO, DVec3::X, DVec3::X * 2.0]).is_none());
+    }
+
+    /// The four quads round the middle vertex of a 3×3 grid in the plane
+    /// z = 0, with the middle vertex at `middle`: each as its corners, which
+    /// corner is the middle, and the way it faces.
+    fn grid_round(middle: DVec3) -> Vec<([DVec3; 4], usize, DVec3)> {
+        let at = |i: usize| {
+            if i == 4 { middle } else { DVec3::new((i % 3) as f64 - 1.0, (i / 3) as f64 - 1.0, 0.0) }
+        };
+        [[0, 1, 4, 3], [1, 2, 5, 4], [3, 4, 7, 6], [4, 5, 8, 7]]
+            .iter()
+            .map(|q| (q.map(at), q.iter().position(|&i| i == 4).unwrap(), DVec3::Z))
+            .collect()
+    }
+
+    #[test]
+    fn the_best_place_opens_a_reflex_corner() {
+        // Pushed near the far corner, the middle vertex makes one quad reflex.
+        let pushed = DVec3::new(0.9, 0.85, 0.0);
+        let worst = |middle: DVec3| {
+            grid_round(middle)
+                .iter()
+                .map(|&(q, k, _)| {
+                    let mut q = q;
+                    q[k] = middle;
+                    own_worst_corner(q)
+                })
+                .fold(f64::INFINITY, f64::min)
+        };
+        assert!(worst(pushed) < 0.0, "{}", worst(pushed));
+        // Free in the plane, it goes where every corner round it opens.
+        let place = best_place(pushed, DVec3::Z, &grid_round(pushed), 1.0, None).unwrap();
+        assert!(place.z.abs() < 1e-12 && worst(place) > 0.5, "{place}: {}", worst(place));
+        // On a line through it, along the line only.
+        let along = best_place(pushed, DVec3::Z, &grid_round(pushed), 1.0, Some(DVec3::X)).unwrap();
+        assert!((along.y - pushed.y).abs() < 1e-12 && worst(along) > worst(pushed), "{along}");
+        // Nowhere to work in: no answer.
+        assert!(best_place(pushed, DVec3::ZERO, &grid_round(pushed), 1.0, None).is_none());
+        assert!(best_place(pushed, DVec3::Z, &[], 1.0, None).is_none());
+    }
+
+    #[test]
+    fn the_own_worst_corner_reads_squares_arrowheads_and_straight_corners() {
+        let square = [DVec3::ZERO, DVec3::X, DVec3::X + DVec3::Y, DVec3::Y];
+        assert!((own_worst_corner(square) - 1.0).abs() < 1e-12);
+        // Wound the other way it is still square: its own plane turns with it.
+        let backwards = [square[0], square[3], square[2], square[1]];
+        assert!((own_worst_corner(backwards) - 1.0).abs() < 1e-12);
+        let arrowhead =
+            [DVec3::ZERO, DVec3::new(2.0, 0.0, 0.0), DVec3::new(0.5, 0.5, 0.0), DVec3::new(0.0, 2.0, 0.0)];
+        assert!(own_worst_corner(arrowhead) < 0.0);
+        let straight = [DVec3::ZERO, DVec3::X, DVec3::new(2.0, 0.0, 0.0), DVec3::new(1.0, 1.0, 0.0)];
+        assert!(own_worst_corner(straight).abs() < 1e-12);
+        assert_eq!(own_worst_corner([DVec3::ZERO; 4]), -1.0);
+    }
+
+    #[test]
+    fn a_seam_vertex_moves_in_its_plane_as_its_mirror_image_would() {
+        let plane = Plane { axis: 0, offset: 0.0 };
+        let p = DVec3::new(0.0, 0.0, 0.0);
+        // Two neighbours on the seam, one off it; a quad asking for a move
+        // off the plane and along it, and a cover pull out of the plane.
+        let current = [DVec3::new(0.0, -1.0, 0.0), DVec3::new(0.0, 1.0, 0.0), DVec3::new(1.0, 0.6, 0.2)];
+        let firm =
+            DMat3::from_cols(DVec3::new(1.0, 0.2, 0.1), DVec3::new(0.2, 0.8, 0.0), DVec3::new(0.1, 0.0, 0.5));
+        let wanted = DVec3::new(0.3, 0.2, -0.1);
+        let cover = DVec3::new(0.4, 0.1, 0.0);
+        let goal = on_the_plane(plane, p, (firm, wanted, 1.0), &[0, 1, 2], &[0, 1], &current, cover);
+        assert_eq!(goal.x, 0.0, "{goal}");
+        assert!(goal.y > 0.0 && goal.is_finite(), "{goal}");
+        // The mirror image of everything asks for the same move.
+        let image = |v: DVec3| plane.reflect_vector(v);
+        let mirrored = [current[0], current[1], plane.reflect(current[2])];
+        let again = on_the_plane(
+            plane,
+            p,
+            (reflected(firm, 0), image(wanted), 1.0),
+            &[0, 1, 2],
+            &[0, 1],
+            &mirrored,
+            image(cover),
+        );
+        assert!((goal - again).length() < 1e-12, "{goal} and {again}");
+        // `reflected` is R m R.
+        let r = DMat3::from_diagonal(DVec3::new(-1.0, 1.0, 1.0));
+        assert!((reflected(firm, 0) - r * firm * r).to_cols_array().iter().all(|d| d.abs() < 1e-15));
     }
 
     #[test]

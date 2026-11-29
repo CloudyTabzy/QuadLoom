@@ -16,6 +16,12 @@
 //! rim between them, a fold or a ripple a fan in one plane. Creases are not
 //! crossed, so a bar with sharp edges is four flat faces and keeps its one
 //! quad a face.
+//!
+//! With Symmetry the mesh is one side of mirror planes, and a ball near the
+//! seam holds the mirror images of what it holds as well: a tail, a nose or
+//! a spout the plane cuts along its length is half a tube on this side,
+//! whose normals point half way round (0.05 by [`ROUND`]'s measure), and
+//! was never capped.
 
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;
@@ -24,6 +30,8 @@ use std::f64::consts::TAU;
 use glam::DVec3;
 use hashbrown::HashSet;
 use rayon::prelude::*;
+
+use crate::symmetry::Plane;
 
 /// Quads round a full turn of the surface, at least: half the prep remesh's
 /// twelve triangle edges ([`crate::remesh::EDGES_PER_TURN`]).
@@ -62,13 +70,15 @@ const GROWTH: f64 = 0.3;
 /// place. Returns how many triangles it lowered.
 ///
 /// `feature_edges` are the mesh's creases and borders, as vertex pairs;
-/// `unit` is the length of a quad edge at multiplier 1.
+/// `unit` is the length of a quad edge at multiplier 1; `mirror` the planes
+/// the mesh is one side of.
 pub fn cap(
     local: &mut [f64],
     positions: &[DVec3],
     triangles: &[[u32; 3]],
     feature_edges: &[[u32; 2]],
     unit: f64,
+    mirror: &[Plane],
 ) -> usize {
     let vertices = positions.len();
     if local.len() != triangles.len()
@@ -78,7 +88,8 @@ pub fn cap(
     {
         return 0;
     }
-    let surface = Surface::new(positions, triangles, feature_edges, local, unit);
+    let mut surface = Surface::new(positions, triangles, feature_edges, local, unit);
+    surface.mirror = mirror.iter().copied().take(3).collect();
     let reader = surface.readers();
     let read: Vec<Option<f64>> = (0..vertices as u32)
         .into_par_iter()
@@ -108,6 +119,8 @@ struct Surface<'a> {
     area: Vec<f64>,
     /// The quad edge asked for there; infinite at a vertex no face uses.
     edge: Vec<f64>,
+    /// The mirror planes the mesh is one side of.
+    mirror: Vec<Plane>,
 }
 
 impl<'a> Surface<'a> {
@@ -147,6 +160,7 @@ impl<'a> Surface<'a> {
             normal: normal.into_iter().map(DVec3::normalize_or_zero).collect(),
             area,
             edge,
+            mirror: Vec::new(),
         }
     }
 }
@@ -299,6 +313,33 @@ impl Ball {
                 }
             }
         }
+        // The mirror images that fall in the ball: of every vertex in it,
+        // across each set of the planes.
+        let sets = 1u32 << self_mirror_count(surface);
+        for &u in &self.queue {
+            for set in 1..sets {
+                let (mut q, mut n) = (surface.positions[u as usize], surface.normal[u as usize]);
+                for (i, plane) in surface.mirror.iter().enumerate() {
+                    if set & (1 << i) != 0 {
+                        q = plane.reflect(q);
+                        n = plane.reflect_vector(n);
+                    }
+                }
+                let p = q - at;
+                if p.length() >= radius {
+                    continue;
+                }
+                let a = surface.area[u as usize];
+                area += a;
+                normal += a * n;
+                place += a * p;
+                both += a * p.dot(n);
+                let products = [n.x * n.x, n.y * n.y, n.z * n.z, n.x * n.y, n.x * n.z, n.y * n.z];
+                for (sum, product) in spread.iter_mut().zip(products) {
+                    *sum += a * product;
+                }
+            }
+        }
         if area <= 0.0 {
             return None;
         }
@@ -314,6 +355,11 @@ impl Ball {
         // A part thicker than the ball that holds it is no reading.
         (thickness.is_finite() && thickness <= radius).then_some(thickness)
     }
+}
+
+/// How many mirror planes `surface` reads across.
+fn self_mirror_count(surface: &Surface<'_>) -> u32 {
+    surface.mirror.len().min(3) as u32
 }
 
 /// Lowers `local` to `caps` at the capped vertices and lets it grow back
@@ -400,23 +446,49 @@ mod tests {
         let (p, t) = testmesh::cylinder(32, 24);
         let p = scaled(&p, 0.3);
         let mut local = vec![1.0; t.len()];
-        assert_eq!(cap(&mut local, &p, &t, &[], 1.0), t.len());
+        assert_eq!(cap(&mut local, &p, &t, &[], 1.0, &[]), t.len());
         let sixth = TAU * 0.3 / 6.0;
         for (f, &size) in local.iter().enumerate() {
             assert!((size - sixth).abs() < 0.02 * sixth, "face {f}: {size} for {sixth}");
         }
         // Under quads a quarter the size it has seven round it already.
         let mut fine = vec![1.0; t.len()];
-        assert_eq!(cap(&mut fine, &p, &t, &[], 0.25), 0);
+        assert_eq!(cap(&mut fine, &p, &t, &[], 0.25, &[]), 0);
         assert!(fine.iter().all(|&s| s == 1.0));
         // Sizes already under the cap stay.
         let mut small = vec![0.25; t.len()];
-        assert_eq!(cap(&mut small, &p, &t, &[], 1.0), 0);
+        assert_eq!(cap(&mut small, &p, &t, &[], 1.0, &[]), 0);
         // A hair gets quads a fifth the size and no smaller.
         let hair = scaled(&p, 1.0 / 30.0);
         let mut local = vec![1.0; t.len()];
-        cap(&mut local, &hair, &t, &[], 1.0);
+        cap(&mut local, &hair, &t, &[], 1.0, &[]);
         assert!(local.iter().all(|&s| (s - SMALLEST).abs() < 1e-12), "{local:?}");
+    }
+
+    #[test]
+    fn half_a_tube_cut_along_its_length_is_read_with_its_mirror_image() {
+        // The tube above cut along its axis at the plane x = 0, as Symmetry
+        // leaves a tail on the plane: half a tube, its seam a feature line.
+        let (p, t) = testmesh::cylinder(32, 24);
+        let p = scaled(&p, 0.3);
+        let half: Vec<[u32; 3]> =
+            t.iter().copied().filter(|f| f.iter().all(|&v| p[v as usize].x > -1e-9)).collect();
+        let on_plane = |v: u32| p[v as usize].x.abs() < 1e-9;
+        let seam: Vec<[u32; 2]> = half
+            .iter()
+            .flat_map(|f| (0..3).map(move |i| [f[i], f[(i + 1) % 3]]))
+            .filter(|&[a, b]| on_plane(a) && on_plane(b))
+            .collect();
+        assert!(!seam.is_empty() && half.len() < t.len());
+        // Alone, half a tube is no tube: its normals point half way round.
+        let mut alone = vec![1.0; half.len()];
+        assert_eq!(cap(&mut alone, &p, &half, &seam, 1.0, &[]), 0);
+        // Read with its mirror image it is the tube it is half of.
+        let plane = Plane { axis: 0, offset: 0.0 };
+        let mut mirrored = vec![1.0; half.len()];
+        assert_eq!(cap(&mut mirrored, &p, &half, &seam, 1.0, &[plane]), half.len());
+        let sixth = TAU * 0.3 / 6.0;
+        assert!(mirrored.iter().all(|&s| (s - sixth).abs() < 0.1 * sixth), "{mirrored:?}");
     }
 
     #[test]
@@ -426,20 +498,20 @@ mod tests {
         let (p, t) = testmesh::cylinder(16, 8);
         let p = scaled(&p, 0.3);
         let mut local = vec![1.0; t.len()];
-        assert_eq!(cap(&mut local, &p, &t, &[], 1.0), t.len());
+        assert_eq!(cap(&mut local, &p, &t, &[], 1.0, &[]), t.len());
         let sixth = TAU * 0.3 / 6.0;
         assert!(local.iter().all(|&s| (s - sixth).abs() < 0.1 * sixth), "{local:?}");
         // The same tube inside out (a hole's wall) is as thin.
         let inside: Vec<[u32; 3]> = t.iter().map(|&[a, b, c]| [a, c, b]).collect();
         let mut hollow = vec![1.0; t.len()];
-        assert_eq!(cap(&mut hollow, &p, &inside, &[], 1.0), t.len());
+        assert_eq!(cap(&mut hollow, &p, &inside, &[], 1.0, &[]), t.len());
         assert!(hollow.iter().zip(&local).all(|(a, b)| (a - b).abs() < 1e-9));
         // With its eight edges marked sharp it is eight flat faces: a bar,
         // and a quad a face will do.
         let sharp: Vec<[u32; 2]> =
             (0..16u32).flat_map(|i| (0..8u32).map(move |j| [i * 8 + j, (i + 1) * 8 + j])).collect();
         let mut bar = vec![1.0; t.len()];
-        assert_eq!(cap(&mut bar, &p, &t, &sharp, 1.0), 0);
+        assert_eq!(cap(&mut bar, &p, &t, &sharp, 1.0, &[]), 0);
     }
 
     #[test]
@@ -459,15 +531,15 @@ mod tests {
         };
         let (p, t) = testmesh::extrusion(48, 32, 4.0, outline);
         let mut local = vec![1.0; t.len()];
-        assert_eq!(cap(&mut local, &p, &t, &[], 1.0), 0);
+        assert_eq!(cap(&mut local, &p, &t, &[], 1.0, &[]), 0);
         assert!(local.iter().all(|&s| s == 1.0));
         // So does a flat sheet, and one rippled 0.6 high every 4 units under quads 2 long.
         let (p, t) = testmesh::grid(12, 12);
         let mut local = vec![1.0; t.len()];
-        assert_eq!(cap(&mut local, &p, &t, &[], 2.0), 0);
+        assert_eq!(cap(&mut local, &p, &t, &[], 2.0, &[]), 0);
         let rippled: Vec<DVec3> =
             p.iter().map(|q| DVec3::new(q.x, q.y, 0.6 * (TAU * q.x / 4.0).cos())).collect();
-        assert_eq!(cap(&mut local, &rippled, &t, &[], 2.0), 0);
+        assert_eq!(cap(&mut local, &rippled, &t, &[], 2.0, &[]), 0);
     }
 
     #[test]
@@ -520,10 +592,10 @@ mod tests {
         let (p, t) = testmesh::cylinder(8, 12);
         let p = scaled(&p, 0.1);
         let mut local = vec![1.0; t.len()];
-        assert_eq!(cap(&mut local, &p, &t, &[], 0.0), 0);
-        assert_eq!(cap(&mut local, &p, &t, &[], f64::NAN), 0);
-        assert_eq!(cap(&mut local[1..], &p, &t, &[], 1.0), 0);
-        assert_eq!(cap(&mut local, &p[1..], &t, &[], 1.0), 0);
+        assert_eq!(cap(&mut local, &p, &t, &[], 0.0, &[]), 0);
+        assert_eq!(cap(&mut local, &p, &t, &[], f64::NAN, &[]), 0);
+        assert_eq!(cap(&mut local[1..], &p, &t, &[], 1.0, &[]), 0);
+        assert_eq!(cap(&mut local, &p[1..], &t, &[], 1.0, &[]), 0);
         assert!(local.iter().all(|&s| s == 1.0));
     }
 }

@@ -153,6 +153,7 @@ fn target_output_cap_includes_early_mapping_fallback_before_later_success() {
         })
         .collect();
     let prepared = Prepared {
+        mirror: Vec::new(),
         faces_of: vec![vec![0], vec![1, 2]],
         segs: Segments {
             segments,

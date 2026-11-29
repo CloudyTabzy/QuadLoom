@@ -18,7 +18,7 @@
 
 pub mod curves;
 pub mod embed;
-pub mod ilp;
+pub mod flowmodel;
 pub mod pattern;
 pub mod quantize;
 pub mod segments;
@@ -65,9 +65,10 @@ pub struct QuadParams {
     pub regularity: f64,
     /// Rounds of smoothing on the surface (0 = none).
     pub smoothing: usize,
-    /// How hard the integer program searches for better counts: a multiple
-    /// of its branch-and-bound node limits (1 = the default limits). The
-    /// limits are node counts, not time, so results stay deterministic.
+    /// How hard the count solver works: a multiple of its budgets, the flow
+    /// solver's rounds and the last branch and bound's nodes (1 = the
+    /// defaults; see `quantize`). They are counts, not time, so results
+    /// stay deterministic.
     pub solver_effort: f64,
     /// How much quad size follows the prep remesh's local detail: 0 keeps
     /// every quad the same size, 1 follows it fully (geometric blend between).
@@ -179,13 +180,17 @@ pub struct QuadOutput {
 }
 
 /// Per-face inputs from the mesh the layout was traced on (indexed through
-/// `trace.source_face`).
+/// `trace.source_face`), and the mirror planes that mesh is one side of.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Sizing<'a> {
     /// Quad Shape's `[along, across]` scales.
     pub scales: Option<&'a [[f64; 2]]>,
     /// Local quad-size multiplier (1 = the global size).
     pub local: Option<&'a [f64]>,
+    /// With Symmetry, the planes the layout's mesh was cut at. The seam is
+    /// the middle of the model, not its edge: relaxing treats its vertices
+    /// as the whole model's would be treated ([`smooth`]).
+    pub mirror: &'a [crate::symmetry::Plane],
 }
 
 /// Builds the quad mesh of `trace` with quads of edge length `edge` (times
@@ -203,7 +208,7 @@ pub fn compute(
         return Err(Error::invalid_input(stage, "the quad size must be positive"));
     }
     retrying_clashes(trace, |keep| {
-        let prepared = Prepared::new(trace, keep, control)?;
+        let prepared = Prepared::new(trace, keep, control)?.mirrored(sizing.mirror);
         let targets = targets(trace, &prepared.segs, sizing, edge);
         let counts =
             quantize::quantize(&prepared.segs, &targets, params.regularity, params.solver_effort, control)?;
@@ -311,6 +316,8 @@ fn retrying_clashes(
 struct Prepared {
     faces_of: Vec<Vec<u32>>,
     segs: Segments,
+    /// The mirror planes the layout's mesh is one side of.
+    mirror: Vec<crate::symmetry::Plane>,
 }
 
 impl Prepared {
@@ -341,7 +348,13 @@ impl Prepared {
         }
         let changed = excluded.iter().enumerate().any(|(p, &e)| e != keep.get(p).copied().unwrap_or(false));
         let segs = if changed { segments::build(trace, &excluded) } else { first };
-        Ok(Self { faces_of, segs })
+        Ok(Self { faces_of, segs, mirror: Vec::new() })
+    }
+
+    /// The same, for a layout whose mesh is one side of `planes`.
+    fn mirrored(mut self, planes: &[crate::symmetry::Plane]) -> Self {
+        self.mirror = planes.to_vec();
+        self
     }
 
     fn assemble(
@@ -445,7 +458,7 @@ impl Prepared {
             return Ok(Assembled::Clash(refused));
         }
         let feature_edges = out.feature_edges();
-        let (mut mesh, patch_of_face, mut holds, curves, quads, triangles) = out.finish();
+        let (mut mesh, patch_of_face, mut holds, curves, quads, triangles) = out.finish(&self.mirror);
         control.checkpoint(Stage::Smooth)?;
         smooth::smooth(
             &mut mesh,
@@ -454,6 +467,7 @@ impl Prepared {
             &curves,
             &patch_of_face,
             trace,
+            &self.mirror,
             params.smoothing,
             control,
         );
@@ -957,10 +971,36 @@ impl<'a> Assembly<'a> {
 
     /// The mesh, each face's patch, how smoothing may move each vertex, the
     /// feature curves those holds refer to, and the quad and triangle counts.
-    fn finish(self) -> (PolyMesh, Vec<u32>, Vec<Hold>, Curves, usize, usize) {
+    fn finish(
+        self,
+        mirror: &[crate::symmetry::Plane],
+    ) -> (PolyMesh, Vec<u32>, Vec<Hold>, Curves, usize, usize) {
         // Feature lines and borders, as curves their vertices slide along. A
-        // vertex where such a curve ends, branches or turns a corner stays.
-        let curves = Curves::new(&self.trace.mesh.positions, self.sharp_edges.iter().copied());
+        // vertex where such a curve ends, branches or turns a corner stays;
+        // a bend in the seam is no corner ([`Curves::new_bending`]).
+        let positions = &self.trace.mesh.positions;
+        let near = crate::symmetry::on_plane_distance(positions);
+        let on = |plane: &crate::symmetry::Plane, v: u32| {
+            positions.get(v as usize).is_some_and(|&p| plane.distance(p) <= near)
+        };
+        let smooth = crate::symmetry::smooth_across(positions, &self.trace.mesh.triangles, mirror, near);
+        // Through a vertex on one plane only, between two on the same plane,
+        // where the surface crosses the plane smoothly: where two planes meet
+        // the seams turn a corner of the model, and where the faces meet
+        // their mirror images at an angle the seam is a crease of it.
+        let bends = |v: u32, a: u32, b: u32| {
+            let mut planes = mirror.iter().filter(|plane| on(plane, v));
+            match (planes.next(), planes.next()) {
+                (Some(plane), None) => {
+                    on(plane, a)
+                        && on(plane, b)
+                        && smooth.contains(&(v.min(a), v.max(a)))
+                        && smooth.contains(&(v.min(b), v.max(b)))
+                }
+                _ => false,
+            }
+        };
+        let curves = Curves::new_bending(positions, self.sharp_edges.iter().copied(), bends);
         let on_curve =
             |at: Option<(u32, f64)>| at.map_or(Hold::Fixed, |(chain, at)| Hold::Curve { chain, at });
         let holds = self

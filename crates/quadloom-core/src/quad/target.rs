@@ -6,8 +6,18 @@ use super::{Assembled, Prepared, QuadOutput, QuadParams, Sizing, pattern, quanti
 use crate::{Control, Error, ErrorKind, Stage, TraceOutput};
 
 const MAX_ATTEMPTS: usize = 8;
+/// The balances of the count objective a target is planned at, in turn
+/// while the nearest plan is over the target: the least segment target the
+/// deviation is divided by ([`quantize::quantize_balanced`]). 1 is the
+/// usual balance; each step after makes short segments' extra quads cost
+/// more against the pattern cost, so coarse targets get closer counts with
+/// more fan patterns.
+const BALANCES: [f64; 3] = [1.0, 0.25, 0.05];
+/// Sizes a lighter balance's search tries: it starts near the size it needs.
+const LIGHTER_ATTEMPTS: usize = 4;
 const MAX_SEGMENT_TARGET: f64 = 32_768.0;
 
+#[derive(Clone)]
 struct Plan {
     counts: Vec<u32>,
     patterns: Vec<Option<pattern::Pattern>>,
@@ -313,6 +323,7 @@ fn candidate(
     unit: &[f64],
     edge: f64,
     params: &QuadParams,
+    least: f64,
     limit: usize,
     control: &Control,
 ) -> Result<Plan, Error> {
@@ -320,8 +331,14 @@ fn candidate(
     if targets.iter().any(|v| !v.is_finite() || *v > MAX_SEGMENT_TARGET) {
         return Err(Error::invalid_input(Stage::Quantize, "target segment subdivision limit exceeded"));
     }
-    let counts =
-        quantize::quantize(&prepared.segs, &targets, params.regularity, params.solver_effort, control)?;
+    let counts = quantize::quantize_balanced(
+        &prepared.segs,
+        &targets,
+        params.regularity,
+        params.solver_effort,
+        least,
+        control,
+    )?;
     let mut patterns = Vec::with_capacity(prepared.faces_of.len());
     let mut quads = 0usize;
     for (p, faces) in prepared.faces_of.iter().enumerate() {
@@ -385,7 +402,7 @@ fn plan(
     control: &Control,
 ) -> Result<Assembled, Error> {
     let wanted = params.target_quads;
-    let prepared = Prepared::new(trace, keep, control)?;
+    let prepared = Prepared::new(trace, keep, control)?.mirrored(sizing.mirror);
     let unit = super::targets(trace, &prepared.segs, sizing, 1.0);
     let fixed: usize = prepared
         .faces_of
@@ -401,74 +418,138 @@ fn plan(
         .map(|&p| prepared.segs.sides.get(p as usize).is_some_and(Option::is_some))
         .collect();
     let area = effective_area(trace, sizing, control, Some(&included))?;
-    let mut edge = if fixed_total >= wanted || area == 0.0 {
+    let first_edge = if fixed_total >= wanted || area == 0.0 {
         (unit.iter().copied().fold(0.0, f64::max) * 4.0).max(1.0)
     } else {
         (area * mirror_factor as f64 / (wanted - fixed_total) as f64).sqrt()
     };
     let limit = MAX_TARGET_QUADS / mirror_factor;
-    let mut plans: [Option<Plan>; 2] = [None, None];
-    let mut history: Vec<(f64, usize)> = Vec::new();
-    let mut attempts = 0;
-    let mut last_error = None;
-    for attempt in 0..MAX_ATTEMPTS {
-        attempts = attempt + 1;
-        control.checkpoint(Stage::Quantize)?;
-        control.set_progress(Stage::Quantize, attempt as f32 / MAX_ATTEMPTS as f32);
-        let plan = match candidate(&prepared, &unit, edge, params, limit, control) {
-            Ok(plan) => plan,
-            Err(error) if error.kind == ErrorKind::Cancelled => return Err(error),
-            Err(error) => {
-                last_error = Some(error);
-                edge *= 2.0;
-                continue;
+    // The edge search at one balance of the count objective: the nearest
+    // plans below and above the target, how many sizes it tried, and why
+    // the last one failed if one did.
+    let search = |least: f64, start: f64, tries: usize| -> Result<(Vec<Plan>, usize, Option<Error>), Error> {
+        let mut edge = start;
+        let mut plans: [Option<Plan>; 2] = [None, None];
+        let mut history: Vec<(f64, usize)> = Vec::new();
+        let mut attempts = 0;
+        let mut last_error = None;
+        for attempt in 0..tries {
+            attempts = attempt + 1;
+            control.checkpoint(Stage::Quantize)?;
+            control.set_progress(Stage::Quantize, attempt as f32 / MAX_ATTEMPTS as f32);
+            let plan = match candidate(&prepared, &unit, edge, params, least, limit, control) {
+                Ok(plan) => plan,
+                Err(error) if error.kind == ErrorKind::Cancelled => return Err(error),
+                Err(error) => {
+                    last_error = Some(error);
+                    edge *= 2.0;
+                    continue;
+                }
+            };
+            let actual = plan.quads * mirror_factor;
+            let slot = usize::from(actual >= wanted);
+            let old_difference = plans[slot].as_ref().map(|b| (b.quads * mirror_factor).abs_diff(wanted));
+            let done = within_tolerance(wanted, actual);
+            if old_difference.is_none_or(|old| actual.abs_diff(wanted) < old) {
+                plans[slot] = Some(plan);
             }
-        };
-        let actual = plan.quads * mirror_factor;
-        let slot = usize::from(actual >= wanted);
-        let old_difference = plans[slot].as_ref().map(|b| (b.quads * mirror_factor).abs_diff(wanted));
-        let done = within_tolerance(wanted, actual);
-        if old_difference.is_none_or(|old| actual.abs_diff(wanted) < old) {
-            plans[slot] = Some(plan);
-        }
-        if done || fixed_total >= wanted {
-            break;
-        }
-        let plateau = history.last().is_some_and(|&(_, previous)| previous == actual);
-        history.push((edge, actual));
-        let dense =
-            history.iter().filter(|&&(_, count)| count > wanted).max_by(|a, b| a.0.total_cmp(&b.0)).copied();
-        let sparse =
-            history.iter().filter(|&&(_, count)| count < wanted).min_by(|a, b| a.0.total_cmp(&b.0)).copied();
-        let correction = if plateau {
-            if actual > wanted { 1.25 } else { 0.8 }
-        } else {
-            variable_correction(actual, wanted, fixed_total).clamp(0.25, 4.0)
-        };
-        let proposed = edge * correction;
-        edge = if let (Some((a, _)), Some((b, _))) = (dense, sparse) {
-            if a < b {
-                let (lo, hi) = (a.ln(), b.ln());
-                proposed.ln().clamp(lo + 0.1 * (hi - lo), hi - 0.1 * (hi - lo)).exp()
+            if done || fixed_total >= wanted {
+                break;
+            }
+            let plateau = history.last().is_some_and(|&(_, previous)| previous == actual);
+            history.push((edge, actual));
+            let dense = history
+                .iter()
+                .filter(|&&(_, count)| count > wanted)
+                .max_by(|a, b| a.0.total_cmp(&b.0))
+                .copied();
+            let sparse = history
+                .iter()
+                .filter(|&&(_, count)| count < wanted)
+                .min_by(|a, b| a.0.total_cmp(&b.0))
+                .copied();
+            let correction = if plateau {
+                if actual > wanted { 1.25 } else { 0.8 }
+            } else {
+                variable_correction(actual, wanted, fixed_total).clamp(0.25, 4.0)
+            };
+            let proposed = edge * correction;
+            edge = if let (Some((a, _)), Some((b, _))) = (dense, sparse) {
+                if a < b {
+                    let (lo, hi) = (a.ln(), b.ln());
+                    proposed.ln().clamp(lo + 0.1 * (hi - lo), hi - 0.1 * (hi - lo)).exp()
+                } else {
+                    proposed
+                }
             } else {
                 proposed
+            };
+            if !edge.is_finite() || edge <= 0.0 {
+                break;
             }
-        } else {
-            proposed
-        };
-        if !edge.is_finite() || edge <= 0.0 {
+        }
+        Ok((plans.into_iter().flatten().collect(), attempts, last_error))
+    };
+    // The usual balance first; a lighter one for short segments only while
+    // the nearest plan is still over the target and out of tolerance.
+    let nearest =
+        |plans: &[Plan]| plans.iter().map(|p| p.quads * mirror_factor).min_by_key(|&q| q.abs_diff(wanted));
+    let mut plans: Vec<Plan> = Vec::new();
+    // The usual balance's plans, kept apart: a lighter balance's plan that
+    // cannot be assembled falls back to them (below).
+    let mut usual: Vec<Plan> = Vec::new();
+    let mut light = false;
+    let mut attempts = 0;
+    let mut last_error = None;
+    for (step, &least) in BALANCES.iter().enumerate() {
+        // A lighter balance starts where the last one came nearest, so it
+        // needs fewer sizes.
+        let start = plans
+            .iter()
+            .min_by_key(|p| (p.quads * mirror_factor).abs_diff(wanted))
+            .map_or(first_edge, |p| p.edge);
+        let tries = if step == 0 { MAX_ATTEMPTS } else { LIGHTER_ATTEMPTS };
+        let (found, tried, error) = search(least, start, tries)?;
+        attempts += tried;
+        if error.is_some() {
+            last_error = error;
+        }
+        if step == 0 {
+            usual = found.clone();
+        }
+        let (old, new) = (nearest(&plans), nearest(&found));
+        if new.is_some_and(|n| old.is_none_or(|o| n.abs_diff(wanted) < o.abs_diff(wanted))) {
+            plans = found;
+            light = step > 0;
+        }
+        let over = nearest(&plans).is_some_and(|q| q > wanted && !within_tolerance(wanted, q));
+        if !over || fixed_total >= wanted {
             break;
         }
     }
-    let plans: Vec<Plan> = plans.into_iter().flatten().collect();
     if plans.is_empty() {
         return Err(last_error.unwrap_or_else(|| {
             Error::invalid_input(Stage::Quantize, "no valid target plan could be built")
         }));
     }
-    let (best, refinement) = refine_best(&prepared, &unit, plans, wanted, mirror_factor, control)?;
-    let assembled =
+    let (mut best, mut refinement) = refine_best(&prepared, &unit, plans, wanted, mirror_factor, control)?;
+    let mut assembled =
         prepared.assemble(trace, &best.counts, best.edge, params, Some((&best.patterns, limit)), control)?;
+    // A lighter balance's counts can be too few for a patch's quads to hold
+    // (they clash or stray, and the patches would keep their triangles at
+    // three quads each: `thingi10k/906891` asked for 1,000 got 15,032). Then
+    // the usual balance's plan is assembled instead.
+    if light && matches!(assembled, Assembled::Clash(_)) && !usual.is_empty() {
+        (best, refinement) = refine_best(&prepared, &unit, usual, wanted, mirror_factor, control)?;
+        assembled = prepared.assemble(
+            trace,
+            &best.counts,
+            best.edge,
+            params,
+            Some((&best.patterns, limit)),
+            control,
+        )?;
+    }
     Ok(match assembled {
         Assembled::Mesh(mut output) => {
             output.report.target_quads = wanted;
@@ -492,7 +573,8 @@ mod tests {
         trace.mesh.positions = vec![DVec3::ZERO, DVec3::X * 2.0, DVec3::Y, DVec3::new(2.0, 1.0, 0.0)];
         trace.mesh.triangles = vec![[0, 1, 3], [0, 3, 2]];
         trace.source_face = vec![0, 1];
-        let sizing = super::super::Sizing { scales: Some(&[[3.0, 2.0]; 2]), local: Some(&[2.0; 2]) };
+        let sizing =
+            super::super::Sizing { scales: Some(&[[3.0, 2.0]; 2]), local: Some(&[2.0; 2]), mirror: &[] };
         let area = effective_area(&trace, sizing, &Control::default(), None).unwrap();
         assert!((area - 3.0).abs() < 1e-12, "area {area}");
         for position in &mut trace.mesh.positions {
@@ -535,6 +617,7 @@ mod tests {
             })
             .collect();
         let prepared = Prepared {
+            mirror: Vec::new(),
             faces_of: vec![vec![], vec![]],
             segs: Segments { segments, sides, twins: Vec::new() },
         };
@@ -576,7 +659,7 @@ mod tests {
     fn cheap_rejections_do_not_starve_later_pattern_probes() {
         use super::super::segments::{Segment, SegmentUse};
         let (base, original) = two_grid_plan();
-        let mut prepared = Prepared { faces_of: Vec::new(), segs: Default::default() };
+        let mut prepared = Prepared { faces_of: Vec::new(), segs: Default::default(), mirror: Vec::new() };
         let mut plan = Plan { counts: Vec::new(), patterns: Vec::new(), quads: 0, edge: 1.0 };
         let mut ideals = Vec::new();
         for p in 0..128 {
@@ -632,6 +715,7 @@ mod tests {
             })
             .collect();
         let prepared = Prepared {
+            mirror: Vec::new(),
             faces_of: vec![vec![]],
             segs: Segments {
                 segments,

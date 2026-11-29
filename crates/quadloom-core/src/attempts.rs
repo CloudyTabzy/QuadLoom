@@ -49,7 +49,7 @@ pub const MOST: usize = 8;
 /// it the attempts go in rounds.
 const SIDE_BY_SIDE: usize = 4;
 
-/// The later attempts' share of the count solver's effort (its node limits).
+/// The later attempts' share of the count solver's effort (its budgets).
 ///
 /// The count solver's time depends on the layout far more than on the
 /// model: one layout of a part is solved in a second and the next takes
